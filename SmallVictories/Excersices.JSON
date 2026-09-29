@@ -1,0 +1,87 @@
+{
+  "module_id":"mod_01_foundations",
+  "module_title": "Fundamentos de Swift",
+  "excersice": [
+    {
+      "easy":[{
+        "id_easy":"xp_01_primitive_types",
+        "title": "Tipos Opcionales",
+        "question": "¿Cómo se declara correctamente una variable de tipo `String` que puede contener un valor nulo (`nil`) en Swift?",
+        "code_snippet": null,
+        "options": [
+          "var name: String?",
+          "var name: String!",
+          "var name: Optional<String> = null"
+        ],
+        "correct_option_index": 0,
+        "xp_reward": 10
+      },{
+        "id_easy":"xp_02_nil_coalescing",
+        "title": "Operador Nil-Coalescing",
+        "question": "¿Qué valor imprimirá este código si `username` es `nil`?",
+        "code_snippet": "let username: String? = nil\nlet displayName = username ?? \"Invitado\"\nprint(displayName)",
+        "options": [
+          "nil",
+          "Invitado",
+          "Error de compilación"
+        ],
+        "correct_option_index": 1,
+        "xp_reward": 10
+      }, {
+        "id": "xp_03_guard_syntax",
+        "title": "Sintaxis de Guard Let",
+        "question": "¿Qué palabra clave es obligatoria al final de la declaración de un `guard let`?",
+        "code_snippet": "guard let value = optionalValue _________ {\n    return\n}",
+        "options": [
+          "then",
+          "do",
+          "else"
+        ],
+        "correct_option_index": 2,
+        "xp_reward": 10
+      }, {
+        "id": "xp_04_constant",
+        "title": "Declaración de Constantes",
+        "question": "¿Cuál es la forma correcta de declarar una constante en Swift cuyo valor no cambiará?",
+        "code_snippet": null,
+        "options": [
+          "var maxUsers = 100",
+          "let maxUsers = 100",
+          "const maxUsers = 100"
+        ],
+        "correct_option_index": 1,
+        "xp_reward": 10
+      }, {
+        "id": "xp_05_types",
+        "title": "Declaración de Constantes",
+        "question": "¿De qué tipo de dato infiere Swift que es la variable score en este código?",
+        "code_snippet": "let score = 98.5",
+        "options": [
+          "Int",
+          "Double",
+          "String"
+        ],
+        "correct_option_index": 1,
+        "xp_reward": 10
+      }, {
+        "id": "xp_06_chains",
+        "title": "Interpolación de Cadenas",
+        "question": "¿Qué código imprime correctamente 'Hola, Enrique' usando interpolación?",
+        "code_snippet": "let name = 'Enrique'",
+        "options": [
+          "print('Hola, (name)')",
+          "print('Hola, ${name}')",
+          "print('Hola, + name')"
+        ],
+        "correct_option_index": 0,
+        "xp_reward": 10
+      }],
+      "medium": [{
+        "id":"medium_01_code_print"
+      }],
+      "hard": [{
+        
+      }]
+    }
+  ]
+}

@@ -6,6 +6,10 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		EAA5C434306B396E001F8321 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = EAA5C433306B396A001F8321 /* .gitignore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		EA10802C3048C7B0001D28F4 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +31,7 @@
 		EA10801E3048C7AE001D28F4 /* SmallVictories.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SmallVictories.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EA10802B3048C7B0001D28F4 /* SmallVictoriesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SmallVictoriesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		EA1080353048C7B0001D28F4 /* SmallVictoriesUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SmallVictoriesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EAA5C433306B396A001F8321 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -44,6 +49,12 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = SmallVictoriesUITests;
 			sourceTree = "<group>";
+		};
+		EAA5C3D93068AFF7001F8321 /* qwen3_1_7b_4bit_dynamic */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = qwen3_1_7b_4bit_dynamic;
+			path = ../models_and_train/train_models/qwen3_1_7b_4bit_dynamic;
+			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
@@ -69,10 +80,12 @@
 		EA1080153048C7AE001D28F4 = {
 			isa = PBXGroup;
 			children = (
+				EAA5C433306B396A001F8321 /* .gitignore */,
+				EA10801F3048C7AE001D28F4 /* Products */,
 				EA1080203048C7AE001D28F4 /* SmallVictories */,
 				EA10802E3048C7B0001D28F4 /* SmallVictoriesTests */,
 				EA1080383048C7B0001D28F4 /* SmallVictoriesUITests */,
-				EA10801F3048C7AE001D28F4 /* Products */,
+				EAA5C3D93068AFF7001F8321 /* qwen3_1_7b_4bit_dynamic */,
 			);
 			sourceTree = "<group>";
 		};
@@ -101,6 +114,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				EA1080203048C7AE001D28F4 /* SmallVictories */,
+				EAA5C3D93068AFF7001F8321 /* qwen3_1_7b_4bit_dynamic */,
 			);
 			name = SmallVictories;
 			productName = SmallVictories;
@@ -197,6 +211,7 @@
 		EA10801C3048C7AE001D28F4 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				EAA5C434306B396E001F8321 /* .gitignore in Resources */,
 			);
 		};
 		EA1080293048C7B0001D28F4 /* Resources */ = {
