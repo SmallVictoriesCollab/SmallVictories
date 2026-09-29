@@ -1,0 +1,31 @@
+
+# Xcode
+# ========================
+build/
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Personal settings
+# ========================
+xcuserdata/
+
+# Architecture platforms
+# ========================
+## Carthage
+Carthage/Build/
+
+## Swift Package Manager
+.build/
+
+# macOS
+# ========================
+.DS_Store
+
+#Documents
+/qwen3_1_7b_4bit_dynamic
+/Data
+/SmallVictoriesTests
+/SmallVictoriesUITests
