@@ -17,12 +17,9 @@ struct MainView: View {
             
             
             Text("Button to see the tutorial of the app")
-            Button("Go to tutorial"){
-                router.open(.tutorial)
-            }
-            Text("Button to see skip directly to the introduction")
-            Button("Go to the introduction"){
-                router.open(.introduction)
+            
+            Button("Go to topics"){
+                router.open(.topics)
             }
         }
     }

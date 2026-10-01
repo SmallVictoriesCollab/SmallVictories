@@ -12,5 +12,6 @@ struct StatusUser: Identifiable {
     var lives: Int = 0
     var NumberPromts: Int = 0
     var timeMulti: Double = 1.0
+    var timeSpend: Int = 0
 }
 

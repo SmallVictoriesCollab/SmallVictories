@@ -15,11 +15,6 @@ final class Router {
     func back() { if !path.isEmpty { path.removeLast() } }
     func popToRoot() { path.removeAll() }
     
-    /*
-    func openExercise(_ id: Exercise.ID, in topicID: Topic.ID) {
-        path = [.topic(topicID), .exercise(id)]
-    }
-     */
     func finishSurvey() { popToRoot() }
     func finishTutorial() { popToRoot() }
 }

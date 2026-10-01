@@ -1,0 +1,32 @@
+[
+  {
+    "id": "while",
+    "difficultRate": 1,
+    "title": "Ciclo while",
+    "descriptionTopic": "Repetir código mientras se cumpla una condición",
+    "listQuestionEasy": [
+      "sintaxis básica de while",
+      "contar del 1 al 10 con while",
+      "diferencia entre while y repeat-while"
+    ],
+    "listQuestionHard": [
+      "programa complejo con while y condiciones anidadas",
+      "while con break y continue para buscar un valor"
+    ],
+    "status": false
+  },
+  {
+    "id": "for-in",
+    "difficultRate": 1,
+    "title": "Ciclo for-in",
+    "descriptionTopic": "Recorrer rangos y colecciones",
+    "listQuestionEasy": [
+      "recorrer un rango 1...5",
+      "recorrer un array de nombres"
+    ],
+    "listQuestionHard": [
+      "programa que suma solo los números pares de un array"
+    ],
+    "status": false
+  }
+]

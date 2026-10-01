@@ -15,6 +15,7 @@ enum Route: Hashable{
     case leaderboard
     case trophies
      */
-    case tutorial
-    case introduction
+    case topics
+    case topicById(TopicModels.ID)
+    case exercise(topicId: TopicModels.ID, prompt: String)
 }

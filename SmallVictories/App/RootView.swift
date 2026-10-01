@@ -11,10 +11,14 @@ struct RootView: View {
             MainView()
                 .navigationDestination(for: Route.self) { route in
                     switch route {
-                    case .tutorial:
-                        ScreenTutorial()
-                    case .introduction:
-                        Example()
+                    case .topics:
+                        TopicNavigation()
+                    case .topicById(let id):
+                        if let topic = TopicStore.topicById(id: id) {
+                            TopicView(topics: topic)
+                        }
+                    case .exercise(let topicId, let prompt):
+                        ExcerciseView(topicId: topicId, prompt: prompt)
                     }
                 }
         }
