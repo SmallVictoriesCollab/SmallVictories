@@ -10,7 +10,7 @@ import FoundationModels
 
 @Generable
 struct GeneratedExercise {
-    @Guide(description: "Enunciado del ejercicio en español, claro y corto")
+    @Guide(description: "Enunciado del ejercicio en español, claro y corto, no crees código, en el siguiente guide lo harás")
     var question: String
 
     @Guide(description: "Fragmento de código Swift relacionado con la pregunta. Cadena vacía si no hace falta")
@@ -30,11 +30,18 @@ struct GeneratedExercise {
 }
 
 enum ExerciseGeneratorError: LocalizedError {
-    case modelUnavailable(String)
+    case modelUnavailable(SystemLanguageModel.Availability.UnavailableReason)
 
     var errorDescription: String? {
         switch self {
-        case .modelUnavailable(let reason): "Apple Intelligence no está disponible: \(reason)"
+        case .modelUnavailable(.deviceNotEligible):
+            "Este dispositivo no es compatible con Apple Intelligence."
+        case .modelUnavailable(.appleIntelligenceNotEnabled):
+            "Apple Intelligence está desactivado. Actívalo en Ajustes > Apple Intelligence y Siri (en el simulador: en los Ajustes del Mac)."
+        case .modelUnavailable(.modelNotReady):
+            "El modelo de Apple Intelligence todavía se está descargando. Espera unos minutos y reintenta."
+        case .modelUnavailable(let reason):
+            "Apple Intelligence no está disponible: \(reason)"
         }
     }
 }
@@ -45,7 +52,7 @@ struct ExerciseGenerator {
 
     func generate(topic: TopicModels, prompt: String) async throws -> GeneratedExercise {
         if case .unavailable(let reason) = SystemLanguageModel.default.availability {
-            throw ExerciseGeneratorError.modelUnavailable(String(describing: reason))
+            throw ExerciseGeneratorError.modelUnavailable(reason)
         }
 
         // 1. Retrieval
@@ -70,5 +77,36 @@ struct ExerciseGenerator {
 
         // 3. Generation
         return try await session.respond(to: request, generating: GeneratedExercise.self).content
+    }
+
+    /// Prompt de IA (power-up): responde la duda del alumno sin revelar la opción correcta.
+    func answerDoubt(_ doubt: String, about exercise: GeneratedExercise, topic: TopicModels) async throws -> String {
+        if case .unavailable(let reason) = SystemLanguageModel.default.availability {
+            throw ExerciseGeneratorError.modelUnavailable(reason)
+        }
+
+        let context = index.search(doubt, topicId: topic.id, topK: 3)
+            .map(\.text)
+            .joined(separator: "\n---\n")
+
+        let session = LanguageModelSession(instructions: """
+            Eres un tutor de Swift para principiantes que habla español.
+            El alumno está resolviendo un ejercicio y te hace una pregunta.
+            Responde en 2 o 3 frases usando el CONTEXTO para que razone por sí mismo.
+            NUNCA digas cuál opción es la correcta ni cuál es incorrecta.
+            """)
+
+        let request = """
+            CONTEXTO:
+            \(context)
+
+            EJERCICIO: \(exercise.question)
+            \(exercise.codeSnippet)
+            OPCIONES: \(exercise.options.joined(separator: " | "))
+
+            PREGUNTA DEL ALUMNO: \(doubt)
+            """
+
+        return try await session.respond(to: request).content
     }
 }

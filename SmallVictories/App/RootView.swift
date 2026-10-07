@@ -1,12 +1,14 @@
 import Foundation
+import SwiftData
 import SwiftUI
 
 struct RootView: View {
     @State private var router = Router()
+    @Environment(\.modelContext) private var context
+    @Query private var players: [PlayerState]
 
     var body: some View {
         @Bindable var router = router
-        
         NavigationStack(path: $router.path) {
             MainView()
                 .navigationDestination(for: Route.self) { route in
@@ -19,9 +21,16 @@ struct RootView: View {
                         }
                     case .exercise(let topicId, let prompt):
                         ExcerciseView(topicId: topicId, prompt: prompt)
+                    case .bonuses:
+                        BonusesView()
                     }
                 }
         }
         .environment(router)
+        .onAppear{
+            if players.isEmpty{
+                context.insert(PlayerState())
+            }
+        }
     }
 }

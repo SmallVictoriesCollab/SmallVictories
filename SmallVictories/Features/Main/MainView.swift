@@ -21,6 +21,10 @@ struct MainView: View {
             Button("Go to topics"){
                 router.open(.topics)
             }
+
+            Button("Mis bonificaciones"){
+                router.open(.bonuses)
+            }
         }
     }
 }

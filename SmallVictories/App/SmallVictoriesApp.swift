@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct SmallVictoriesApp: App {
@@ -14,5 +15,6 @@ struct SmallVictoriesApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: [PlayerState.self, ExcerciseModels.self, TopicBoost.self])
     }
 }

@@ -18,4 +18,5 @@ enum Route: Hashable{
     case topics
     case topicById(TopicModels.ID)
     case exercise(topicId: TopicModels.ID, prompt: String)
+    case bonuses
 }
