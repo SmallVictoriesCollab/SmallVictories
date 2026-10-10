@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		EAA5C434306B396E001F8321 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = EAA5C433306B396A001F8321 /* .gitignore */; };
+		EAC84A5D3076EA3C0084F9FF /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = EAC84A5C3076EA3C0084F9FF /* Localizable.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -32,6 +33,7 @@
 		EA10802B3048C7B0001D28F4 /* SmallVictoriesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SmallVictoriesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		EA1080353048C7B0001D28F4 /* SmallVictoriesUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SmallVictoriesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		EAA5C433306B396A001F8321 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		EAC84A5C3076EA3C0084F9FF /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -80,6 +82,7 @@
 		EA1080153048C7AE001D28F4 = {
 			isa = PBXGroup;
 			children = (
+				EAC84A5C3076EA3C0084F9FF /* Localizable.xcstrings */,
 				EAA5C433306B396A001F8321 /* .gitignore */,
 				EA10801F3048C7AE001D28F4 /* Products */,
 				EA1080203048C7AE001D28F4 /* SmallVictories */,
@@ -187,9 +190,10 @@
 				};
 			};
 			buildConfigurationList = EA1080193048C7AE001D28F4 /* Build configuration list for PBXProject "SmallVictories" */;
-			developmentRegion = en;
+			developmentRegion = es;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				es,
 				en,
 				Base,
 			);
@@ -212,6 +216,7 @@
 			isa = PBXResourcesBuildPhase;
 			files = (
 				EAA5C434306B396E001F8321 /* .gitignore in Resources */,
+				EAC84A5D3076EA3C0084F9FF /* Localizable.xcstrings in Resources */,
 			);
 		};
 		EA1080293048C7B0001D28F4 /* Resources */ = {
@@ -318,6 +323,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
@@ -375,6 +381,7 @@
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;

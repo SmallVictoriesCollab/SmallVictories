@@ -9,10 +9,13 @@ import Foundation
 import SwiftData
 import SwiftUI
 
-/// Solo lectura: muestra las recompensas permanentes (PlayerState) y las temporales de cada tema (TopicBoost).
+/// Muestra las recompensas permanentes (PlayerState) y las temporales de cada tema (TopicBoost),
+/// y permite restablecerlas todas.
 struct BonusesView: View {
+    @Environment(\.modelContext) private var context
     @Query private var players: [PlayerState]
     @Query private var boosts: [TopicBoost]
+    @State private var showResetConfirmation = false
 
     private var player: PlayerState? { players.first }
 
@@ -40,8 +43,25 @@ struct BonusesView: View {
             } footer: {
                 Text("Se ganan en los ejercicios fáciles y solo valen dentro de su tema.")
             }
+
+            Section {
+                Button("Restablecer estadísticas", role: .destructive) {
+                    showResetConfirmation = true
+                }
+            } footer: {
+                Text("Borra el progreso de todos los temas y todas las bonificaciones.")
+            }
         }
         .navigationTitle("Mis bonificaciones")
+        .confirmationDialog("¿Restablecer todas las estadísticas?",
+                            isPresented: $showResetConfirmation,
+                            titleVisibility: .visible) {
+            Button("Restablecer", role: .destructive) {
+                Rewards.shared.resetAll(player: player, in: context)
+            }
+        } message: {
+            Text("Se perderán los retos completados, los jefes vencidos y todas las bonificaciones. No se puede deshacer.")
+        }
     }
 
     private var timeMultiplierText: String {
@@ -50,7 +70,7 @@ struct BonusesView: View {
         return String(format: "×%.1f (+%d %%)", multiplier, percent)
     }
 
-    private func bonusRow(_ title: String, systemImage: String, color: Color, value: String) -> some View {
+    private func bonusRow(_ title: LocalizedStringKey, systemImage: String, color: Color, value: String) -> some View {
         HStack {
             Label(title, systemImage: systemImage)
                 .foregroundStyle(color)

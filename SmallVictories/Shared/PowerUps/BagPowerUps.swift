@@ -9,7 +9,7 @@ import Foundation
 import SwiftData
 
 /// Ayudas locales: se ganan en retos fáciles y solo valen para el tema (TopicBoost).
-enum LocalPowerUp: CaseIterable {
+enum LocalPowerUp: String, CaseIterable {
     case life
     case time
     case guide
@@ -17,31 +17,41 @@ enum LocalPowerUp: CaseIterable {
 }
 
 /// Recompensas de hito: se ganan al vencer a un jefe y valen para todo el curso (PlayerState).
-enum MilestoneReward: CaseIterable {
+enum MilestoneReward: String, CaseIterable {
     case lives
     case timeMulti
     case aiPrompts
 }
 
 /// Bolsa al azar: reparte todos los casos antes de repetir alguno.
-struct PowerUpBag<Item: CaseIterable> {
-    private var remaining: [Item] = []
+/// Lo que queda en la bolsa se guarda en UserDefaults para que no se reinicie al cerrar la app.
+struct PowerUpBag<Item: CaseIterable & RawRepresentable> where Item.RawValue == String {
+    let key: String
+    var defaults: UserDefaults = .standard
 
-    mutating func next() -> Item {
+    func next() -> Item {
+        var remaining = (defaults.stringArray(forKey: key) ?? []).compactMap(Item.init(rawValue:))
         if remaining.isEmpty {
             remaining = Array(Item.allCases).shuffled()
         }
-        return remaining.removeLast()
+        let item = remaining.removeLast()
+        defaults.set(remaining.map(\.rawValue), forKey: key)
+        return item
+    }
+
+    /// Vacía la bolsa (útil al cambiar de participante).
+    func reset() {
+        defaults.removeObject(forKey: key)
     }
 }
 
 extension LocalPowerUp {
     var label: String {
         switch self {
-        case .life:  "+1 vida en este tema"
-        case .time:  "+30 s en este tema"
-        case .guide: "+1 prompt de IA en este tema"
-        case .docs:  "Documentación desbloqueada"
+        case .life:  String(localized: "+1 vida en este tema")
+        case .time:  String(localized: "+30 s en este tema")
+        case .guide: String(localized: "+1 prompt de IA en este tema")
+        case .docs:  String(localized: "Documentación desbloqueada")
         }
     }
 }
@@ -49,9 +59,9 @@ extension LocalPowerUp {
 extension MilestoneReward {
     var label: String {
         switch self {
-        case .lives:     "+1 vida permanente"
-        case .timeMulti: "+10 % de tiempo permanente"
-        case .aiPrompts: "+1 prompt de IA permanente"
+        case .lives:     String(localized: "+1 vida permanente")
+        case .timeMulti: String(localized: "+\(10) % de tiempo permanente")
+        case .aiPrompts: String(localized: "+1 prompt de IA permanente")
         }
     }
 }
@@ -82,8 +92,8 @@ extension PlayerState {
 final class Rewards {
     static let shared = Rewards()
 
-    private var localBag = PowerUpBag<LocalPowerUp>()
-    private var milestoneBag = PowerUpBag<MilestoneReward>()
+    private let localBag = PowerUpBag<LocalPowerUp>(key: "bag.localPowerUps")
+    private let milestoneBag = PowerUpBag<MilestoneReward>(key: "bag.milestoneRewards")
 
     /// Llamar al completar un reto fácil por primera vez.
     @discardableResult
@@ -103,5 +113,16 @@ final class Rewards {
         let reward = milestoneBag.next()
         player.apply(reward)
         return reward
+    }
+
+    /// Deja todo como recién instalado: progreso de temas, recompensas permanentes y bolsas.
+    func resetAll(player: PlayerState?, in context: ModelContext) {
+        try? context.delete(model: TopicBoost.self)
+        player?.lives = 0
+        player?.promptCount = 0
+        player?.timeMultiplier = 1.0
+        localBag.reset()
+        milestoneBag.reset()
+        try? context.save()
     }
 }

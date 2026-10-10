@@ -16,7 +16,7 @@ struct ExcerciseView:View {
     let topicId: TopicModels.ID
     let prompt: String
 
-    @State private var exercise: GeneratedExercise?
+    @State private var exercise: Exercise?
     @State private var errorMessage: String?
     @State private var selectedIndex: Int?
     @State private var showHint = false
@@ -101,7 +101,7 @@ struct ExcerciseView:View {
     }
 
     @ViewBuilder
-    private func exerciseContent(_ exercise: GeneratedExercise) -> some View {
+    private func exerciseContent(_ exercise: Exercise) -> some View {
         Text(exercise.question)
             .font(.headline)
 
@@ -110,7 +110,7 @@ struct ExcerciseView:View {
                 .font(.system(.body, design: .monospaced))
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.gray.opacity(0.15), in: .rect(cornerRadius: 8))
+                .background(.gray.opacity(0.15), in: .rect(cornerRadius: 8))            
         }
 
         ForEach(Array(exercise.options.enumerated()), id: \.offset) { index, option in
@@ -151,13 +151,15 @@ struct ExcerciseView:View {
         } else if isHard {
             aiHelp(exercise)
         } else {
-            Button(showHint ? exercise.hint : "Ver pista") { showHint = true }
+            Button { showHint = true } label: {
+                if showHint { Text(exercise.hint) } else { Text("Ver pista") }
+            }
         }
     }
 
     /// En los difíciles no hay pista fija: el alumno gasta prompts para preguntarle a la IA.
     @ViewBuilder
-    private func aiHelp(_ exercise: GeneratedExercise) -> some View {
+    private func aiHelp(_ exercise: Exercise) -> some View {
         if let aiAnswer {
             Text(aiAnswer)
                 .padding(12)
@@ -180,7 +182,7 @@ struct ExcerciseView:View {
     }
 
     /// Solo se gasta el prompt si la IA respondió. Orden: entrada → tema → permanentes.
-    private func ask(about exercise: GeneratedExercise) async {
+    private func ask(about exercise: Exercise) async {
         guard let topic else { return }
         isAsking = true
         defer { isAsking = false }
@@ -217,7 +219,7 @@ struct ExcerciseView:View {
 
     private func loadExercise() async {
         guard let topic else {
-            errorMessage = "No se encontró el tema \(topicId)"
+            errorMessage = String(localized: "No se encontró el tema \(topicId)")
             return
         }
         exercise = nil
@@ -263,7 +265,7 @@ struct ExcerciseView:View {
             guard !boost.completedEasy.contains(prompt) else { return }
             boost.completedEasy.append(prompt)
             let powerUp = Rewards.shared.grantLocal(topicId: topicId, in: context)
-            rewardMessage = "Power-up: \(powerUp.label)"
+            rewardMessage = String(localized: "Power-up: \(powerUp.label)")
             return
         }
 
@@ -275,9 +277,9 @@ struct ExcerciseView:View {
         if allBeaten, !boost.bossDefeated, let player {
             boost.bossDefeated = true
             let reward = Rewards.shared.grantMilestone(to: player)
-            rewardMessage = "¡Jefe vencido! 🏆 \(reward.label)"
+            rewardMessage = String(localized: "¡Jefe vencido! 🏆 \(reward.label)")
         } else if !boost.bossDefeated {
-            rewardMessage = "Reto superado (\(boost.completedHard.count)/\(hardPrompts.count))"
+            rewardMessage = String(localized: "Reto superado (\(boost.completedHard.count)/\(hardPrompts.count))")
         }
     }
 }
