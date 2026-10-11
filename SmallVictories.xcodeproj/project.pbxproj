@@ -52,10 +52,10 @@
 			path = SmallVictoriesUITests;
 			sourceTree = "<group>";
 		};
-		EAA5C3D93068AFF7001F8321 /* qwen3_1_7b_4bit_dynamic */ = {
+		EAF98A35307C188500DBB419 /* Qwen2.5-Coder-3B-macOS */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			name = qwen3_1_7b_4bit_dynamic;
-			path = ../models_and_train/train_models/qwen3_1_7b_4bit_dynamic;
+			name = "Qwen2.5-Coder-3B-macOS";
+			path = "../models_and_train/coreai-models/exports/Qwen2.5-Coder-3B-macOS";
 			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -82,13 +82,13 @@
 		EA1080153048C7AE001D28F4 = {
 			isa = PBXGroup;
 			children = (
+				EAF98A35307C188500DBB419 /* Qwen2.5-Coder-3B-macOS */,
 				EAC84A5C3076EA3C0084F9FF /* Localizable.xcstrings */,
 				EAA5C433306B396A001F8321 /* .gitignore */,
 				EA10801F3048C7AE001D28F4 /* Products */,
 				EA1080203048C7AE001D28F4 /* SmallVictories */,
 				EA10802E3048C7B0001D28F4 /* SmallVictoriesTests */,
 				EA1080383048C7B0001D28F4 /* SmallVictoriesUITests */,
-				EAA5C3D93068AFF7001F8321 /* qwen3_1_7b_4bit_dynamic */,
 			);
 			sourceTree = "<group>";
 		};
@@ -117,7 +117,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				EA1080203048C7AE001D28F4 /* SmallVictories */,
-				EAA5C3D93068AFF7001F8321 /* qwen3_1_7b_4bit_dynamic */,
+				EAF98A35307C188500DBB419 /* Qwen2.5-Coder-3B-macOS */,
 			);
 			name = SmallVictories;
 			productName = SmallVictories;

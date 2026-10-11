@@ -13,6 +13,7 @@ struct ExcerciseView:View {
     @Environment(Router.self) private var router
     @Environment(\.modelContext) private var context
     @Query private var players: [PlayerState]
+    @AppStorage(StudyMode.storageKey) private var mode = StudyMode.initial
     let topicId: TopicModels.ID
     let prompt: String
 
@@ -20,6 +21,7 @@ struct ExcerciseView:View {
     @State private var errorMessage: String?
     @State private var selectedIndex: Int?
     @State private var showHint = false
+    @State private var showDocs = false
 
     // Reto difícil
     @State private var boost: TopicBoost?
@@ -41,7 +43,8 @@ struct ExcerciseView:View {
 
     private var topic: TopicModels? { TopicStore.topicById(id: topicId) }
     private var player: PlayerState? { players.first }
-    private var isHard: Bool { topic?.listQuestionHard.contains(prompt) ?? false }
+    private var difficulty: Difficulty { topic?.difficulty(of: prompt) ?? .easy }
+    private var isHard: Bool { difficulty == .hard }
     private var isAnswered: Bool { selectedIndex != nil || timedOut }
 
     /// Prompt de entrada + prompts del tema (TopicBoost.guides) + permanentes (PlayerState.promptCount).
@@ -83,6 +86,15 @@ struct ExcerciseView:View {
         }
         .navigationTitle("Ejercicio")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            // El tiempo del jefe NO se pausa aquí: la documentación es gratis e ilimitada.
+            if boost?.docsUnlocked == true {
+                Button("Documentación", systemImage: "doc.text.fill") { showDocs = true }
+            }
+        }
+        .sheet(isPresented: $showDocs) {
+            if let topic { DocsView(topic: topic) }
+        }
         .task { await setup() }
         .task(id: round) { await runTimer() }
     }
@@ -102,6 +114,19 @@ struct ExcerciseView:View {
 
     @ViewBuilder
     private func exerciseContent(_ exercise: Exercise) -> some View {
+        // Los fáciles son introducción: primero se lee el fragmento de documentación del ejercicio.
+        if difficulty == .easy, let intro = exercise.sources.first {
+            VStack(alignment: .leading, spacing: 6) {
+                Label("Introducción", systemImage: "book.fill")
+                    .font(.subheadline.bold())
+                    .foregroundStyle(.blue)
+                Text(intro.text)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.blue.opacity(0.1), in: .rect(cornerRadius: 8))
+        }
+
         Text(exercise.question)
             .font(.headline)
 
@@ -139,13 +164,15 @@ struct ExcerciseView:View {
                     .foregroundStyle(.green)
             }
 
-            if !isHard || correct {
+            if correct && mode == .linear {
+                linearNextButton
+            } else if !isHard || correct {
                 Button("Otro ejercicio") { Task { await loadExercise() } }
             } else if livesLeft > 0 {
                 Text("Te quedan \(livesLeft) vida(s)")
                 Button("Siguiente intento") { Task { await loadExercise() } }
             } else {
-                Text("Derrota 💀 Practica los fáciles para conseguir más ayudas.")
+                Text("Derrota 💀 Practica los intermedios para conseguir más ayudas.")
                 Button("Volver al tema") { router.back() }
             }
         } else if isHard {
@@ -154,6 +181,18 @@ struct ExcerciseView:View {
             Button { showHint = true } label: {
                 if showHint { Text(exercise.hint) } else { Text("Ver pista") }
             }
+        }
+    }
+
+    /// En modo lineal la app decide qué sigue: el primer ejercicio sin completar del tema.
+    @ViewBuilder
+    private var linearNextButton: some View {
+        if let next = topic?.nextPrompt(after: boost) {
+            Button("Siguiente ejercicio") {
+                router.replaceLast(with: .exercise(topicId: topicId, prompt: next))
+            }
+        } else {
+            Button("Volver al tema") { router.back() }
         }
     }
 
@@ -255,32 +294,13 @@ struct ExcerciseView:View {
     }
 
     private func finish(correct: Bool) {
-        guard let boost else { return }
+        guard let boost, let topic else { return }
         if !correct {
             if isHard { livesLeft -= 1 }
             return
         }
-
-        if !isHard {
-            guard !boost.completedEasy.contains(prompt) else { return }
-            boost.completedEasy.append(prompt)
-            let powerUp = Rewards.shared.grantLocal(topicId: topicId, in: context)
-            rewardMessage = String(localized: "Power-up: \(powerUp.label)")
-            return
-        }
-
-        if !boost.completedHard.contains(prompt) {
-            boost.completedHard.append(prompt)
-        }
-        let hardPrompts = topic?.listQuestionHard ?? []
-        let allBeaten = hardPrompts.allSatisfy(boost.completedHard.contains)
-        if allBeaten, !boost.bossDefeated, let player {
-            boost.bossDefeated = true
-            let reward = Rewards.shared.grantMilestone(to: player)
-            rewardMessage = String(localized: "¡Jefe vencido! 🏆 \(reward.label)")
-        } else if !boost.bossDefeated {
-            rewardMessage = String(localized: "Reto superado (\(boost.completedHard.count)/\(hardPrompts.count))")
-        }
+        let outcome = Rewards.shared.recordCorrect(prompt: prompt, topic: topic, boost: boost, player: player)
+        rewardMessage = outcome.message
     }
 }
 

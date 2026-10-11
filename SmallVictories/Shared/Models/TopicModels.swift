@@ -13,6 +13,22 @@ struct TopicModels: Identifiable, Codable, Hashable {
     var title: String
     var descriptionTopic: String
     var listQuestionEasy: [String]
+    var listQuestionMedium: [String]
     var listQuestionHard: [String]
     var status: Bool
+}
+
+enum Difficulty {
+    case easy
+    case medium
+    case hard
+}
+
+extension TopicModels {
+    /// Dificultad de un prompt según la lista del tema en la que aparece.
+    func difficulty(of prompt: String) -> Difficulty {
+        if listQuestionHard.contains(prompt) { return .hard }
+        if listQuestionMedium.contains(prompt) { return .medium }
+        return .easy
+    }
 }

@@ -9,9 +9,10 @@ import SwiftUI
 struct TutorialView: View {
     let onFinish: () -> Void
 
-    @State private var currentId = TutorialContent.steps.first?.id ?? ""
+    @AppStorage(StudyMode.storageKey) private var mode = StudyMode.initial
+    @State private var currentId = TutorialContent.firstStepId
 
-    private var steps: [TutorialStep] { TutorialContent.steps }
+    private var steps: [TutorialStep] { TutorialContent.steps(for: mode) }
     private var isLastStep: Bool { currentId == steps.last?.id }
 
     var body: some View {

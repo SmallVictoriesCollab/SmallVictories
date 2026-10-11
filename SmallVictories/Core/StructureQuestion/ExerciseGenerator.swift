@@ -40,6 +40,8 @@ struct Exercise {
     let explanation: String
     /// false si el modelo no siguió el formato (p. ej. la correcta es solo "C"); el generador lo reintenta.
     let isValid: Bool
+    /// Fragmentos de knowledge.json usados para generarlo; el primero es la introducción de los fáciles.
+    var sources: [DocChunk] = []
 
     init(question: String, codeSnippet: String, correctAnswer: String, wrongAnswers: [String],
          hint: String, explanation: String) {
@@ -113,7 +115,8 @@ struct ExerciseGenerator {
         }
 
         // 1. Retrieval
-        let context = index.search(prompt, topicId: topic.id, topK: 3)
+        let sources = index.search(prompt, topicId: topic.id, topK: 3)
+        let context = sources
             .map(\.text)
             .joined(separator: "\n---\n")
 
@@ -146,6 +149,7 @@ struct ExerciseGenerator {
             exercise = try await attempt()
             attempts += 1
         }
+        exercise.sources = sources
         return exercise
     }
 

@@ -12,9 +12,12 @@ import SwiftUI
 struct TopicNavigation: View {
     @Environment(Router.self) private var router
     @Query private var boosts: [TopicBoost]
+    @AppStorage(StudyMode.storageKey) private var mode = StudyMode.initial
 
     var body: some View {
         List(TopicStore.all) { topic in
+            // En modo lineal, un tema se abre al vencer al jefe del anterior.
+            let locked = !mode.canOpen(topic, in: TopicStore.all, boosts: boosts)
             Button {
                 router.open(.topicById(topic.id))
             } label: {
@@ -27,9 +30,17 @@ struct TopicNavigation: View {
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
-                    status(of: topic)
+                    if locked {
+                        Image(systemName: "lock.fill")
+                            .foregroundStyle(.secondary)
+                            .accessibilityLabel("Bloqueado")
+                    } else {
+                        status(of: topic)
+                    }
                 }
             }
+            .disabled(locked)
+            .accessibilityIdentifier("topic.\(topic.id)")
         }
         .navigationTitle("Temas")
     }

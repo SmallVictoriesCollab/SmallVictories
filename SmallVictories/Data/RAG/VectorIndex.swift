@@ -41,6 +41,11 @@ final class VectorIndex {
             .map(\.0)
     }
 
+    /// Todos los fragmentos de un tema en el orden de knowledge.json (para DocsView).
+    func chunks(for topicId: String) -> [DocChunk] {
+        items.map(\.chunk).filter { $0.topicId == topicId }
+    }
+
     private func buildItems() -> [Item] {
         guard let url = Bundle.main.url(forResource: "knowledge", withExtension: "json") else {
             print("No se encontró knowledge.json en el bundle")

@@ -144,6 +144,16 @@
         }
       }
     },
+    "📖 ¡Documentación desbloqueada! Ábrela desde cualquier ejercicio del tema" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "📖 Documentation unlocked! Open it from any exercise in this topic"
+          }
+        }
+      }
+    },
     "Apple Intelligence está desactivado. Actívalo en Ajustes > Apple Intelligence y Siri (en el simulador: en los Ajustes del Mac)." : {
       "localizations" : {
         "en" : {
@@ -205,14 +215,36 @@
             "value" : "Each topic, like the while or for-in loop, has easy exercises to practice with and hard challenges to show what you know."
           }
         }
+      },
+      "extractionState" : "stale"
+    },
+    "Cerrar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
       }
     },
     "Derrota 💀 Practica los fáciles para conseguir más ayudas." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Defeat 💀 Practice the easy ones to earn more help."
+          }
+        }
+      }
+    },
+    "Derrota 💀 Practica los intermedios para conseguir más ayudas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Defeat 💀 Practice the medium exercises to earn more help."
           }
         }
       }
@@ -247,12 +279,33 @@
         }
       }
     },
+    "Documentación" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documentation"
+          }
+        }
+      }
+    },
     "Documentación desbloqueada" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Documentation unlocked"
+          }
+        }
+      }
+    },
+    "Documentación: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documentation: %@"
           }
         }
       }
@@ -285,7 +338,8 @@
             "value" : "Choose a topic"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Empezar" : {
       "localizations" : {
@@ -327,6 +381,16 @@
         }
       }
     },
+    "Fáciles 📖" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Easy 📖"
+          }
+        }
+      }
+    },
     "Generando ejercicio…" : {
       "localizations" : {
         "en" : {
@@ -343,6 +407,36 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Incorrect"
+          }
+        }
+      }
+    },
+    "Intermedios" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium"
+          }
+        }
+      }
+    },
+    "Introducción" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduction"
+          }
+        }
+      }
+    },
+    "Introducción (%lld/%lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduction (%lld/%lld)"
           }
         }
       }
@@ -461,7 +555,8 @@
             "value" : "Practice with the easy ones"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Pregúntale a la IA…" : {
       "localizations" : {
@@ -553,7 +648,8 @@
             "value" : "Earned in the easy exercises, and only count within their topic."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Se perderán los retos completados, los jefes vencidos y todas las bonificaciones. No se puede deshacer." : {
 
@@ -596,7 +692,8 @@
             "value" : "No clock or lives, and a hint if you need one. The first time you get each one right, you earn a power-up for that topic: a life, +30 s, an AI prompt, or the documentation."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "SmallVictories" : {
       "localizations" : {
@@ -756,6 +853,196 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Back to topic"
+          }
+        }
+      }
+    },
+    "Cada tema, como el ciclo while o for-in, tiene ejercicios fáciles para empezar, intermedios para practicar y retos difíciles para demostrar lo que sabes." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each topic, like the while or for-in loop, has easy exercises to get started, medium ones to practice, and hard challenges to show what you know."
+          }
+        }
+      }
+    },
+    "Empieza con los fáciles" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start with the easy ones"
+          }
+        }
+      }
+    },
+    "Son la introducción: lees un fragmento de la documentación y respondes un ejercicio sencillo, sin reloj ni vidas. Al completarlos todos desbloqueas la documentación del tema, que puedes abrir desde cualquier ejercicio." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They're the introduction: you read a piece of the documentation and answer a simple exercise, with no timer or lives. Complete them all to unlock the topic's documentation, which you can open from any exercise."
+          }
+        }
+      }
+    },
+    "Practica con los intermedios" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Practice with the medium ones"
+          }
+        }
+      }
+    },
+    "Aplica lo aprendido en casos pequeños, también sin reloj y con pista. La primera vez que aciertas cada uno ganas un power-up para ese tema: una vida, +30 s o un prompt de IA." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply what you learned to small cases, also with no timer and with a hint. The first time you get each one right you earn a power-up for that topic: a life, +30 s or an AI prompt."
+          }
+        }
+      }
+    },
+    "Se ganan en los ejercicios intermedios y solo valen dentro de su tema." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earned in medium exercises and only valid within their topic."
+          }
+        }
+      }
+    },
+    "A · Lineal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A · Linear"
+          }
+        }
+      }
+    },
+    "B · Autonomía" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "B · Autonomy"
+          }
+        }
+      }
+    },
+    "Modo del estudio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Study mode"
+          }
+        }
+      }
+    },
+    "A: los ejercicios se desbloquean uno por uno y los temas al vencer al jefe anterior. B: todo está abierto. Al cambiar de modo, el tutorial se vuelve a mostrar para explicar las reglas nuevas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A: exercises unlock one by one and topics unlock after beating the previous boss. B: everything is open. Changing the mode shows the tutorial again to explain the new rules."
+          }
+        }
+      }
+    },
+    "Investigador" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Researcher"
+          }
+        }
+      }
+    },
+    "Listo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "Bloqueado" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locked"
+          }
+        }
+      }
+    },
+    "Siguiente ejercicio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next exercise"
+          }
+        }
+      }
+    },
+    "Temas y ejercicios" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Topics and exercises"
+          }
+        }
+      }
+    },
+    "Sigue el camino" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follow the path"
+          }
+        }
+      }
+    },
+    "Los ejercicios se desbloquean uno por uno: primero los fáciles, luego los intermedios y al final el jefe. Al vencer al jefe se abre el siguiente tema." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercises unlock one by one: first the easy ones, then the medium ones and finally the boss. Beating the boss opens the next topic."
+          }
+        }
+      }
+    },
+    "Tú eliges el camino" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You choose the path"
+          }
+        }
+      }
+    },
+    "Todos los temas y ejercicios están abiertos. Hazlos en el orden que quieras: puedes ir directo al jefe o volver a los fáciles cuando lo necesites." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All topics and exercises are open. Do them in any order you like: you can go straight to the boss or go back to the easy ones whenever you need."
           }
         }
       }

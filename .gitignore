@@ -24,8 +24,3 @@ Carthage/Build/
 # ========================
 .DS_Store
 
-# Documents
-# ========================
-/qwen3_1_7b_4bit_dynamic
-/SmallVictoriesTests
-/SmallVictoriesUITests

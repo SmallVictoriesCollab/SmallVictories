@@ -41,7 +41,7 @@ struct BonusesView: View {
             } header: {
                 Text("Temporales por tema")
             } footer: {
-                Text("Se ganan en los ejercicios fáciles y solo valen dentro de su tema.")
+                Text("Se ganan en los ejercicios intermedios y solo valen dentro de su tema.")
             }
 
             Section {

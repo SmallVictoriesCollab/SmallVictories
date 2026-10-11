@@ -20,6 +20,7 @@ final class TopicBoost {
 
     // Progreso: para dar cada recompensa solo la primera vez.
     var completedEasy: [String] = []
+    var completedMedium: [String] = []
     var completedHard: [String] = []
     var bossDefeated: Bool = false
 

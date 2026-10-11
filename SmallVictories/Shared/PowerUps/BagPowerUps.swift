@@ -8,12 +8,12 @@
 import Foundation
 import SwiftData
 
-/// Ayudas locales: se ganan en retos fáciles y solo valen para el tema (TopicBoost).
+/// Ayudas locales: se ganan en retos medios y solo valen para el tema (TopicBoost).
+/// La documentación no está aquí: se desbloquea al completar todos los fáciles.
 enum LocalPowerUp: String, CaseIterable {
     case life
     case time
     case guide
-    case docs
 }
 
 /// Recompensas de hito: se ganan al vencer a un jefe y valen para todo el curso (PlayerState).
@@ -51,7 +51,6 @@ extension LocalPowerUp {
         case .life:  String(localized: "+1 vida en este tema")
         case .time:  String(localized: "+30 s en este tema")
         case .guide: String(localized: "+1 prompt de IA en este tema")
-        case .docs:  String(localized: "Documentación desbloqueada")
         }
     }
 }
@@ -72,7 +71,6 @@ extension TopicBoost {
         case .life:  extraLives += 1
         case .time:  extraSeconds += 30
         case .guide: guides += 1
-        case .docs:  docsUnlocked = true
         }
     }
 }
@@ -92,17 +90,19 @@ extension PlayerState {
 final class Rewards {
     static let shared = Rewards()
 
-    private let localBag = PowerUpBag<LocalPowerUp>(key: "bag.localPowerUps")
-    private let milestoneBag = PowerUpBag<MilestoneReward>(key: "bag.milestoneRewards")
+    private let localBag: PowerUpBag<LocalPowerUp>
+    private let milestoneBag: PowerUpBag<MilestoneReward>
 
-    /// Llamar al completar un reto fácil por primera vez.
+    /// `defaults` se puede cambiar en los tests para no tocar las bolsas reales de la app.
+    init(defaults: UserDefaults = .standard) {
+        localBag = PowerUpBag(key: "bag.localPowerUps", defaults: defaults)
+        milestoneBag = PowerUpBag(key: "bag.milestoneRewards", defaults: defaults)
+    }
+
+    /// Llamar al completar un reto medio por primera vez.
     @discardableResult
-    func grantLocal(topicId: String, in context: ModelContext) -> LocalPowerUp {
-        let boost = TopicBoost.forTopic(topicId, in: context)
-        var powerUp = localBag.next()
-        if powerUp == .docs && boost.docsUnlocked {
-            powerUp = localBag.next()
-        }
+    func grantLocal(to boost: TopicBoost) -> LocalPowerUp {
+        let powerUp = localBag.next()
         boost.apply(powerUp)
         return powerUp
     }
@@ -117,7 +117,11 @@ final class Rewards {
 
     /// Deja todo como recién instalado: progreso de temas, recompensas permanentes y bolsas.
     func resetAll(player: PlayerState?, in context: ModelContext) {
-        try? context.delete(model: TopicBoost.self)
+        // Uno por uno y no con delete(model:): el borrado masivo solo ve lo que ya está guardado,
+        // así que el progreso pendiente de autoguardado sobrevivía al reinicio.
+        for boost in (try? context.fetch(FetchDescriptor<TopicBoost>())) ?? [] {
+            context.delete(boost)
+        }
         player?.lives = 0
         player?.promptCount = 0
         player?.timeMultiplier = 1.0

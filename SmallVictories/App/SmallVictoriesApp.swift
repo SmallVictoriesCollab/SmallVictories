@@ -10,11 +10,13 @@ import SwiftData
 
 @main
 struct SmallVictoriesApp: App {
+    /// Los tests de UI arrancan con `-uiTesting` para usar datos en memoria y empezar sin progreso.
+    private let isUITesting = ProcessInfo.processInfo.arguments.contains("-uiTesting")
 
     var body: some Scene {
         WindowGroup {
             ContentView()
         }
-        .modelContainer(for: [PlayerState.self, TopicBoost.self])
+        .modelContainer(for: [PlayerState.self, TopicBoost.self], inMemory: isUITesting)
     }
 }

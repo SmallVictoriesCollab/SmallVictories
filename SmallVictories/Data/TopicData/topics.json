@@ -9,6 +9,10 @@
       "contar del 1 al 10 con while",
       "diferencia entre while y repeat-while"
     ],
+    "listQuestionMedium": [
+      "encontrar el error que causa un ciclo infinito en un while",
+      "elegir entre while y repeat-while según el caso"
+    ],
     "listQuestionHard": [
       "programa complejo con while y condiciones anidadas",
       "while con break y continue para buscar un valor"
@@ -23,6 +27,10 @@
     "listQuestionEasy": [
       "recorrer un rango 1...5",
       "recorrer un array de nombres"
+    ],
+    "listQuestionMedium": [
+      "diferencia entre el rango 1...5 y 1..<5 en un for-in",
+      "recorrer un array con enumerated() para obtener la posición"
     ],
     "listQuestionHard": [
       "programa que suma solo los números pares de un array"

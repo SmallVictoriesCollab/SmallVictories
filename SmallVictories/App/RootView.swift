@@ -22,6 +22,7 @@ struct RootView: View {
                         }
                     case .exercise(let topicId, let prompt):
                         ExcerciseView(topicId: topicId, prompt: prompt)
+                            .id("\(topicId)|\(prompt)") // estado nuevo al pasar al siguiente ejercicio
                     case .bonuses:
                         BonusesView()
                     }

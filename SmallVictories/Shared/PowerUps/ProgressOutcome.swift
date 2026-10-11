@@ -1,0 +1,78 @@
+//
+//  ProgressOutcome.swift
+//  SmallVictories
+//
+//  Created by Enrique Antonio Pires Rodríguez on 11/10/26.
+//
+
+import Foundation
+
+/// Qué pasó al acertar un ejercicio. La vista solo lo convierte en mensaje,
+/// así la lógica de premios se puede probar sin la interfaz.
+enum ProgressOutcome: Equatable {
+    /// Ya estaba completado (o el jefe ya estaba vencido): no hay nada nuevo que mostrar.
+    case none
+    case easyProgress(done: Int, total: Int)
+    case docsUnlocked
+    case powerUp(LocalPowerUp)
+    case bossProgress(beaten: Int, total: Int)
+    case bossDefeated(MilestoneReward)
+
+    var message: String? {
+        switch self {
+        case .none:
+            nil
+        case .easyProgress(let done, let total):
+            String(localized: "Introducción (\(done)/\(total))")
+        case .docsUnlocked:
+            String(localized: "📖 ¡Documentación desbloqueada! Ábrela desde cualquier ejercicio del tema")
+        case .powerUp(let powerUp):
+            String(localized: "Power-up: \(powerUp.label)")
+        case .bossProgress(let beaten, let total):
+            String(localized: "Reto superado (\(beaten)/\(total))")
+        case .bossDefeated(let reward):
+            String(localized: "¡Jefe vencido! 🏆 \(reward.label)")
+        }
+    }
+}
+
+extension Rewards {
+    /// Registra un acierto y entrega el premio que toque según la dificultad:
+    /// - Fácil: sin power-up; completar todos los fáciles desbloquea la documentación.
+    /// - Intermedio: un power-up del tema la primera vez.
+    /// - Difícil: progreso del jefe y recompensa permanente al vencerlo.
+    func recordCorrect(prompt: String, topic: TopicModels, boost: TopicBoost,
+                       player: PlayerState?) -> ProgressOutcome {
+        switch topic.difficulty(of: prompt) {
+        case .easy:
+            if !boost.completedEasy.contains(prompt) {
+                boost.completedEasy.append(prompt)
+            }
+            guard !boost.docsUnlocked else { return .none }
+            let easyPrompts = topic.listQuestionEasy
+            let done = easyPrompts.filter(boost.completedEasy.contains).count
+            if done == easyPrompts.count {
+                boost.docsUnlocked = true
+                return .docsUnlocked
+            }
+            return .easyProgress(done: done, total: easyPrompts.count)
+
+        case .medium:
+            guard !boost.completedMedium.contains(prompt) else { return .none }
+            boost.completedMedium.append(prompt)
+            return .powerUp(grantLocal(to: boost))
+
+        case .hard:
+            if !boost.completedHard.contains(prompt) {
+                boost.completedHard.append(prompt)
+            }
+            guard !boost.bossDefeated else { return .none }
+            let hardPrompts = topic.listQuestionHard
+            if hardPrompts.allSatisfy(boost.completedHard.contains), let player {
+                boost.bossDefeated = true
+                return .bossDefeated(grantMilestone(to: player))
+            }
+            return .bossProgress(beaten: boost.completedHard.count, total: hardPrompts.count)
+        }
+    }
+}

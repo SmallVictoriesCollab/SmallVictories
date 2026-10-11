@@ -13,9 +13,39 @@ struct TutorialStep: Identifiable {
     let message: LocalizedStringResource
 }
 
-/// Textos del tutorial. Para añadir o cambiar pasos, edita solo esta lista.
+/// Textos del tutorial. Para añadir o cambiar pasos, edita `common`; las reglas de cada modo están en `pathStep`.
 enum TutorialContent {
-    static let steps: [TutorialStep] = [
+    /// Pasos comunes + el paso que explica las reglas del modo del estudio (antes del último).
+    static func steps(for mode: StudyMode) -> [TutorialStep] {
+        var steps = common
+        steps.insert(pathStep(for: mode), at: steps.count - 1)
+        return steps
+    }
+
+    static var firstStepId: String { common.first?.id ?? "" }
+
+    private static func pathStep(for mode: StudyMode) -> TutorialStep {
+        switch mode {
+        case .linear:
+            TutorialStep(
+                id: "path",
+                symbol: "arrow.forward.circle.fill",
+                color: .indigo,
+                title: "Sigue el camino",
+                message: "Los ejercicios se desbloquean uno por uno: primero los fáciles, luego los intermedios y al final el jefe. Al vencer al jefe se abre el siguiente tema."
+            )
+        case .autonomy:
+            TutorialStep(
+                id: "path",
+                symbol: "map.fill",
+                color: .indigo,
+                title: "Tú eliges el camino",
+                message: "Todos los temas y ejercicios están abiertos. Hazlos en el orden que quieras: puedes ir directo al jefe o volver a los fáciles cuando lo necesites."
+            )
+        }
+    }
+
+    private static let common: [TutorialStep] = [
         TutorialStep(
             id: "welcome",
             symbol: "trophy.fill",
@@ -27,15 +57,22 @@ enum TutorialContent {
             id: "topics",
             symbol: "books.vertical.fill",
             color: .blue,
-            title: "Elige un tema",
-            message: "Cada tema, como el ciclo while o for-in, tiene ejercicios fáciles para practicar y retos difíciles para demostrar lo que sabes."
+            title: "Temas y ejercicios",
+            message: "Cada tema, como el ciclo while o for-in, tiene ejercicios fáciles para empezar, intermedios para practicar y retos difíciles para demostrar lo que sabes."
         ),
         TutorialStep(
             id: "easy",
             symbol: "leaf.fill",
             color: .green,
-            title: "Practica con los fáciles",
-            message: "Sin reloj ni vidas, y con pista si la necesitas. La primera vez que aciertas cada uno ganas un power-up para ese tema: una vida, +30 s, un prompt de IA o la documentación."
+            title: "Empieza con los fáciles",
+            message: "Son la introducción: lees un fragmento de la documentación y respondes un ejercicio sencillo, sin reloj ni vidas. Al completarlos todos desbloqueas la documentación del tema, que puedes abrir desde cualquier ejercicio."
+        ),
+        TutorialStep(
+            id: "medium",
+            symbol: "hammer.fill",
+            color: .teal,
+            title: "Practica con los intermedios",
+            message: "Aplica lo aprendido en casos pequeños, también sin reloj y con pista. La primera vez que aciertas cada uno ganas un power-up para ese tema: una vida, +30 s o un prompt de IA."
         ),
         TutorialStep(
             id: "hard",
