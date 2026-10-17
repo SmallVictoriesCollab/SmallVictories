@@ -15,9 +15,11 @@ struct BonusesView: View {
     @Environment(\.modelContext) private var context
     @Query private var players: [PlayerState]
     @Query private var boosts: [TopicBoost]
+    @AppStorage(StudyMode.storageKey) private var mode = StudyMode.initial
     @State private var showResetConfirmation = false
 
-    private var player: PlayerState? { players.first }
+    /// Recompensas permanentes del modo actual.
+    private var player: PlayerState? { players.first { $0.mode == mode } }
 
     var body: some View {
         List {
@@ -31,11 +33,11 @@ struct BonusesView: View {
             } header: {
                 Text("Permanentes")
             } footer: {
-                Text("Se ganan al vencer al jefe de un tema y valen para todo el curso.")
+                Text("Se ganan al vencer al jefe de un tema y valen para todos los temas.")
             }
 
             Section {
-                ForEach(TopicStore.all) { topic in
+                ForEach(TopicStore.topics(for: mode)) { topic in
                     topicRow(topic, boost: boosts.first { $0.topicId == topic.id })
                 }
             } header: {
@@ -57,7 +59,7 @@ struct BonusesView: View {
                             isPresented: $showResetConfirmation,
                             titleVisibility: .visible) {
             Button("Restablecer", role: .destructive) {
-                Rewards.shared.resetAll(player: player, in: context)
+                Rewards.shared.resetAll(in: context)
             }
         } message: {
             Text("Se perderán los retos completados, los jefes vencidos y todas las bonificaciones. No se puede deshacer.")

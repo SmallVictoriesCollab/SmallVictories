@@ -2,8 +2,8 @@
 //  NavigationUITests.swift
 //  SmallVictoriesUITests
 //
-//  Recorre la app como un alumno. No espera a que la IA genere ejercicios
-//  (depende de Apple Intelligence), solo revisa la navegación y los textos.
+//  Recorre la app como un alumno. No responde ejercicios (salen al azar del banco),
+//  solo revisa la navegación y los textos.
 //
 
 import XCTest
@@ -32,9 +32,9 @@ final class NavigationUITests: XCTestCase {
         app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH[cd] %@", text)).firstMatch
     }
 
-    private func openWhileTopic(_ app: XCUIApplication) {
+    private func openOptionalsTopic(_ app: XCUIApplication) {
         app.buttons["Ir a los temas"].tap()
-        let topic = app.staticTexts["Tema: Ciclo while"]
+        let topic = app.buttons["topic.opcionales"]
         XCTAssertTrue(topic.waitForExistence(timeout: 5))
         topic.tap()
     }
@@ -42,26 +42,27 @@ final class NavigationUITests: XCTestCase {
     @MainActor
     func testTopicShowsEasyMediumAndHardSections() {
         let app = launch(skipTutorial: true)
-        openWhileTopic(app)
+        openOptionalsTopic(app)
 
         XCTAssertTrue(header("Fáciles", in: app).waitForExistence(timeout: 5))
         XCTAssertTrue(header("Intermedios", in: app).exists)
-        XCTAssertTrue(header("Dificiles", in: app).exists)
-        XCTAssertTrue(app.buttons["encontrar el error que causa un ciclo infinito en un while"].exists)
+        XCTAssertTrue(header("Difíciles", in: app).exists)
+        XCTAssertTrue(app.buttons["guard let con salida temprana"].exists)
     }
 
     @MainActor
     func testMediumExerciseOpens() {
         let app = launch(skipTutorial: true)
-        openWhileTopic(app)
+        openOptionalsTopic(app)
 
-        let prompt = "elegir entre while y repeat-while según el caso"
+        let prompt = "guard let con salida temprana"
         let row = app.buttons[prompt]
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         row.tap()
 
         XCTAssertTrue(app.navigationBars["Ejercicio"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts[prompt].exists)
+        // En pantalla el prompt sale con mayúscula inicial.
+        XCTAssertEqual(app.staticTexts["exercise.prompt"].label, "Guard let con salida temprana")
     }
 
     @MainActor

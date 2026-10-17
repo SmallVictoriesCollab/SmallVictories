@@ -1,0 +1,1679 @@
+[
+  {
+    "id": "constantes",
+    "block": 1,
+    "title": "Constantes, variables y tipos",
+    "descriptionTopic": "Guardar datos con let y var y conocer sus tipos",
+    "easy": [
+      {
+        "id": "constantes-e1",
+        "title": "let vs var: cuál se puede cambiar",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "constantes-e1-v1",
+            "question": "¿Qué diferencias hay entre let vs var",
+            "codeSnippet": null,
+            "correctAnswer": "Let es una varible que no se puede cambiar, mientras que var si se puede cambiar duante el código",
+            "wrongAnswers": [
+              "Var es una varible que no se puede cambiar, mientras que let si se puede cambiar duante el código",
+              "Var y let son similares, se pueden cambiar"
+            ],
+            "hint": "Siempre recomiendan usar let por defecto para hacer el código más seguro, var es solo para ciertos casos",
+            "explanation": "let es una declaración inmutable, mientras que var se puede modificar."
+          }
+        ]
+      },
+      {
+        "id": "constantes-e2",
+        "title": "inferencia de tipos: qué tipo tiene let x = 3.5",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "constantes-e2-v1",
+            "question": "¿Qué tipo infiere Swift para precio?",
+            "codeSnippet": "let precio = 3.5",
+            "correctAnswer": "Double",
+            "wrongAnswers": [
+              "Int",
+              "Float",
+              "String"
+            ],
+            "hint": "Si un número tiene punto decimal, Swift elige por defecto el tipo con más precisión.",
+            "explanation": "Swift infiere el tipo a partir del valor. Un número con decimales se infiere como Double; Float solo se usa si lo escribes de forma explícita."
+          },
+          {
+            "id": "constantes-e2-v2",
+            "question": "¿Qué tipo infiere Swift para precio?",
+            "codeSnippet": "let nombre = 'Hola'",
+            "correctAnswer": "String",
+            "wrongAnswers": [
+              "Int",
+              "Float",
+              "Double"
+            ],
+            "hint": "Si un número tiene punto decimal, Swift elige por defecto el tipo con más precisión.",
+            "explanation": "Swift infiere el tipo a partir del valor. Un número con decimales se infiere como Double; Float solo se usa si lo escribes de forma explícita."
+          }
+
+        ]
+      },
+      {
+        "id": "constantes-e3",
+        "title": "interpolación de strings con \\(…)",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "constantes-e3-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let nombre = \"Luis\"\nlet edad = 19\nprint(\"Hola, \\(nombre). Tienes \\(edad) años.\")",
+            "correctAnswer": "Hola, Luis. Tienes 19 años.",
+            "wrongAnswers": [
+              "Hola, \\(nombre). Tienes \\(edad) años.",
+              "Hola, nombre. Tienes edad años.",
+              "Hola, Luis. Tienes edad años."
+            ],
+            "hint": "\\(…) dentro de un String se reemplaza por el valor de lo que está entre paréntesis.",
+            "explanation": "La interpolación \\(nombre) pone el valor de nombre dentro del texto, y \\(edad) el de edad."
+          }
+        ]
+      }
+    ],
+    "medium": [
+      {
+        "id": "constantes-m1",
+        "title": "encontrar el error al reasignar una constante",
+        "variants": [
+          {
+            "id": "constantes-m1-v1",
+            "question": "Este código no compila. ¿Qué línea causa el error?",
+            "codeSnippet": "let puntos = 10\nvar vidas = 3\npuntos = puntos + 5\nvidas = vidas - 1",
+            "correctAnswer": "puntos = puntos + 5",
+            "wrongAnswers": [
+              "vidas = vidas - 1",
+              "let puntos = 10",
+              "var vidas = 3"
+            ],
+            "hint": "Busca una línea que intente cambiar algo declarado con let.",
+            "explanation": "puntos es una constante (let), así que no se puede reasignar. vidas sí se puede cambiar porque es var. Para arreglarlo, declara puntos con var."
+          }
+        ]
+      },
+      {
+        "id": "constantes-m2",
+        "title": "sumar Int con Double: cuál línea compila",
+        "variants": [
+          {
+            "id": "constantes-m2-v1",
+            "question": "¿Cuál de estas líneas compila para calcular el total?",
+            "codeSnippet": "let manzanas = 3      // Int\nlet precio = 2.5      // Double",
+            "correctAnswer": "let total = Double(manzanas) * precio",
+            "wrongAnswers": [
+              "let total = manzanas * precio",
+              "let total = Int(manzanas) * precio",
+              "let total: Int = manzanas * precio"
+            ],
+            "hint": "Swift no mezcla Int y Double automáticamente: hay que convertir uno de los dos.",
+            "explanation": "manzanas es Int y precio es Double. Para multiplicarlos hay que convertir manzanas con Double(manzanas). Int(manzanas) sigue siendo Int."
+          }
+        ]
+      }
+    ],
+    "hard": [
+      {
+        "id": "constantes-h1",
+        "title": "predecir el valor final tras +=, -=, *=, / y %",
+        "variants": [
+          {
+            "id": "constantes-h1-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "var x = 7\nx += 3\nx *= 2\nx -= 6\nlet cociente = x / 4\nlet residuo = x % 4\nprint(cociente, residuo)",
+            "correctAnswer": "3 2",
+            "wrongAnswers": [
+              "3.5 2",
+              "2 3",
+              "2 0"
+            ],
+            "hint": "Sigue el valor de x línea por línea. Con Int, / descarta los decimales y % da el residuo.",
+            "explanation": "x pasa por 10, 20 y 14. 14 / 4 = 3 (la división entre Int descarta los decimales) y 14 % 4 = 2 (el residuo)."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "condicionales",
+    "block": 1,
+    "title": "Condicionales",
+    "descriptionTopic": "Tomar decisiones con if, else y switch",
+    "easy": [
+      {
+        "id": "condicionales-e1",
+        "title": "sintaxis básica de if",
+        "docChunk": "if-else-01",
+        "variants": [
+          {
+            "id": "condicionales-e1-v1",
+            "question": "¿Qué imprime este código, en orden?",
+            "codeSnippet": "let temperatura = 30\nif temperatura > 25 {\n    print(\"Hace calor\")\n}\nprint(\"Fin\")",
+            "correctAnswer": "Hace calor / Fin",
+            "wrongAnswers": [
+              "Solo «Fin»",
+              "Solo «Hace calor»",
+              "Nada"
+            ],
+            "hint": "El bloque del if solo se ejecuta si la condición es verdadera; lo que está fuera se ejecuta siempre.",
+            "explanation": "30 > 25 es verdadero, así que se imprime «Hace calor». print(\"Fin\") está fuera del if, así que se imprime siempre."
+          }
+        ]
+      },
+      {
+        "id": "condicionales-e2",
+        "title": "else para el caso contrario",
+        "docChunk": "if-else-02",
+        "variants": [
+          {
+            "id": "condicionales-e2-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let edad = 15\nif edad >= 18 {\n    print(\"Puede votar\")\n} else {\n    print(\"Todavía no puede votar\")\n}",
+            "correctAnswer": "Todavía no puede votar",
+            "wrongAnswers": [
+              "Puede votar",
+              "Las dos frases",
+              "Nada"
+            ],
+            "hint": "else se ejecuta cuando la condición del if es falsa.",
+            "explanation": "15 >= 18 es falso, así que se salta el bloque del if y se ejecuta el del else."
+          }
+        ]
+      },
+      {
+        "id": "condicionales-e3",
+        "title": "operadores de comparación >, == y !=",
+        "docChunk": "if-else-03",
+        "variants": [
+          {
+            "id": "condicionales-e3-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let a = 4\nlet b = 7\nprint(a > b, a == b, a != b)",
+            "correctAnswer": "false false true",
+            "wrongAnswers": [
+              "true false true",
+              "false true false",
+              "false false false"
+            ],
+            "hint": "== pregunta si son iguales y != si son distintos.",
+            "explanation": "4 > 7 es falso, 4 == 7 es falso y 4 != 7 es verdadero."
+          }
+        ]
+      }
+    ],
+    "medium": [
+      {
+        "id": "condicionales-m1",
+        "title": "else if: qué rama se ejecuta",
+        "variants": [
+          {
+            "id": "condicionales-m1-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let puntos = 75\nif puntos >= 90 {\n    print(\"Oro\")\n} else if puntos >= 70 {\n    print(\"Plata\")\n} else if puntos >= 50 {\n    print(\"Bronce\")\n} else {\n    print(\"Sin medalla\")\n}",
+            "correctAnswer": "Plata",
+            "wrongAnswers": [
+              "Bronce",
+              "Plata / Bronce",
+              "Sin medalla"
+            ],
+            "hint": "Swift revisa las condiciones de arriba hacia abajo y se detiene en la primera verdadera.",
+            "explanation": "75 >= 90 es falso; 75 >= 70 es verdadero, así que imprime «Plata» y ya no revisa las demás, aunque 75 >= 50 también sea verdadero."
+          }
+        ]
+      },
+      {
+        "id": "condicionales-m2",
+        "title": "combinar condiciones con && y ||",
+        "variants": [
+          {
+            "id": "condicionales-m2-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let edad = 16\nlet tienePermiso = true\nif edad >= 18 || tienePermiso {\n    print(\"Puede ir\")\n}\nif edad >= 18 && tienePermiso {\n    print(\"Puede manejar\")\n}",
+            "correctAnswer": "Solo «Puede ir»",
+            "wrongAnswers": [
+              "Solo «Puede manejar»",
+              "«Puede ir» y «Puede manejar»",
+              "Nada"
+            ],
+            "hint": "|| necesita que al menos una condición sea verdadera; && necesita que las dos lo sean.",
+            "explanation": "edad >= 18 es falso y tienePermiso es verdadero. Con || basta una verdadera, así que imprime «Puede ir». Con && hacen falta las dos, así que no imprime «Puede manejar»."
+          }
+        ]
+      },
+      {
+        "id": "condicionales-m3",
+        "title": "switch con varios valores en un case",
+        "variants": [
+          {
+            "id": "condicionales-m3-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let dia = \"sábado\"\nswitch dia {\ncase \"sábado\", \"domingo\":\n    print(\"Fin de semana\")\ncase \"lunes\", \"martes\", \"miércoles\", \"jueves\", \"viernes\":\n    print(\"Entre semana\")\ndefault:\n    print(\"Día no válido\")\n}",
+            "correctAnswer": "Fin de semana",
+            "wrongAnswers": [
+              "Entre semana",
+              "Día no válido",
+              "Fin de semana / Día no válido"
+            ],
+            "hint": "Un case puede tener varios valores separados por comas; basta con que coincida uno.",
+            "explanation": "«sábado» es uno de los valores del primer case, así que imprime «Fin de semana». En Swift solo se ejecuta un case: no pasa al siguiente ni al default."
+          }
+        ]
+      }
+    ],
+    "hard": [
+      {
+        "id": "condicionales-h1",
+        "title": "clasificar una calificación: el orden de las condiciones importa",
+        "variants": [
+          {
+            "id": "condicionales-h1-v1",
+            "question": "Este código debería imprimir «Excelente» para 95, pero imprime otra cosa. ¿Cuál es el problema?",
+            "codeSnippet": "let calificacion = 95\nif calificacion >= 60 {\n    print(\"Aprobado\")\n} else if calificacion >= 90 {\n    print(\"Excelente\")\n} else {\n    print(\"Reprobado\")\n}",
+            "correctAnswer": "La condición >= 60 va primero y también atrapa al 95",
+            "wrongAnswers": [
+              "Falta un else if solo para el 95",
+              "Un else if no puede ir después de un if",
+              "Debería usar > en lugar de >="
+            ],
+            "hint": "Swift se queda con la primera condición verdadera, de arriba hacia abajo.",
+            "explanation": "95 >= 60 es verdadero, así que imprime «Aprobado» y nunca llega a revisar >= 90. Hay que poner primero la condición más estricta: calificacion >= 90."
+          }
+        ]
+      },
+      {
+        "id": "condicionales-h2",
+        "title": "switch con rangos y default",
+        "variants": [
+          {
+            "id": "condicionales-h2-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let temperatura = 15\nswitch temperatura {\ncase ..<0:\n    print(\"Congelado\")\ncase 0..<15:\n    print(\"Frío\")\ncase 15...25:\n    print(\"Templado\")\ndefault:\n    print(\"Caluroso\")\n}",
+            "correctAnswer": "Templado",
+            "wrongAnswers": [
+              "Frío",
+              "Frío / Templado",
+              "Caluroso"
+            ],
+            "hint": "0..<15 no incluye el 15; 15...25 sí lo incluye.",
+            "explanation": "15 no entra en 0..<15 porque ..< deja fuera el último número. Sí entra en 15...25, así que imprime «Templado». Swift solo ejecuta el primer case que coincide."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ciclos",
+    "block": 1,
+    "title": "Ciclos",
+    "descriptionTopic": "Repetir código con for-in, while y repeat-while",
+    "easy": [
+      {
+        "id": "ciclos-e1",
+        "title": "for-in con rango cerrado",
+        "docChunk": "for-in-02",
+        "variants": [
+          {
+            "id": "ciclos-e1-v1",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "for n in 1...4 {\n    print(n)\n}",
+            "correctAnswer": "1, 2, 3, 4",
+            "wrongAnswers": [
+              "1, 2, 3",
+              "0, 1, 2, 3, 4",
+              "2, 3, 4"
+            ],
+            "hint": "El operador ... incluye el último número del rango.",
+            "explanation": "El rango cerrado 1...4 va desde el 1 hasta el 4 e incluye los dos extremos, así que imprime 1, 2, 3, 4."
+          },
+          {
+            "id": "ciclos-e1-v2",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "for i in 2...5 {\n    print(i)\n}",
+            "correctAnswer": "2, 3, 4, 5",
+            "wrongAnswers": [
+              "2, 3, 4",
+              "1, 2, 3, 4, 5",
+              "3, 4, 5"
+            ],
+            "hint": "El operador ... incluye el último número del rango.",
+            "explanation": "El rango cerrado 2...5 va desde el 2 hasta el 5 e incluye los dos extremos, así que imprime 2, 3, 4, 5."
+          },
+          {
+            "id": "ciclos-e1-v3",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "for numero in 3...6 {\n    print(numero)\n}",
+            "correctAnswer": "3, 4, 5, 6",
+            "wrongAnswers": [
+              "3, 4, 5",
+              "2, 3, 4, 5, 6",
+              "4, 5, 6"
+            ],
+            "hint": "El operador ... incluye el último número del rango.",
+            "explanation": "El rango cerrado 3...6 va desde el 3 hasta el 6 e incluye los dos extremos, así que imprime 3, 4, 5, 6."
+          }
+        ]
+      },
+      {
+        "id": "ciclos-e2",
+        "title": "rango semiabierto ..<",
+        "docChunk": "for-in-02",
+        "variants": [
+          {
+            "id": "ciclos-e2-v1",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "for i in 0..<4 {\n    print(i)\n}",
+            "correctAnswer": "0, 1, 2, 3",
+            "wrongAnswers": [
+              "0, 1, 2, 3, 4",
+              "1, 2, 3, 4",
+              "0, 1, 2"
+            ],
+            "hint": "..< se detiene justo antes del último número.",
+            "explanation": "El rango semiabierto 0..<4 incluye el 0 pero no el 4, así que imprime 0, 1, 2, 3."
+          },
+          {
+            "id": "ciclos-e2-v2",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "for n in 1..<5 {\n    print(n)\n}",
+            "correctAnswer": "1, 2, 3, 4",
+            "wrongAnswers": [
+              "1, 2, 3, 4, 5",
+              "2, 3, 4, 5",
+              "1, 2, 3"
+            ],
+            "hint": "..< se detiene justo antes del último número.",
+            "explanation": "El rango semiabierto 1..<5 incluye el 1 pero no el 5, así que imprime 1, 2, 3, 4."
+          },
+          {
+            "id": "ciclos-e2-v3",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "for paso in 2..<6 {\n    print(paso)\n}",
+            "correctAnswer": "2, 3, 4, 5",
+            "wrongAnswers": [
+              "2, 3, 4, 5, 6",
+              "3, 4, 5, 6",
+              "2, 3, 4"
+            ],
+            "hint": "..< se detiene justo antes del último número.",
+            "explanation": "El rango semiabierto 2..<6 incluye el 2 pero no el 6, así que imprime 2, 3, 4, 5."
+          }
+        ]
+      },
+      {
+        "id": "ciclos-e3",
+        "title": "while básico para contar",
+        "docChunk": "while-01",
+        "variants": [
+          {
+            "id": "ciclos-e3-v1",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "var contador = 1\nwhile contador <= 4 {\n    print(contador)\n    contador += 1\n}",
+            "correctAnswer": "1, 2, 3, 4",
+            "wrongAnswers": [
+              "1, 2, 3",
+              "2, 3, 4, 5",
+              "1, 2, 3, 4, 5"
+            ],
+            "hint": "La condición se revisa antes de cada vuelta, y <= deja pasar el valor del límite.",
+            "explanation": "Primero imprime contador y después le suma 1. El ciclo sigue mientras contador <= 4, así que imprime 1, 2, 3, 4 y se detiene cuando contador vale 5."
+          },
+          {
+            "id": "ciclos-e3-v2",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "var vueltas = 3\nwhile vueltas <= 6 {\n    print(vueltas)\n    vueltas += 1\n}",
+            "correctAnswer": "3, 4, 5, 6",
+            "wrongAnswers": [
+              "3, 4, 5",
+              "4, 5, 6, 7",
+              "3, 4, 5, 6, 7"
+            ],
+            "hint": "La condición se revisa antes de cada vuelta, y <= deja pasar el valor del límite.",
+            "explanation": "Primero imprime vueltas y después le suma 1. El ciclo sigue mientras vueltas <= 6, así que imprime 3, 4, 5, 6 y se detiene cuando vueltas vale 7."
+          },
+          {
+            "id": "ciclos-e3-v3",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "var paso = 5\nwhile paso <= 8 {\n    print(paso)\n    paso += 1\n}",
+            "correctAnswer": "5, 6, 7, 8",
+            "wrongAnswers": [
+              "5, 6, 7",
+              "6, 7, 8, 9",
+              "5, 6, 7, 8, 9"
+            ],
+            "hint": "La condición se revisa antes de cada vuelta, y <= deja pasar el valor del límite.",
+            "explanation": "Primero imprime paso y después le suma 1. El ciclo sigue mientras paso <= 8, así que imprime 5, 6, 7, 8 y se detiene cuando paso vale 9."
+          }
+        ]
+      },
+      {
+        "id": "ciclos-e4",
+        "title": "repeat-while básico",
+        "docChunk": "while-03",
+        "variants": [
+          {
+            "id": "ciclos-e4-v1",
+            "question": "¿Cuántas veces se imprime \"Hola\"?",
+            "codeSnippet": "var n = 0\nrepeat {\n    print(\"Hola\")\n    n += 1\n} while n < 3",
+            "correctAnswer": "3 veces",
+            "wrongAnswers": [
+              "2 veces",
+              "4 veces",
+              "1 vez"
+            ],
+            "hint": "repeat ejecuta el bloque primero y revisa la condición al final de cada vuelta.",
+            "explanation": "n empieza en 0 y sube de 1 en 1. Al final de cada vuelta se revisa n < 3; cuando n llega a 3 el ciclo termina. En total, 3 veces."
+          },
+          {
+            "id": "ciclos-e4-v2",
+            "question": "¿Cuántas veces se imprime \"Hola\"?",
+            "codeSnippet": "var intento = 1\nrepeat {\n    print(\"Hola\")\n    intento += 1\n} while intento < 5",
+            "correctAnswer": "4 veces",
+            "wrongAnswers": [
+              "3 veces",
+              "5 veces",
+              "1 vez"
+            ],
+            "hint": "repeat ejecuta el bloque primero y revisa la condición al final de cada vuelta.",
+            "explanation": "intento empieza en 1 y sube de 1 en 1. Al final de cada vuelta se revisa intento < 5; cuando intento llega a 5 el ciclo termina. En total, 4 veces."
+          },
+          {
+            "id": "ciclos-e4-v3",
+            "question": "¿Cuántas veces se imprime \"Hola\"?",
+            "codeSnippet": "var ronda = 5\nrepeat {\n    print(\"Hola\")\n    ronda += 1\n} while ronda < 10",
+            "correctAnswer": "5 veces",
+            "wrongAnswers": [
+              "4 veces",
+              "6 veces",
+              "1 vez"
+            ],
+            "hint": "repeat ejecuta el bloque primero y revisa la condición al final de cada vuelta.",
+            "explanation": "ronda empieza en 5 y sube de 1 en 1. Al final de cada vuelta se revisa ronda < 10; cuando ronda llega a 10 el ciclo termina. En total, 5 veces."
+          }
+        ]
+      }
+    ],
+    "medium": [
+      {
+        "id": "ciclos-m1",
+        "title": "encontrar el error que causa un ciclo infinito",
+        "variants": [
+          {
+            "id": "ciclos-m1-v1",
+            "question": "Este ciclo debería imprimir del 1 al 5, pero nunca termina. ¿Qué línea falta dentro del while, después del print?",
+            "codeSnippet": "var contador = 1\nwhile contador <= 5 {\n    print(contador)\n}",
+            "correctAnswer": "contador += 1",
+            "wrongAnswers": [
+              "contador -= 1",
+              "contador = 1",
+              "print(contador + 1)"
+            ],
+            "hint": "Para que el ciclo termine, algo dentro de él tiene que acercar la variable al límite.",
+            "explanation": "Sin contador += 1, contador se queda en 1 y contador <= 5 siempre es verdadero. contador -= 1 la aleja del límite, contador = 1 la reinicia en cada vuelta y print(contador + 1) solo imprime: no cambia la variable."
+          },
+          {
+            "id": "ciclos-m1-v2",
+            "question": "Este ciclo debería imprimir del 1 al 3, pero nunca termina. ¿Qué línea falta dentro del while, después del print?",
+            "codeSnippet": "var vueltas = 1\nwhile vueltas <= 3 {\n    print(vueltas)\n}",
+            "correctAnswer": "vueltas += 1",
+            "wrongAnswers": [
+              "vueltas -= 1",
+              "vueltas = 1",
+              "print(vueltas + 1)"
+            ],
+            "hint": "Para que el ciclo termine, algo dentro de él tiene que acercar la variable al límite.",
+            "explanation": "Sin vueltas += 1, vueltas se queda en 1 y vueltas <= 3 siempre es verdadero. vueltas -= 1 la aleja del límite, vueltas = 1 la reinicia en cada vuelta y print(vueltas + 1) solo imprime: no cambia la variable."
+          },
+          {
+            "id": "ciclos-m1-v3",
+            "question": "Este ciclo debería imprimir del 1 al 10, pero nunca termina. ¿Qué línea falta dentro del while, después del print?",
+            "codeSnippet": "var paso = 1\nwhile paso <= 10 {\n    print(paso)\n}",
+            "correctAnswer": "paso += 1",
+            "wrongAnswers": [
+              "paso -= 1",
+              "paso = 1",
+              "print(paso + 1)"
+            ],
+            "hint": "Para que el ciclo termine, algo dentro de él tiene que acercar la variable al límite.",
+            "explanation": "Sin paso += 1, paso se queda en 1 y paso <= 10 siempre es verdadero. paso -= 1 la aleja del límite, paso = 1 la reinicia en cada vuelta y print(paso + 1) solo imprime: no cambia la variable."
+          },
+          {
+            "id": "ciclos-m1-v4",
+            "question": "Este ciclo debería imprimir del 2 al 6, pero nunca termina. ¿Qué línea falta dentro del while, después del print?",
+            "codeSnippet": "var nivel = 2\nwhile nivel <= 6 {\n    print(nivel)\n}",
+            "correctAnswer": "nivel += 1",
+            "wrongAnswers": [
+              "nivel -= 1",
+              "nivel = 2",
+              "print(nivel + 1)"
+            ],
+            "hint": "Para que el ciclo termine, algo dentro de él tiene que acercar la variable al límite.",
+            "explanation": "Sin nivel += 1, nivel se queda en 2 y nivel <= 6 siempre es verdadero. nivel -= 1 la aleja del límite, nivel = 2 la reinicia en cada vuelta y print(nivel + 1) solo imprime: no cambia la variable."
+          },
+          {
+            "id": "ciclos-m1-v5",
+            "question": "Este ciclo debería imprimir del 0 al 4, pero nunca termina. ¿Qué línea falta dentro del while, después del print?",
+            "codeSnippet": "var intento = 0\nwhile intento <= 4 {\n    print(intento)\n}",
+            "correctAnswer": "intento += 1",
+            "wrongAnswers": [
+              "intento -= 1",
+              "intento = 0",
+              "print(intento + 1)"
+            ],
+            "hint": "Para que el ciclo termine, algo dentro de él tiene que acercar la variable al límite.",
+            "explanation": "Sin intento += 1, intento se queda en 0 y intento <= 4 siempre es verdadero. intento -= 1 la aleja del límite, intento = 0 la reinicia en cada vuelta y print(intento + 1) solo imprime: no cambia la variable."
+          }
+        ]
+      },
+      {
+        "id": "ciclos-m2",
+        "title": "while vs repeat-while con la condición falsa desde el inicio",
+        "variants": [
+          {
+            "id": "ciclos-m2-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "var a = 10\nwhile a < 5 {\n    print(\"uno\")\n    a += 1\n}\nvar b = 10\nrepeat {\n    print(\"dos\")\n    b += 1\n} while b < 5",
+            "correctAnswer": "Solo «dos», una vez",
+            "wrongAnswers": [
+              "Nada",
+              "«uno» y «dos», una vez cada uno",
+              "Solo «uno», una vez"
+            ],
+            "hint": "while revisa la condición antes de entrar; repeat-while la revisa al final.",
+            "explanation": "La condición es falsa desde el inicio (10 < 5 es falso). while no entra ni una vez, pero repeat-while ejecuta su bloque una vez antes de revisar la condición, así que solo se imprime «dos»."
+          },
+          {
+            "id": "ciclos-m2-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "var x = 7\nwhile x < 3 {\n    print(\"while\")\n    x += 1\n}\nvar y = 7\nrepeat {\n    print(\"repeat\")\n    y += 1\n} while y < 3",
+            "correctAnswer": "Solo «repeat», una vez",
+            "wrongAnswers": [
+              "Nada",
+              "«while» y «repeat», una vez cada uno",
+              "Solo «while», una vez"
+            ],
+            "hint": "while revisa la condición antes de entrar; repeat-while la revisa al final.",
+            "explanation": "La condición es falsa desde el inicio (7 < 3 es falso). while no entra ni una vez, pero repeat-while ejecuta su bloque una vez antes de revisar la condición, así que solo se imprime «repeat»."
+          },
+          {
+            "id": "ciclos-m2-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "var m = 20\nwhile m < 10 {\n    print(\"Hola\")\n    m += 1\n}\nvar n = 20\nrepeat {\n    print(\"Adiós\")\n    n += 1\n} while n < 10",
+            "correctAnswer": "Solo «Adiós», una vez",
+            "wrongAnswers": [
+              "Nada",
+              "«Hola» y «Adiós», una vez cada uno",
+              "Solo «Hola», una vez"
+            ],
+            "hint": "while revisa la condición antes de entrar; repeat-while la revisa al final.",
+            "explanation": "La condición es falsa desde el inicio (20 < 10 es falso). while no entra ni una vez, pero repeat-while ejecuta su bloque una vez antes de revisar la condición, así que solo se imprime «Adiós»."
+          },
+          {
+            "id": "ciclos-m2-v4",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "var p = 6\nwhile p < 6 {\n    print(\"A\")\n    p += 1\n}\nvar q = 6\nrepeat {\n    print(\"B\")\n    q += 1\n} while q < 6",
+            "correctAnswer": "Solo «B», una vez",
+            "wrongAnswers": [
+              "Nada",
+              "«A» y «B», una vez cada uno",
+              "Solo «A», una vez"
+            ],
+            "hint": "while revisa la condición antes de entrar; repeat-while la revisa al final.",
+            "explanation": "La condición es falsa desde el inicio (6 < 6 es falso). while no entra ni una vez, pero repeat-while ejecuta su bloque una vez antes de revisar la condición, así que solo se imprime «B»."
+          },
+          {
+            "id": "ciclos-m2-v5",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "var c = 9\nwhile c < 2 {\n    print(\"primero\")\n    c += 1\n}\nvar d = 9\nrepeat {\n    print(\"segundo\")\n    d += 1\n} while d < 2",
+            "correctAnswer": "Solo «segundo», una vez",
+            "wrongAnswers": [
+              "Nada",
+              "«primero» y «segundo», una vez cada uno",
+              "Solo «primero», una vez"
+            ],
+            "hint": "while revisa la condición antes de entrar; repeat-while la revisa al final.",
+            "explanation": "La condición es falsa desde el inicio (9 < 2 es falso). while no entra ni una vez, pero repeat-while ejecuta su bloque una vez antes de revisar la condición, así que solo se imprime «segundo»."
+          }
+        ]
+      }
+    ],
+    "hard": [
+      {
+        "id": "ciclos-h1",
+        "title": "predecir la salida con break y continue",
+        "variants": [
+          {
+            "id": "ciclos-h1-v1",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "for n in 1...6 {\n    if n == 2 { continue }\n    if n == 5 { break }\n    print(n)\n}",
+            "correctAnswer": "1, 3, 4",
+            "wrongAnswers": [
+              "1, 3, 4, 6",
+              "1, 2, 3, 4",
+              "1, 3, 4, 5"
+            ],
+            "hint": "continue salta solo a la siguiente vuelta; break termina todo el ciclo.",
+            "explanation": "Cuando n vale 2, continue salta el print y pasa a la siguiente vuelta. Cuando vale 5, break termina el ciclo antes de imprimir, así que el 6 nunca llega. Se imprimen 1, 3, 4."
+          },
+          {
+            "id": "ciclos-h1-v2",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "for i in 2...7 {\n    if i == 3 { continue }\n    if i == 6 { break }\n    print(i)\n}",
+            "correctAnswer": "2, 4, 5",
+            "wrongAnswers": [
+              "2, 4, 5, 7",
+              "2, 3, 4, 5",
+              "2, 4, 5, 6"
+            ],
+            "hint": "continue salta solo a la siguiente vuelta; break termina todo el ciclo.",
+            "explanation": "Cuando i vale 3, continue salta el print y pasa a la siguiente vuelta. Cuando vale 6, break termina el ciclo antes de imprimir, así que el 7 nunca llega. Se imprimen 2, 4, 5."
+          },
+          {
+            "id": "ciclos-h1-v3",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "for x in 3...8 {\n    if x == 4 { continue }\n    if x == 7 { break }\n    print(x)\n}",
+            "correctAnswer": "3, 5, 6",
+            "wrongAnswers": [
+              "3, 5, 6, 8",
+              "3, 4, 5, 6",
+              "3, 5, 6, 7"
+            ],
+            "hint": "continue salta solo a la siguiente vuelta; break termina todo el ciclo.",
+            "explanation": "Cuando x vale 4, continue salta el print y pasa a la siguiente vuelta. Cuando vale 7, break termina el ciclo antes de imprimir, así que el 8 nunca llega. Se imprimen 3, 5, 6."
+          },
+          {
+            "id": "ciclos-h1-v4",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "for numero in 0...5 {\n    if numero == 1 { continue }\n    if numero == 4 { break }\n    print(numero)\n}",
+            "correctAnswer": "0, 2, 3",
+            "wrongAnswers": [
+              "0, 2, 3, 5",
+              "0, 1, 2, 3",
+              "0, 2, 3, 4"
+            ],
+            "hint": "continue salta solo a la siguiente vuelta; break termina todo el ciclo.",
+            "explanation": "Cuando numero vale 1, continue salta el print y pasa a la siguiente vuelta. Cuando vale 4, break termina el ciclo antes de imprimir, así que el 5 nunca llega. Se imprimen 0, 2, 3."
+          },
+          {
+            "id": "ciclos-h1-v5",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "for valor in 4...9 {\n    if valor == 5 { continue }\n    if valor == 8 { break }\n    print(valor)\n}",
+            "correctAnswer": "4, 6, 7",
+            "wrongAnswers": [
+              "4, 6, 7, 9",
+              "4, 5, 6, 7",
+              "4, 6, 7, 8"
+            ],
+            "hint": "continue salta solo a la siguiente vuelta; break termina todo el ciclo.",
+            "explanation": "Cuando valor vale 5, continue salta el print y pasa a la siguiente vuelta. Cuando vale 8, break termina el ciclo antes de imprimir, así que el 9 nunca llega. Se imprimen 4, 6, 7."
+          },
+          {
+            "id": "ciclos-h1-v6",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "for k in 5...10 {\n    if k == 6 { continue }\n    if k == 9 { break }\n    print(k)\n}",
+            "correctAnswer": "5, 7, 8",
+            "wrongAnswers": [
+              "5, 7, 8, 10",
+              "5, 6, 7, 8",
+              "5, 7, 8, 9"
+            ],
+            "hint": "continue salta solo a la siguiente vuelta; break termina todo el ciclo.",
+            "explanation": "Cuando k vale 6, continue salta el print y pasa a la siguiente vuelta. Cuando vale 9, break termina el ciclo antes de imprimir, así que el 10 nunca llega. Se imprimen 5, 7, 8."
+          },
+          {
+            "id": "ciclos-h1-v7",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "for num in 10...15 {\n    if num == 11 { continue }\n    if num == 14 { break }\n    print(num)\n}",
+            "correctAnswer": "10, 12, 13",
+            "wrongAnswers": [
+              "10, 12, 13, 15",
+              "10, 11, 12, 13",
+              "10, 12, 13, 14"
+            ],
+            "hint": "continue salta solo a la siguiente vuelta; break termina todo el ciclo.",
+            "explanation": "Cuando num vale 11, continue salta el print y pasa a la siguiente vuelta. Cuando vale 14, break termina el ciclo antes de imprimir, así que el 15 nunca llega. Se imprimen 10, 12, 13."
+          },
+          {
+            "id": "ciclos-h1-v8",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "for j in 6...11 {\n    if j == 7 { continue }\n    if j == 10 { break }\n    print(j)\n}",
+            "correctAnswer": "6, 8, 9",
+            "wrongAnswers": [
+              "6, 8, 9, 11",
+              "6, 7, 8, 9",
+              "6, 8, 9, 10"
+            ],
+            "hint": "continue salta solo a la siguiente vuelta; break termina todo el ciclo.",
+            "explanation": "Cuando j vale 7, continue salta el print y pasa a la siguiente vuelta. Cuando vale 10, break termina el ciclo antes de imprimir, así que el 11 nunca llega. Se imprimen 6, 8, 9."
+          },
+          {
+            "id": "ciclos-h1-v9",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "for paso in 7...12 {\n    if paso == 8 { continue }\n    if paso == 11 { break }\n    print(paso)\n}",
+            "correctAnswer": "7, 9, 10",
+            "wrongAnswers": [
+              "7, 9, 10, 12",
+              "7, 8, 9, 10",
+              "7, 9, 10, 11"
+            ],
+            "hint": "continue salta solo a la siguiente vuelta; break termina todo el ciclo.",
+            "explanation": "Cuando paso vale 8, continue salta el print y pasa a la siguiente vuelta. Cuando vale 11, break termina el ciclo antes de imprimir, así que el 12 nunca llega. Se imprimen 7, 9, 10."
+          },
+          {
+            "id": "ciclos-h1-v10",
+            "question": "¿Qué números imprime este código, en orden?",
+            "codeSnippet": "for dato in 20...25 {\n    if dato == 21 { continue }\n    if dato == 24 { break }\n    print(dato)\n}",
+            "correctAnswer": "20, 22, 23",
+            "wrongAnswers": [
+              "20, 22, 23, 25",
+              "20, 21, 22, 23",
+              "20, 22, 23, 24"
+            ],
+            "hint": "continue salta solo a la siguiente vuelta; break termina todo el ciclo.",
+            "explanation": "Cuando dato vale 21, continue salta el print y pasa a la siguiente vuelta. Cuando vale 24, break termina el ciclo antes de imprimir, así que el 25 nunca llega. Se imprimen 20, 22, 23."
+          }
+        ]
+      },
+      {
+        "id": "ciclos-h2",
+        "title": "acumulador: sumar solo los pares de un rango",
+        "variants": [
+          {
+            "id": "ciclos-h2-v1",
+            "question": "¿Cuánto vale suma al terminar el ciclo?",
+            "codeSnippet": "var suma = 0\nfor n in 1...6 {\n    if n % 2 == 0 {\n        suma += n\n    }\n}",
+            "correctAnswer": "12",
+            "wrongAnswers": [
+              "21",
+              "9",
+              "6"
+            ],
+            "hint": "n % 2 == 0 solo es verdadero para los pares, y ... incluye el último número.",
+            "explanation": "Entre 1 y 6 los pares son 2, 4 y 6. Solo esos pasan el if, así que suma = 2 + 4 + 6 = 12."
+          },
+          {
+            "id": "ciclos-h2-v2",
+            "question": "¿Cuánto vale total al terminar el ciclo?",
+            "codeSnippet": "var total = 0\nfor i in 3...8 {\n    if i % 2 == 0 {\n        total += i\n    }\n}",
+            "correctAnswer": "18",
+            "wrongAnswers": [
+              "33",
+              "15",
+              "10"
+            ],
+            "hint": "i % 2 == 0 solo es verdadero para los pares, y ... incluye el último número.",
+            "explanation": "Entre 3 y 8 los pares son 4, 6 y 8. Solo esos pasan el if, así que total = 4 + 6 + 8 = 18."
+          },
+          {
+            "id": "ciclos-h2-v3",
+            "question": "¿Cuánto vale acumulado al terminar el ciclo?",
+            "codeSnippet": "var acumulado = 0\nfor x in 5...10 {\n    if x % 2 == 0 {\n        acumulado += x\n    }\n}",
+            "correctAnswer": "24",
+            "wrongAnswers": [
+              "45",
+              "21",
+              "14"
+            ],
+            "hint": "x % 2 == 0 solo es verdadero para los pares, y ... incluye el último número.",
+            "explanation": "Entre 5 y 10 los pares son 6, 8 y 10. Solo esos pasan el if, así que acumulado = 6 + 8 + 10 = 24."
+          },
+          {
+            "id": "ciclos-h2-v4",
+            "question": "¿Cuánto vale suma al terminar el ciclo?",
+            "codeSnippet": "var suma = 0\nfor numero in 7...12 {\n    if numero % 2 == 0 {\n        suma += numero\n    }\n}",
+            "correctAnswer": "30",
+            "wrongAnswers": [
+              "57",
+              "27",
+              "18"
+            ],
+            "hint": "numero % 2 == 0 solo es verdadero para los pares, y ... incluye el último número.",
+            "explanation": "Entre 7 y 12 los pares son 8, 10 y 12. Solo esos pasan el if, así que suma = 8 + 10 + 12 = 30."
+          },
+          {
+            "id": "ciclos-h2-v5",
+            "question": "¿Cuánto vale resultado al terminar el ciclo?",
+            "codeSnippet": "var resultado = 0\nfor n in 9...14 {\n    if n % 2 == 0 {\n        resultado += n\n    }\n}",
+            "correctAnswer": "36",
+            "wrongAnswers": [
+              "69",
+              "33",
+              "22"
+            ],
+            "hint": "n % 2 == 0 solo es verdadero para los pares, y ... incluye el último número.",
+            "explanation": "Entre 9 y 14 los pares son 10, 12 y 14. Solo esos pasan el if, así que resultado = 10 + 12 + 14 = 36."
+          },
+          {
+            "id": "ciclos-h2-v6",
+            "question": "¿Cuánto vale total al terminar el ciclo?",
+            "codeSnippet": "var total = 0\nfor valor in 11...16 {\n    if valor % 2 == 0 {\n        total += valor\n    }\n}",
+            "correctAnswer": "42",
+            "wrongAnswers": [
+              "81",
+              "39",
+              "26"
+            ],
+            "hint": "valor % 2 == 0 solo es verdadero para los pares, y ... incluye el último número.",
+            "explanation": "Entre 11 y 16 los pares son 12, 14 y 16. Solo esos pasan el if, así que total = 12 + 14 + 16 = 42."
+          },
+          {
+            "id": "ciclos-h2-v7",
+            "question": "¿Cuánto vale suma al terminar el ciclo?",
+            "codeSnippet": "var suma = 0\nfor k in 13...18 {\n    if k % 2 == 0 {\n        suma += k\n    }\n}",
+            "correctAnswer": "48",
+            "wrongAnswers": [
+              "93",
+              "45",
+              "30"
+            ],
+            "hint": "k % 2 == 0 solo es verdadero para los pares, y ... incluye el último número.",
+            "explanation": "Entre 13 y 18 los pares son 14, 16 y 18. Solo esos pasan el if, así que suma = 14 + 16 + 18 = 48."
+          },
+          {
+            "id": "ciclos-h2-v8",
+            "question": "¿Cuánto vale acumulado al terminar el ciclo?",
+            "codeSnippet": "var acumulado = 0\nfor i in 15...20 {\n    if i % 2 == 0 {\n        acumulado += i\n    }\n}",
+            "correctAnswer": "54",
+            "wrongAnswers": [
+              "105",
+              "51",
+              "34"
+            ],
+            "hint": "i % 2 == 0 solo es verdadero para los pares, y ... incluye el último número.",
+            "explanation": "Entre 15 y 20 los pares son 16, 18 y 20. Solo esos pasan el if, así que acumulado = 16 + 18 + 20 = 54."
+          },
+          {
+            "id": "ciclos-h2-v9",
+            "question": "¿Cuánto vale resultado al terminar el ciclo?",
+            "codeSnippet": "var resultado = 0\nfor x in 17...22 {\n    if x % 2 == 0 {\n        resultado += x\n    }\n}",
+            "correctAnswer": "60",
+            "wrongAnswers": [
+              "117",
+              "57",
+              "38"
+            ],
+            "hint": "x % 2 == 0 solo es verdadero para los pares, y ... incluye el último número.",
+            "explanation": "Entre 17 y 22 los pares son 18, 20 y 22. Solo esos pasan el if, así que resultado = 18 + 20 + 22 = 60."
+          },
+          {
+            "id": "ciclos-h2-v10",
+            "question": "¿Cuánto vale total al terminar el ciclo?",
+            "codeSnippet": "var total = 0\nfor n in 19...24 {\n    if n % 2 == 0 {\n        total += n\n    }\n}",
+            "correctAnswer": "66",
+            "wrongAnswers": [
+              "129",
+              "63",
+              "42"
+            ],
+            "hint": "n % 2 == 0 solo es verdadero para los pares, y ... incluye el último número.",
+            "explanation": "Entre 19 y 24 los pares son 20, 22 y 24. Solo esos pasan el if, así que total = 20 + 22 + 24 = 66."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "colecciones",
+    "block": 1,
+    "title": "Colecciones",
+    "descriptionTopic": "Agrupar datos con Array, Dictionary y Set",
+    "easy": [
+      {
+        "id": "colecciones-e1",
+        "title": "acceder a un array por índice (empieza en 0)",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "colecciones-e1-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let frutas = [\"manzana\", \"pera\", \"uva\", \"kiwi\"]\nprint(frutas[2])",
+            "correctAnswer": "uva",
+            "wrongAnswers": [
+              "pera",
+              "kiwi",
+              "manzana"
+            ],
+            "hint": "El primer elemento de un array está en el índice 0.",
+            "explanation": "Los índices empiezan en 0: manzana es 0, pera es 1, uva es 2 y kiwi es 3."
+          }
+        ]
+      },
+      {
+        "id": "colecciones-e2",
+        "title": "append y count",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "colecciones-e2-v1",
+            "question": "¿Cuántos elementos tiene tareas al final?",
+            "codeSnippet": "var tareas = [\"leer\", \"correr\"]\ntareas.append(\"estudiar\")\ntareas.append(\"dormir\")",
+            "correctAnswer": "4 elementos",
+            "wrongAnswers": [
+              "2 elementos",
+              "3 elementos",
+              "5 elementos"
+            ],
+            "hint": "append agrega un elemento al final del array; count dice cuántos hay.",
+            "explanation": "El array empieza con 2 elementos y append agrega 2 más: 4 en total."
+          }
+        ]
+      }
+    ],
+    "medium": [
+      {
+        "id": "colecciones-m1",
+        "title": "recorrer un array y sumar sus elementos",
+        "variants": [
+          {
+            "id": "colecciones-m1-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let precios = [12, 5, 8, 20]\nvar total = 0\nfor precio in precios {\n    total += precio\n}\nprint(total)",
+            "correctAnswer": "45",
+            "wrongAnswers": [
+              "20",
+              "4",
+              "12"
+            ],
+            "hint": "En cada vuelta, precio toma el siguiente valor del array.",
+            "explanation": "total va acumulando cada precio: 12 + 5 + 8 + 20 = 45."
+          }
+        ]
+      },
+      {
+        "id": "colecciones-m2",
+        "title": "agregar y modificar valores en un diccionario",
+        "variants": [
+          {
+            "id": "colecciones-m2-v1",
+            "question": "¿Cómo queda inventario al final?",
+            "codeSnippet": "var inventario = [\"manzanas\": 3, \"peras\": 5]\ninventario[\"peras\"] = 8\ninventario[\"uvas\"] = 2",
+            "correctAnswer": "3 pares, y peras vale 8",
+            "wrongAnswers": [
+              "4 pares, y peras vale 8",
+              "3 pares, y peras vale 5",
+              "4 pares, y peras vale 13"
+            ],
+            "hint": "Asignar a una clave que ya existe reemplaza su valor; asignar a una clave nueva la agrega.",
+            "explanation": "inventario[\"peras\"] = 8 reemplaza el 5 por 8 (no agrega otra clave). inventario[\"uvas\"] = 2 agrega una clave nueva. Quedan 3 pares: manzanas, peras y uvas."
+          }
+        ]
+      },
+      {
+        "id": "colecciones-m3",
+        "title": "Set no guarda repetidos",
+        "variants": [
+          {
+            "id": "colecciones-m3-v1",
+            "question": "¿Cuántos elementos tiene colores al final?",
+            "codeSnippet": "var colores: Set = [\"rojo\", \"azul\"]\ncolores.insert(\"verde\")\ncolores.insert(\"rojo\")\ncolores.insert(\"azul\")",
+            "correctAnswer": "3 elementos",
+            "wrongAnswers": [
+              "5 elementos",
+              "2 elementos",
+              "4 elementos"
+            ],
+            "hint": "Un Set ignora los elementos que ya contiene.",
+            "explanation": "Solo «verde» es nuevo; «rojo» y «azul» ya estaban, así que insert no los repite. Quedan 3."
+          }
+        ]
+      }
+    ],
+    "hard": [
+      {
+        "id": "colecciones-h1",
+        "title": "índice fuera de rango: qué línea falla",
+        "variants": [
+          {
+            "id": "colecciones-h1-v1",
+            "question": "Este programa compila, pero se detiene con un error al ejecutarse. ¿En qué línea?",
+            "codeSnippet": "var notas = [8, 9, 7]\nnotas.append(10)       // línea 2\nprint(notas[3])        // línea 3\nnotas.remove(at: 0)    // línea 4\nprint(notas[3])        // línea 5",
+            "correctAnswer": "Línea 5",
+            "wrongAnswers": [
+              "Línea 3",
+              "Línea 4",
+              "Línea 2"
+            ],
+            "hint": "Después de cada línea, cuenta cuántos elementos tiene el array. El último índice válido es count - 1.",
+            "explanation": "Tras append hay 4 elementos (índices 0 a 3), así que la línea 3 imprime 10. remove(at: 0) deja 3 elementos (índices 0 a 2), por eso notas[3] en la línea 5 está fuera de rango."
+          }
+        ]
+      },
+      {
+        "id": "colecciones-h2",
+        "title": "contar frecuencias con dict[k, default: 0] += 1",
+        "variants": [
+          {
+            "id": "colecciones-h2-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let votos = [\"A\", \"B\", \"A\", \"C\", \"A\", \"B\"]\nvar conteo: [String: Int] = [:]\nfor voto in votos {\n    conteo[voto, default: 0] += 1\n}\nprint(conteo[\"A\", default: 0], conteo[\"B\", default: 0], conteo[\"C\", default: 0])",
+            "correctAnswer": "3 2 1",
+            "wrongAnswers": [
+              "1 1 1",
+              "2 1 0",
+              "0 0 0"
+            ],
+            "hint": "default: 0 solo se usa la primera vez que aparece una clave; después se suma sobre el valor guardado.",
+            "explanation": "Cada voto suma 1 a su letra; si la letra aún no existe, empieza en 0. A aparece 3 veces, B 2 y C 1."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "opcionales",
+    "block": 2,
+    "title": "Opcionales",
+    "descriptionTopic": "Manejar valores que pueden no existir",
+    "easy": [
+      {
+        "id": "opcionales-e1",
+        "title": "qué significa Int? y nil",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "opcionales-e1-v1",
+            "question": "¿Qué imprime este código, en orden?",
+            "codeSnippet": "var edad: Int? = nil\nprint(edad == nil)\nedad = 20\nprint(edad == nil)",
+            "correctAnswer": "true / false",
+            "wrongAnswers": [
+              "false / true",
+              "true / true",
+              "No compila: un Int no puede ser nil"
+            ],
+            "hint": "Int? puede guardar un Int o nil (ausencia de valor).",
+            "explanation": "edad empieza sin valor (nil), así que la primera comparación da true. Después se le asigna 20 y ya no es nil."
+          }
+        ]
+      },
+      {
+        "id": "opcionales-e2",
+        "title": "valor por defecto con ??",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "opcionales-e2-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let apodo: String? = nil\nlet nombre = apodo ?? \"Invitado\"\nprint(\"Hola, \\(nombre)\")",
+            "correctAnswer": "Hola, Invitado",
+            "wrongAnswers": [
+              "Hola, nil",
+              "Hola, ",
+              "Hola, Optional(\"Invitado\")"
+            ],
+            "hint": "?? usa el valor de la izquierda si existe; si es nil, usa el de la derecha.",
+            "explanation": "apodo es nil, así que ?? usa \"Invitado\". nombre es un String normal (no opcional), por eso se imprime sin Optional(…)."
+          }
+        ]
+      },
+      {
+        "id": "opcionales-e3",
+        "title": "if let básico",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "opcionales-e3-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let mascota: String? = \"Firulais\"\nif let nombre = mascota {\n    print(\"Tu mascota es \\(nombre)\")\n} else {\n    print(\"No tienes mascota\")\n}",
+            "correctAnswer": "Tu mascota es Firulais",
+            "wrongAnswers": [
+              "No tienes mascota",
+              "Tu mascota es Optional(\"Firulais\")",
+              "Tu mascota es nil"
+            ],
+            "hint": "if let saca el valor del opcional solo si no es nil.",
+            "explanation": "mascota tiene un valor, así que if let lo guarda en nombre (ya sin Optional) y ejecuta el primer bloque."
+          }
+        ]
+      }
+    ],
+    "medium": [
+      {
+        "id": "opcionales-m1",
+        "title": "guard let con salida temprana",
+        "variants": [
+          {
+            "id": "opcionales-m1-v1",
+            "question": "¿Qué imprime este código, en orden?",
+            "codeSnippet": "let entradas: [String?] = [\"Ana\", nil, \"Luis\"]\nfor entrada in entradas {\n    guard let nombre = entrada else {\n        print(\"Sin nombre\")\n        continue\n    }\n    print(\"Hola, \\(nombre)\")\n}",
+            "correctAnswer": "Hola, Ana / Sin nombre / Hola, Luis",
+            "wrongAnswers": [
+              "Hola, Ana / Sin nombre",
+              "Hola, Ana / Hola, nil / Hola, Luis",
+              "Hola, Ana / Hola, Luis"
+            ],
+            "hint": "Si el opcional es nil, guard ejecuta su else, que tiene que salir de ese punto (aquí, con continue).",
+            "explanation": "Para \"Ana\" y \"Luis\", guard let saca el valor y se imprime el saludo. Para nil entra al else: imprime «Sin nombre» y continue pasa al siguiente elemento, sin terminar el ciclo."
+          }
+        ]
+      },
+      {
+        "id": "opcionales-m2",
+        "title": "Int(\"abc\") devuelve nil",
+        "variants": [
+          {
+            "id": "opcionales-m2-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let a = Int(\"15\")\nlet b = Int(\"abc\")\nlet c = Int(\"7.5\")\nprint(a ?? -1, b ?? -1, c ?? -1)",
+            "correctAnswer": "15 -1 -1",
+            "wrongAnswers": [
+              "15 -1 7",
+              "15 0 7",
+              "15 -1 7.5"
+            ],
+            "hint": "Int(texto) devuelve nil si el texto no es un número entero escrito tal cual.",
+            "explanation": "\"15\" se convierte en 15. \"abc\" no es un número y \"7.5\" tiene decimales, así que los dos dan nil, y ?? los reemplaza por -1."
+          }
+        ]
+      },
+      {
+        "id": "opcionales-m3",
+        "title": "encontrar el ! que hace fallar el programa",
+        "variants": [
+          {
+            "id": "opcionales-m3-v1",
+            "question": "Este programa compila, pero se detiene con un error al ejecutarse. ¿En qué línea?",
+            "codeSnippet": "let textos = [\"8\", \"12\", \"tres\"]\nlet a = Int(textos[0])!    // línea 2\nlet b = Int(textos[1])!    // línea 3\nlet c = Int(textos[2])!    // línea 4\nprint(a + b + c)           // línea 5",
+            "correctAnswer": "Línea 4",
+            "wrongAnswers": [
+              "Línea 2",
+              "Línea 3",
+              "Línea 5"
+            ],
+            "hint": "! fuerza a sacar el valor; si el opcional es nil, el programa se detiene.",
+            "explanation": "Int(\"8\") e Int(\"12\") sí dan número. Int(\"tres\") da nil, y el ! de la línea 4 intenta sacar un valor que no existe. Con ?? o if let se evitaría el error."
+          }
+        ]
+      }
+    ],
+    "hard": [
+      {
+        "id": "opcionales-h1",
+        "title": "predecir la salida combinando if let, guard let y ??",
+        "variants": [
+          {
+            "id": "opcionales-h1-v1",
+            "question": "¿Qué imprime este código, en orden?",
+            "codeSnippet": "let precios: [String: Int] = [\"café\": 30, \"té\": 25]\nlet pedido = [\"café\", \"jugo\", \"té\"]\nvar total = 0\nfor producto in pedido {\n    guard let precio = precios[producto] else {\n        print(\"No hay \\(producto)\")\n        continue\n    }\n    total += precio\n}\nlet descuento: Int? = nil\nprint(total - (descuento ?? 5))",
+            "correctAnswer": "No hay jugo / 50",
+            "wrongAnswers": [
+              "No hay jugo / 55",
+              "No hay jugo / 25",
+              "Solo «50»"
+            ],
+            "hint": "guard sale de la vuelta actual con continue; ?? usa el valor de la derecha cuando el opcional es nil.",
+            "explanation": "«jugo» no está en precios, así que guard imprime «No hay jugo» y continue pasa al siguiente producto. total = 30 + 25 = 55. descuento es nil, así que ?? usa 5: 55 - 5 = 50."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "funciones",
+    "block": 2,
+    "title": "Funciones y closures",
+    "descriptionTopic": "Reutilizar código y transformar colecciones",
+    "easy": [
+      {
+        "id": "funciones-e1",
+        "title": "declarar y llamar una función con un parámetro",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "funciones-e1-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "func saludar(nombre: String) {\n    print(\"¡Hola, \\(nombre)!\")\n}\nsaludar(nombre: \"Sofía\")",
+            "correctAnswer": "¡Hola, Sofía!",
+            "wrongAnswers": [
+              "¡Hola, nombre!",
+              "¡Hola, \\(nombre)!",
+              "Nada: declarar una función no la ejecuta"
+            ],
+            "hint": "Al llamar la función, el parámetro nombre toma el valor que le pasas.",
+            "explanation": "saludar(nombre: \"Sofía\") ejecuta el cuerpo de la función con nombre = \"Sofía\"."
+          }
+        ]
+      },
+      {
+        "id": "funciones-e2",
+        "title": "valor de retorno -> Int",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "funciones-e2-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "func doble(numero: Int) -> Int {\n    return numero * 2\n}\nlet resultado = doble(numero: 7) + 1\nprint(resultado)",
+            "correctAnswer": "15",
+            "wrongAnswers": [
+              "14",
+              "8",
+              "16"
+            ],
+            "hint": "return entrega el resultado a quien llamó la función; ese valor se puede usar en una operación.",
+            "explanation": "doble(numero: 7) devuelve 14, y luego se le suma 1: resultado = 15."
+          }
+        ]
+      },
+      {
+        "id": "funciones-e3",
+        "title": "etiquetas de argumento: _ y nombre externo",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "funciones-e3-v1",
+            "question": "¿Cuál es la forma correcta de llamar a esta función?",
+            "codeSnippet": "func mover(_ pasos: Int, hacia direccion: String) {\n    print(\"\\(pasos) pasos hacia \\(direccion)\")\n}",
+            "correctAnswer": "mover(3, hacia: \"norte\")",
+            "wrongAnswers": [
+              "mover(pasos: 3, hacia: \"norte\")",
+              "mover(3, direccion: \"norte\")",
+              "mover(_ 3, hacia: \"norte\")"
+            ],
+            "hint": "Al llamar se usa la etiqueta externa (la primera palabra); _ significa que no se escribe etiqueta.",
+            "explanation": "pasos tiene _ como etiqueta, así que se pasa sin nombre. direccion tiene la etiqueta externa hacia, que es la que se escribe al llamar."
+          }
+        ]
+      },
+      {
+        "id": "funciones-e4",
+        "title": "parámetros con valor por defecto",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "funciones-e4-v1",
+            "question": "¿Qué imprime este código, en orden?",
+            "codeSnippet": "func pedir(_ bebida: String, tamaño: String = \"mediano\") {\n    print(\"\\(bebida) \\(tamaño)\")\n}\npedir(\"Café\")\npedir(\"Té\", tamaño: \"grande\")",
+            "correctAnswer": "Café mediano / Té grande",
+            "wrongAnswers": [
+              "Café / Té grande",
+              "Error: falta el argumento tamaño",
+              "Café mediano / Té mediano"
+            ],
+            "hint": "Si no pasas un parámetro que tiene valor por defecto, se usa ese valor.",
+            "explanation": "La primera llamada no pasa tamaño, así que usa \"mediano\". La segunda sí lo pasa y lo reemplaza por \"grande\"."
+          }
+        ]
+      }
+    ],
+    "medium": [
+      {
+        "id": "funciones-m1",
+        "title": "map para transformar",
+        "variants": [
+          {
+            "id": "funciones-m1-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let precios = [10, 20, 30]\nlet conIVA = precios.map { $0 + $0 / 10 }\nprint(conIVA)",
+            "correctAnswer": "[11, 22, 33]",
+            "wrongAnswers": [
+              "[10, 20, 30]",
+              "66",
+              "[1, 2, 3]"
+            ],
+            "hint": "map aplica la misma operación a cada elemento y devuelve un array nuevo del mismo tamaño.",
+            "explanation": "$0 es cada precio: 10 + 1 = 11, 20 + 2 = 22 y 30 + 3 = 33. map no cambia precios: crea un array nuevo."
+          }
+        ]
+      },
+      {
+        "id": "funciones-m2",
+        "title": "filter para quedarse con algunos elementos",
+        "variants": [
+          {
+            "id": "funciones-m2-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let edades = [12, 18, 25, 16, 30]\nlet adultos = edades.filter { $0 >= 18 }\nprint(adultos)",
+            "correctAnswer": "[18, 25, 30]",
+            "wrongAnswers": [
+              "[25, 30]",
+              "[12, 16]",
+              "3"
+            ],
+            "hint": "filter se queda con los elementos para los que la condición es verdadera.",
+            "explanation": "Solo 18, 25 y 30 cumplen $0 >= 18. filter devuelve un array con ellos, en el mismo orden."
+          }
+        ]
+      }
+    ],
+    "hard": [
+      {
+        "id": "funciones-h1",
+        "title": "reduce para combinar",
+        "variants": [
+          {
+            "id": "funciones-h1-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let puntos = [4, 7, 2, 5]\nlet total = puntos.reduce(10) { $0 + $1 }\nprint(total)",
+            "correctAnswer": "28",
+            "wrongAnswers": [
+              "18",
+              "5",
+              "10"
+            ],
+            "hint": "reduce empieza con el valor inicial ($0) y le va combinando cada elemento ($1).",
+            "explanation": "Empieza en 10: 10 + 4 = 14, 14 + 7 = 21, 21 + 2 = 23 y 23 + 5 = 28."
+          }
+        ]
+      },
+      {
+        "id": "funciones-h2",
+        "title": "predecir el resultado de filter + map + reduce encadenados",
+        "variants": [
+          {
+            "id": "funciones-h2-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let numeros = [1, 2, 3, 4, 5, 6]\nlet resultado = numeros\n    .filter { $0 % 2 == 0 }\n    .map { $0 * 3 }\n    .reduce(0, +)\nprint(resultado)",
+            "correctAnswer": "36",
+            "wrongAnswers": [
+              "63",
+              "12",
+              "27"
+            ],
+            "hint": "Ve paso a paso: primero filter, luego map sobre lo que quedó y al final reduce.",
+            "explanation": "filter deja [2, 4, 6]; map los triplica: [6, 12, 18]; reduce(0, +) los suma: 36."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "structs-clases",
+    "block": 2,
+    "title": "Structs y clases",
+    "descriptionTopic": "Crear tus propios tipos: valor vs. referencia",
+    "easy": [
+      {
+        "id": "structs-clases-e1",
+        "title": "declarar un struct con propiedades",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "structs-clases-e1-v1",
+            "question": "¿Cuál es la forma correcta de declarar un struct Libro con título y número de páginas?",
+            "codeSnippet": "",
+            "correctAnswer": "struct Libro { var titulo: String; var paginas: Int }",
+            "wrongAnswers": [
+              "struct Libro(titulo: String, paginas: Int)",
+              "var Libro = struct { titulo: String, paginas: Int }",
+              "struct Libro { titulo = String; paginas = Int }"
+            ],
+            "hint": "Dentro de las llaves de un struct, cada propiedad se declara con var o let, su nombre y su tipo.",
+            "explanation": "Un struct se declara con struct Nombre { … } y adentro cada propiedad lleva var (o let), nombre y tipo."
+          }
+        ]
+      },
+      {
+        "id": "structs-clases-e2",
+        "title": "crear una instancia y acceder a sus propiedades",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "structs-clases-e2-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "struct Libro {\n    var titulo: String\n    var paginas: Int\n}\nlet libro = Libro(titulo: \"Dune\", paginas: 600)\nprint(\"\\(libro.titulo) tiene \\(libro.paginas) páginas\")",
+            "correctAnswer": "Dune tiene 600 páginas",
+            "wrongAnswers": [
+              "titulo tiene paginas páginas",
+              "Libro tiene 600 páginas",
+              "Error: el struct no tiene init"
+            ],
+            "hint": "Con un punto (libro.titulo) se lee una propiedad de la instancia.",
+            "explanation": "Swift crea automáticamente Libro(titulo:paginas:) para los structs. libro.titulo vale \"Dune\" y libro.paginas vale 600."
+          }
+        ]
+      }
+    ],
+    "medium": [
+      {
+        "id": "structs-clases-m1",
+        "title": "mutating en un método de un struct",
+        "variants": [
+          {
+            "id": "structs-clases-m1-v1",
+            "question": "Este struct no compila. ¿Cómo se arregla?",
+            "codeSnippet": "struct Contador {\n    var valor = 0\n    func incrementar() {\n        valor += 1\n    }\n}",
+            "correctAnswer": "Escribir mutating antes de func incrementar()",
+            "wrongAnswers": [
+              "Cambiar var valor por let valor",
+              "Cambiar struct por enum",
+              "Escribir return antes de valor += 1"
+            ],
+            "hint": "Un método de un struct que cambia sus propiedades tiene que avisarlo.",
+            "explanation": "Los métodos de un struct no pueden modificar sus propiedades a menos que se marquen con mutating."
+          }
+        ]
+      },
+      {
+        "id": "structs-clases-m2",
+        "title": "copiar un struct y modificar la copia",
+        "variants": [
+          {
+            "id": "structs-clases-m2-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "struct Punto {\n    var x: Int\n}\nlet a = Punto(x: 1)\nvar b = a\nb.x = 5\nprint(a.x, b.x)",
+            "correctAnswer": "1 5",
+            "wrongAnswers": [
+              "5 5",
+              "1 1",
+              "5 1"
+            ],
+            "hint": "Los structs son tipos de valor: al asignarlos se copian.",
+            "explanation": "var b = a crea una copia independiente. Cambiar b.x no afecta a a.x."
+          }
+        ]
+      },
+      {
+        "id": "structs-clases-m3",
+        "title": "una class necesita init",
+        "variants": [
+          {
+            "id": "structs-clases-m3-v1",
+            "question": "Esta clase no compila. ¿Qué le falta?",
+            "codeSnippet": "class Jugador {\n    var nombre: String\n    var nivel: Int\n}",
+            "correctAnswer": "Un init que asigne nombre y nivel",
+            "wrongAnswers": [
+              "Escribir mutating en las propiedades",
+              "Cambiar var por let",
+              "Nada: Swift crea el init automáticamente, como en los structs"
+            ],
+            "hint": "A diferencia de los structs, las clases no reciben un inicializador automático con sus propiedades.",
+            "explanation": "Una class con propiedades sin valor inicial necesita su propio init que les asigne valor. Los structs sí reciben uno automático."
+          }
+        ]
+      }
+    ],
+    "hard": [
+      {
+        "id": "structs-clases-h1",
+        "title": "copiar una class y modificar la copia: qué valor queda",
+        "variants": [
+          {
+            "id": "structs-clases-h1-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "class Cuenta {\n    var saldo: Int\n    init(saldo: Int) { self.saldo = saldo }\n}\nstruct Billetera {\n    var saldo: Int\n}\nlet c1 = Cuenta(saldo: 100)\nlet c2 = c1\nc2.saldo -= 30\nlet b1 = Billetera(saldo: 100)\nvar b2 = b1\nb2.saldo -= 30\nprint(c1.saldo, b1.saldo)",
+            "correctAnswer": "70 100",
+            "wrongAnswers": [
+              "100 100",
+              "70 70",
+              "100 70"
+            ],
+            "hint": "Una class es tipo de referencia: dos constantes pueden apuntar al mismo objeto. Un struct se copia.",
+            "explanation": "c2 = c1 no copia la cuenta: las dos apuntan al mismo objeto, así que c1.saldo también baja a 70. b2 = b1 sí copia la billetera, así que b1.saldo sigue en 100."
+          }
+        ]
+      },
+      {
+        "id": "structs-clases-h2",
+        "title": "let con struct vs let con class: cuál compila",
+        "variants": [
+          {
+            "id": "structs-clases-h2-v1",
+            "question": "¿Qué pasa al compilar este código?",
+            "codeSnippet": "struct PuntoS { var x = 0 }\nclass PuntoC { var x = 0 }\nlet s = PuntoS()\nlet c = PuntoC()\ns.x = 5    // línea A\nc.x = 5    // línea B",
+            "correctAnswer": "Falla la línea A; la línea B sí compila",
+            "wrongAnswers": [
+              "Fallan las dos líneas",
+              "Compilan las dos líneas",
+              "Falla la línea B; la línea A sí compila"
+            ],
+            "hint": "let en un struct congela todo el valor; let en una class solo fija a qué objeto apunta.",
+            "explanation": "s es una constante de tipo valor, así que no se puede cambiar ninguna de sus propiedades. c es una constante que apunta a un objeto; el objeto sí se puede modificar porque x es var."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enums",
+    "block": 2,
+    "title": "Enums",
+    "descriptionTopic": "Definir un conjunto cerrado de casos",
+    "easy": [
+      {
+        "id": "enums-e1",
+        "title": "declarar un enum con casos",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "enums-e1-v1",
+            "question": "¿Cuál es la forma correcta de declarar un enum con las estaciones del año?",
+            "codeSnippet": "",
+            "correctAnswer": "enum Estacion { case primavera, verano, otoño, invierno }",
+            "wrongAnswers": [
+              "enum Estacion = [primavera, verano, otoño, invierno]",
+              "enum Estacion { primavera, verano, otoño, invierno }",
+              "let Estacion = enum(primavera, verano, otoño, invierno)"
+            ],
+            "hint": "Cada valor posible de un enum se declara con la palabra case.",
+            "explanation": "Un enum lista sus casos con case; se pueden poner varios en la misma línea separados por comas."
+          }
+        ]
+      },
+      {
+        "id": "enums-e2",
+        "title": "usar .caso con inferencia de tipo",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "enums-e2-v1",
+            "question": "¿Por qué se puede escribir .sur en lugar de Direccion.sur?",
+            "codeSnippet": "enum Direccion {\n    case norte, sur, este, oeste\n}\nvar rumbo: Direccion = .norte\nrumbo = .sur",
+            "correctAnswer": "Porque Swift ya sabe que rumbo es de tipo Direccion",
+            "wrongAnswers": [
+              "Porque .sur es un String",
+              "Porque sur es el primer caso del enum",
+              "Solo funciona dentro de un switch"
+            ],
+            "hint": "Cuando Swift conoce el tipo de la variable, puedes omitir el nombre del enum.",
+            "explanation": "rumbo se declaró como Direccion, así que Swift infiere el tipo y basta con escribir .sur."
+          }
+        ]
+      },
+      {
+        "id": "enums-e3",
+        "title": "switch sobre un enum",
+        "docChunk": null,
+        "variants": [
+          {
+            "id": "enums-e3-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "enum Semaforo {\n    case rojo, amarillo, verde\n}\nlet luz = Semaforo.amarillo\nswitch luz {\ncase .rojo:\n    print(\"Alto\")\ncase .amarillo:\n    print(\"Precaución\")\ncase .verde:\n    print(\"Avanza\")\n}",
+            "correctAnswer": "Precaución",
+            "wrongAnswers": [
+              "Alto",
+              "Avanza",
+              "Precaución / Avanza"
+            ],
+            "hint": "switch ejecuta el case que coincide con el valor del enum.",
+            "explanation": "luz vale .amarillo, así que se ejecuta ese case. No hace falta default porque se cubren los 3 casos."
+          }
+        ]
+      }
+    ],
+    "medium": [
+      {
+        "id": "enums-m1",
+        "title": "switch al que le falta un caso: por qué no compila",
+        "variants": [
+          {
+            "id": "enums-m1-v1",
+            "question": "Este código no compila. ¿Por qué?",
+            "codeSnippet": "enum Nivel {\n    case facil, medio, dificil\n}\nlet nivel = Nivel.medio\nswitch nivel {\ncase .facil:\n    print(\"Calentamiento\")\ncase .medio:\n    print(\"Práctica\")\n}",
+            "correctAnswer": "El switch no cubre el caso .dificil",
+            "wrongAnswers": [
+              "Falta break al final de cada case",
+              "nivel debería declararse con var",
+              ".medio debería escribirse Nivel.medio"
+            ],
+            "hint": "En Swift, un switch tiene que ser exhaustivo.",
+            "explanation": "El switch debe cubrir todos los valores posibles. Falta case .dificil (o un default). En Swift no se necesita break."
+          }
+        ]
+      },
+      {
+        "id": "enums-m2",
+        "title": "rawValue",
+        "variants": [
+          {
+            "id": "enums-m2-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "enum Planeta: Int {\n    case mercurio = 1, venus, tierra, marte\n}\nprint(\"Posición: \\(Planeta.tierra.rawValue)\")",
+            "correctAnswer": "Posición: 3",
+            "wrongAnswers": [
+              "Posición: 2",
+              "Posición: 1",
+              "Posición: tierra"
+            ],
+            "hint": "Si el primer caso vale 1, los siguientes suben de uno en uno.",
+            "explanation": "mercurio vale 1, así que venus es 2, tierra 3 y marte 4."
+          }
+        ]
+      }
+    ],
+    "hard": [
+      {
+        "id": "enums-h1",
+        "title": "valores asociados con case .x(let valor)",
+        "variants": [
+          {
+            "id": "enums-h1-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "enum Pago {\n    case efectivo(Int)\n    case tarjeta(numero: String, cuotas: Int)\n}\nlet pagos: [Pago] = [.efectivo(200), .tarjeta(numero: \"1234\", cuotas: 3), .efectivo(50)]\nvar totalEfectivo = 0\nvar cuotasTotales = 0\nfor pago in pagos {\n    switch pago {\n    case .efectivo(let monto):\n        totalEfectivo += monto\n    case .tarjeta(_, let cuotas):\n        cuotasTotales += cuotas\n    }\n}\nprint(totalEfectivo, cuotasTotales)",
+            "correctAnswer": "250 3",
+            "wrongAnswers": [
+              "200 3",
+              "250 1",
+              "253 3"
+            ],
+            "hint": "case .efectivo(let monto) saca el valor guardado dentro del caso.",
+            "explanation": "Hay dos pagos en efectivo: 200 + 50 = 250. La tarjeta tiene 3 cuotas, que se suman a cuotasTotales. El _ ignora el número de la tarjeta."
+          }
+        ]
+      },
+      {
+        "id": "enums-h2",
+        "title": "enum con propiedad calculada que usa switch",
+        "variants": [
+          {
+            "id": "enums-h2-v1",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "enum Talla {\n    case chica, mediana, grande\n    var precio: Int {\n        switch self {\n        case .chica: return 50\n        case .mediana: return 70\n        case .grande: return 90\n        }\n    }\n}\nlet pedido: [Talla] = [.grande, .chica, .grande]\nvar total = 0\nfor t in pedido {\n    total += t.precio\n}\nprint(total)",
+            "correctAnswer": "230",
+            "wrongAnswers": [
+              "210",
+              "140",
+              "180"
+            ],
+            "hint": "Cada vez que pides t.precio, el switch revisa qué caso es self.",
+            "explanation": "grande vale 90, chica 50 y grande otra vez 90: 90 + 50 + 90 = 230."
+          }
+        ]
+      }
+    ]
+  }
+]

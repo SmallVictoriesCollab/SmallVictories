@@ -16,7 +16,7 @@ enum LocalPowerUp: String, CaseIterable {
     case guide
 }
 
-/// Recompensas de hito: se ganan al vencer a un jefe y valen para todo el curso (PlayerState).
+/// Recompensas de hito: se ganan al vencer a un jefe y valen para todos los temas del modo (PlayerState).
 enum MilestoneReward: String, CaseIterable {
     case lives
     case timeMulti
@@ -90,43 +90,54 @@ extension PlayerState {
 final class Rewards {
     static let shared = Rewards()
 
-    private let localBag: PowerUpBag<LocalPowerUp>
-    private let milestoneBag: PowerUpBag<MilestoneReward>
+    private let defaults: UserDefaults
 
     /// `defaults` se puede cambiar en los tests para no tocar las bolsas reales de la app.
     init(defaults: UserDefaults = .standard) {
-        localBag = PowerUpBag(key: "bag.localPowerUps", defaults: defaults)
-        milestoneBag = PowerUpBag(key: "bag.milestoneRewards", defaults: defaults)
+        self.defaults = defaults
+    }
+
+    // Una bolsa por modo: el orden de los premios de una fase no depende de la otra.
+    private func localBag(_ mode: StudyMode) -> PowerUpBag<LocalPowerUp> {
+        PowerUpBag(key: "bag.localPowerUps.\(mode.rawValue)", defaults: defaults)
+    }
+
+    private func milestoneBag(_ mode: StudyMode) -> PowerUpBag<MilestoneReward> {
+        PowerUpBag(key: "bag.milestoneRewards.\(mode.rawValue)", defaults: defaults)
     }
 
     /// Llamar al completar un reto medio por primera vez.
     @discardableResult
-    func grantLocal(to boost: TopicBoost) -> LocalPowerUp {
-        let powerUp = localBag.next()
+    func grantLocal(to boost: TopicBoost, mode: StudyMode) -> LocalPowerUp {
+        let powerUp = localBag(mode).next()
         boost.apply(powerUp)
         return powerUp
     }
 
-    /// Llamar al vencer al jefe de un tema por primera vez.
+    /// Llamar al vencer al jefe de un tema por primera vez. Usa la bolsa del modo del jugador.
     @discardableResult
     func grantMilestone(to player: PlayerState) -> MilestoneReward {
-        let reward = milestoneBag.next()
+        let reward = milestoneBag(player.mode).next()
         player.apply(reward)
         return reward
     }
 
-    /// Deja todo como recién instalado: progreso de temas, recompensas permanentes y bolsas.
-    func resetAll(player: PlayerState?, in context: ModelContext) {
+    /// Deja todo como recién instalado en los dos modos: progreso de temas, recompensas permanentes y bolsas.
+    func resetAll(in context: ModelContext) {
         // Uno por uno y no con delete(model:): el borrado masivo solo ve lo que ya está guardado,
         // así que el progreso pendiente de autoguardado sobrevivía al reinicio.
         for boost in (try? context.fetch(FetchDescriptor<TopicBoost>())) ?? [] {
             context.delete(boost)
         }
-        player?.lives = 0
-        player?.promptCount = 0
-        player?.timeMultiplier = 1.0
-        localBag.reset()
-        milestoneBag.reset()
+        for player in (try? context.fetch(FetchDescriptor<PlayerState>())) ?? [] {
+            player.lives = 0
+            player.promptCount = 0
+            player.timeMultiplier = 1.0
+        }
+        for mode in StudyMode.allCases {
+            localBag(mode).reset()
+            milestoneBag(mode).reset()
+        }
         try? context.save()
     }
 }

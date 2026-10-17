@@ -55,8 +55,10 @@ struct TutorialView: View {
     private func stepPage(_ step: TutorialStep) -> some View {
         VStack(spacing: 24) {
             Image(systemName: step.symbol)
-                .font(.system(size: 72))
+                .font(.system(size: 64))
                 .foregroundStyle(step.color)
+                .frame(width: 148, height: 148)
+                .background(step.color.opacity(0.15), in: .circle)
             Text(step.title)
                 .font(.title.bold())
                 .multilineTextAlignment(.center)

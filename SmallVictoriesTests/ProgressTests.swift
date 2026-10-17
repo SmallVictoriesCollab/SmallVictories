@@ -41,8 +41,8 @@ final class ProgressTests {
     }
 
     @discardableResult
-    private func correct(_ prompt: String, player: PlayerState? = nil) -> ProgressOutcome {
-        rewards.recordCorrect(prompt: prompt, topic: topic, boost: boost, player: player ?? self.player)
+    private func correct(_ prompt: String) -> ProgressOutcome {
+        rewards.recordCorrect(prompt: prompt, topic: topic, boost: boost, player: player)
     }
 
     /// Cuántos power-ups locales tiene el tema (cada .time suma 30 s).

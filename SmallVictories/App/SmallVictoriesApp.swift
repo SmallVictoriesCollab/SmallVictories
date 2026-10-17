@@ -17,6 +17,6 @@ struct SmallVictoriesApp: App {
         WindowGroup {
             ContentView()
         }
-        .modelContainer(for: [PlayerState.self, TopicBoost.self], inMemory: isUITesting)
+        .modelContainer(for: [PlayerState.self, TopicBoost.self, SavedExercise.self], inMemory: isUITesting)
     }
 }

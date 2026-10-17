@@ -46,6 +46,11 @@ final class VectorIndex {
         items.map(\.chunk).filter { $0.topicId == topicId }
     }
 
+    /// El fragmento que un ejercicio del banco usa como introducción (BankExercise.docChunk).
+    func chunk(id: String) -> DocChunk? {
+        items.first { $0.chunk.id == id }?.chunk
+    }
+
     private func buildItems() -> [Item] {
         guard let url = Bundle.main.url(forResource: "knowledge", withExtension: "json") else {
             print("No se encontró knowledge.json en el bundle")

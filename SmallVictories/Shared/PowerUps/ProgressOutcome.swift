@@ -18,6 +18,17 @@ enum ProgressOutcome: Equatable {
     case bossProgress(beaten: Int, total: Int)
     case bossDefeated(MilestoneReward)
 
+    var symbol: String {
+        switch self {
+        case .none:           "checkmark"
+        case .easyProgress:   "book"
+        case .docsUnlocked:   "book.fill"
+        case .powerUp:        "gift.fill"
+        case .bossProgress:   "flame.fill"
+        case .bossDefeated:   "crown.fill"
+        }
+    }
+
     var message: String? {
         switch self {
         case .none:
@@ -41,8 +52,9 @@ extension Rewards {
     /// - Fácil: sin power-up; completar todos los fáciles desbloquea la documentación.
     /// - Intermedio: un power-up del tema la primera vez.
     /// - Difícil: progreso del jefe y recompensa permanente al vencerlo.
+    /// `player` son las recompensas del modo actual; su modo decide qué bolsas se usan.
     func recordCorrect(prompt: String, topic: TopicModels, boost: TopicBoost,
-                       player: PlayerState?) -> ProgressOutcome {
+                       player: PlayerState) -> ProgressOutcome {
         switch topic.difficulty(of: prompt) {
         case .easy:
             if !boost.completedEasy.contains(prompt) {
@@ -60,7 +72,7 @@ extension Rewards {
         case .medium:
             guard !boost.completedMedium.contains(prompt) else { return .none }
             boost.completedMedium.append(prompt)
-            return .powerUp(grantLocal(to: boost))
+            return .powerUp(grantLocal(to: boost, mode: player.mode))
 
         case .hard:
             if !boost.completedHard.contains(prompt) {
@@ -68,7 +80,7 @@ extension Rewards {
             }
             guard !boost.bossDefeated else { return .none }
             let hardPrompts = topic.listQuestionHard
-            if hardPrompts.allSatisfy(boost.completedHard.contains), let player {
+            if hardPrompts.allSatisfy(boost.completedHard.contains) {
                 boost.bossDefeated = true
                 return .bossDefeated(grantMilestone(to: player))
             }

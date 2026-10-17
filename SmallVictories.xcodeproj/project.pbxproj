@@ -52,12 +52,6 @@
 			path = SmallVictoriesUITests;
 			sourceTree = "<group>";
 		};
-		EAF98A35307C188500DBB419 /* Qwen2.5-Coder-3B-macOS */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			name = "Qwen2.5-Coder-3B-macOS";
-			path = "../models_and_train/coreai-models/exports/Qwen2.5-Coder-3B-macOS";
-			sourceTree = SOURCE_ROOT;
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -82,7 +76,6 @@
 		EA1080153048C7AE001D28F4 = {
 			isa = PBXGroup;
 			children = (
-				EAF98A35307C188500DBB419 /* Qwen2.5-Coder-3B-macOS */,
 				EAC84A5C3076EA3C0084F9FF /* Localizable.xcstrings */,
 				EAA5C433306B396A001F8321 /* .gitignore */,
 				EA10801F3048C7AE001D28F4 /* Products */,
@@ -117,7 +110,6 @@
 			);
 			fileSystemSynchronizedGroups = (
 				EA1080203048C7AE001D28F4 /* SmallVictories */,
-				EAF98A35307C188500DBB419 /* Qwen2.5-Coder-3B-macOS */,
 			);
 			name = SmallVictories;
 			productName = SmallVictories;

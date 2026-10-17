@@ -18,6 +18,7 @@ struct ExcerciseView:View {
     let prompt: String
 
     @State private var exercise: Exercise?
+    @State private var origin: Origin = .ai
     @State private var errorMessage: String?
     @State private var selectedIndex: Int?
     @State private var showHint = false
@@ -29,7 +30,7 @@ struct ExcerciseView:View {
     @State private var secondsLeft = 0
     @State private var timedOut = false
     @State private var round = 0
-    @State private var rewardMessage: String?
+    @State private var reward: ProgressOutcome?
 
     // Prompts de IA
     @State private var doubt = ""
@@ -40,9 +41,19 @@ struct ExcerciseView:View {
     private static let baseLives = 1
     private static let baseSeconds = 45
     private static let basePrompts = 1
+    /// Si la IA no termina en este tiempo, se usa un ejercicio de respaldo.
+    private static let generationLimit: Duration = .seconds(20)
+
+    /// De dónde salió el ejercicio: solo los de la IA se guardan como nuevos.
+    private enum Origin {
+        case ai
+        case bank
+        case saved(SavedExercise)
+    }
 
     private var topic: TopicModels? { TopicStore.topicById(id: topicId) }
-    private var player: PlayerState? { players.first }
+    /// Recompensas permanentes del modo actual (cada fase del estudio tiene las suyas).
+    private var player: PlayerState? { players.first { $0.mode == mode } }
     private var difficulty: Difficulty { topic?.difficulty(of: prompt) ?? .easy }
     private var isHard: Bool { difficulty == .hard }
     private var isAnswered: Bool { selectedIndex != nil || timedOut }
@@ -58,12 +69,8 @@ struct ExcerciseView:View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Tema: \(topic?.title ?? topicId)")
-                    .font(.title)
-                Text(prompt)
-                    .font(.title3)
-                    .foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 20) {
+                header
 
                 if isHard {
                     statsBar
@@ -72,152 +79,306 @@ struct ExcerciseView:View {
                 if let exercise {
                     exerciseContent(exercise)
                 } else if let errorMessage {
-                    Text(errorMessage)
-                        .foregroundStyle(.red)
-                    Button("Reintentar") { Task { await loadExercise() } }
+                    VStack(alignment: .leading, spacing: 12) {
+                        Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
+                            .foregroundStyle(.red)
+                        Button("Reintentar") { Task { await loadExercise() } }
+                            .buttonStyle(.bordered)
+                    }
+                    .card(tint: .red)
                 } else {
-                    ProgressView("Generando ejercicio…")
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, 40)
+                    loading
                 }
             }
-            .padding(24)
+            .padding(20)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .background(Color(.systemGroupedBackground))
         .navigationTitle("Ejercicio")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             // El tiempo del jefe NO se pausa aquí: la documentación es gratis e ilimitada.
             if boost?.docsUnlocked == true {
-                Button("Documentación", systemImage: "doc.text.fill") { showDocs = true }
+                Button("Documentación", systemImage: "book.fill") { showDocs = true }
             }
         }
         .sheet(isPresented: $showDocs) {
             if let topic { DocsView(topic: topic) }
         }
+        .sensoryFeedback(trigger: selectedIndex) { _, newValue in
+            guard let newValue, let exercise else { return nil }
+            return newValue == exercise.correctOptionIndex ? .success : .error
+        }
         .task { await setup() }
         .task(id: round) { await runTimer() }
     }
 
-    private var statsBar: some View {
-        HStack(spacing: 20) {
-            Label("\(livesLeft)", systemImage: "heart.fill")
-                .foregroundStyle(.red)
-            Label("\(secondsLeft) s", systemImage: isAsking ? "pause.circle.fill" : "timer")
-                .foregroundStyle(isAsking ? .blue : (secondsLeft <= 10 ? .orange : .primary))
-            Label("\(availablePrompts)", systemImage: "sparkles")
-                .foregroundStyle(.purple)
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                DifficultyBadge(difficulty: difficulty)
+                Spacer()
+                Text(topic?.title ?? topicId)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            Text(prompt.sentenceCased)
+                .font(.title2.bold())
+                .accessibilityIdentifier("exercise.prompt")
         }
-        .font(.headline)
-        .monospacedDigit()
+    }
+
+    private var loading: some View {
+        VStack(spacing: 14) {
+            Image(systemName: "sparkles")
+                .font(.system(size: 36))
+                .foregroundStyle(.purple)
+                .symbolEffect(.pulse)
+            Text("Cargando ejercicio…")
+                .font(.headline)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 40)
+        .card()
+    }
+
+    private var statsBar: some View {
+        HStack(spacing: 8) {
+            StatChip(text: "\(livesLeft)", systemImage: "heart.fill", color: .red)
+            StatChip(text: "\(secondsLeft) s", systemImage: isAsking ? "pause.circle.fill" : "timer",
+                     color: isAsking ? .blue : (secondsLeft <= 10 ? .orange : .secondary))
+            StatChip(text: "\(availablePrompts)", systemImage: "sparkles", color: .purple)
+        }
     }
 
     @ViewBuilder
     private func exerciseContent(_ exercise: Exercise) -> some View {
         // Los fáciles son introducción: primero se lee el fragmento de documentación del ejercicio.
         if difficulty == .easy, let intro = exercise.sources.first {
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 8) {
                 Label("Introducción", systemImage: "book.fill")
                     .font(.subheadline.bold())
                     .foregroundStyle(.blue)
                 Text(intro.text)
+                    .font(.callout)
             }
-            .padding(12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.blue.opacity(0.1), in: .rect(cornerRadius: 8))
+            .card(tint: .blue)
         }
 
-        Text(exercise.question)
-            .font(.headline)
+        VStack(alignment: .leading, spacing: 14) {
+            Text(exercise.question)
+                .font(.headline)
 
-        if !exercise.codeSnippet.isEmpty {
-            Text(exercise.codeSnippet)
-                .font(.system(.body, design: .monospaced))
-                .padding(12)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.gray.opacity(0.15), in: .rect(cornerRadius: 8))            
-        }
-
-        ForEach(Array(exercise.options.enumerated()), id: \.offset) { index, option in
-            Button {
-                selectedIndex = index
-                finish(correct: index == exercise.correctOptionIndex)
-            } label: {
-                Text(option)
+            if !exercise.codeSnippet.isEmpty {
+                Text(exercise.codeSnippet)
+                    .font(.system(.callout, design: .monospaced))
+                    .foregroundStyle(.white)
+                    .padding(14)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(12)
-                    .background(optionColor(index, correct: exercise.correctOptionIndex),
-                                in: .rect(cornerRadius: 8))
+                    .background(Color(red: 0.12, green: 0.13, blue: 0.17), in: .rect(cornerRadius: 14))
+                    .overlay {
+                        // Borde sutil para que el bloque no se funda con la tarjeta en modo oscuro.
+                        RoundedRectangle(cornerRadius: 14).strokeBorder(.white.opacity(0.1))
+                    }
             }
-            .buttonStyle(.plain)
-            .disabled(isAnswered)
+        }
+        .card()
+
+        VStack(spacing: 10) {
+            ForEach(Array(exercise.options.enumerated()), id: \.offset) { index, option in
+                optionButton(option, index: index, correct: exercise.correctOptionIndex)
+            }
         }
 
         if isAnswered {
-            let correct = selectedIndex == exercise.correctOptionIndex
-            Text(correct ? "¡Correcto! 🎉" : (timedOut ? "¡Se acabó el tiempo! ⏱" : "Incorrecto"))
-                .font(.headline)
-            Text(exercise.explanation)
-            if let rewardMessage {
-                Text(rewardMessage)
-                    .font(.headline)
-                    .foregroundStyle(.green)
+            resultCard(exercise)
+            actionButtons(correct: selectedIndex == exercise.correctOptionIndex)
+        } else if isHard {
+            aiHelp(exercise)
+        } else if showHint {
+            Label(exercise.hint, systemImage: "lightbulb.fill")
+                .foregroundStyle(.primary)
+                .card(tint: .yellow)
+        } else {
+            Button { showHint = true } label: {
+                Label("Ver pista", systemImage: "lightbulb")
             }
+            .buttonStyle(.bordered)
+            .tint(.orange)
+        }
+    }
 
+    /// Opción con su letra; al responder se marca en verde la correcta y en rojo la elegida si falló.
+    private func optionButton(_ option: String, index: Int, correct: Int) -> some View {
+        let state = optionState(index, correct: correct)
+        return Button {
+            selectedIndex = index
+            finish(correct: index == correct)
+        } label: {
+            HStack(spacing: 12) {
+                ZStack {
+                    Circle().fill(state.color.opacity(state == .idle || state == .dimmed ? 0.12 : 1))
+                    if let symbol = state.symbol {
+                        Image(systemName: symbol).font(.caption.bold()).foregroundStyle(.white)
+                    } else {
+                        Text(String(UnicodeScalar(65 + index) ?? "?"))
+                            .font(.subheadline.bold())
+                            .foregroundStyle(state.color)
+                    }
+                }
+                .frame(width: 30, height: 30)
+
+                Text(option)
+                    .multilineTextAlignment(.leading)
+                    .foregroundStyle(.primary)
+                Spacer(minLength: 0)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(state == .idle || state == .dimmed
+                          ? Color(.secondarySystemGroupedBackground) : state.color.opacity(0.12))
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(state == .idle || state == .dimmed ? .clear : state.color, lineWidth: 2)
+            }
+            .opacity(state == .dimmed ? 0.5 : 1)
+        }
+        .buttonStyle(.plain)
+        .allowsHitTesting(!isAnswered)
+        .accessibilityLabel(option)
+    }
+
+    private enum OptionState {
+        case idle, correct, wrong, dimmed
+
+        var color: Color {
+            switch self {
+            case .idle, .dimmed: .accentColor
+            case .correct: .green
+            case .wrong: .red
+            }
+        }
+
+        var symbol: String? {
+            switch self {
+            case .correct: "checkmark"
+            case .wrong: "xmark"
+            case .idle, .dimmed: nil
+            }
+        }
+    }
+
+    private func optionState(_ index: Int, correct: Int) -> OptionState {
+        guard isAnswered else { return .idle }
+        if index == correct { return .correct }
+        if index == selectedIndex { return .wrong }
+        return .dimmed
+    }
+
+    private func resultCard(_ exercise: Exercise) -> some View {
+        let correct = selectedIndex == exercise.correctOptionIndex
+        let color: Color = correct ? .green : (timedOut ? .orange : .red)
+        return VStack(alignment: .leading, spacing: 10) {
+            Label(correct ? "¡Correcto! 🎉" : (timedOut ? "¡Se acabó el tiempo! ⏱" : "Incorrecto"),
+                  systemImage: correct ? "checkmark.seal.fill" : (timedOut ? "timer" : "xmark.octagon.fill"))
+                .font(.headline)
+                .foregroundStyle(color)
+            Text(exercise.explanation)
+                .font(.callout)
+            if let reward, let message = reward.message {
+                Label(message, systemImage: reward.symbol)
+                    .font(.subheadline.bold())
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(Color.accentColor, in: .capsule)
+            }
+            if isHard && !correct {
+                if livesLeft > 0 {
+                    Label("Te quedan \(livesLeft) vida(s)", systemImage: "heart.fill")
+                        .font(.subheadline.bold())
+                        .foregroundStyle(.red)
+                } else {
+                    Text("Derrota 💀 Practica los intermedios para conseguir más ayudas.")
+                        .font(.subheadline.bold())
+                }
+            }
+        }
+        .card(tint: color)
+    }
+
+    @ViewBuilder
+    private func actionButtons(correct: Bool) -> some View {
+        Group {
             if correct && mode == .linear {
                 linearNextButton
             } else if !isHard || correct {
-                Button("Otro ejercicio") { Task { await loadExercise() } }
+                primaryButton("Otro ejercicio", systemImage: "arrow.clockwise") { Task { await loadExercise() } }
             } else if livesLeft > 0 {
-                Text("Te quedan \(livesLeft) vida(s)")
-                Button("Siguiente intento") { Task { await loadExercise() } }
+                primaryButton("Siguiente intento", systemImage: "arrow.clockwise") { Task { await loadExercise() } }
             } else {
-                Text("Derrota 💀 Practica los intermedios para conseguir más ayudas.")
-                Button("Volver al tema") { router.back() }
-            }
-        } else if isHard {
-            aiHelp(exercise)
-        } else {
-            Button { showHint = true } label: {
-                if showHint { Text(exercise.hint) } else { Text("Ver pista") }
+                primaryButton("Volver al tema", systemImage: "chevron.left") { router.back() }
             }
         }
+    }
+
+    private func primaryButton(_ title: LocalizedStringKey, systemImage: String,
+                               action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: systemImage)
+                .font(.headline)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 6)
+        }
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
     }
 
     /// En modo lineal la app decide qué sigue: el primer ejercicio sin completar del tema.
     @ViewBuilder
     private var linearNextButton: some View {
         if let next = topic?.nextPrompt(after: boost) {
-            Button("Siguiente ejercicio") {
+            primaryButton("Siguiente ejercicio", systemImage: "arrow.right") {
                 router.replaceLast(with: .exercise(topicId: topicId, prompt: next))
             }
         } else {
-            Button("Volver al tema") { router.back() }
+            primaryButton("Volver al tema", systemImage: "chevron.left") { router.back() }
         }
     }
 
     /// En los difíciles no hay pista fija: el alumno gasta prompts para preguntarle a la IA.
-    @ViewBuilder
     private func aiHelp(_ exercise: Exercise) -> some View {
-        if let aiAnswer {
-            Text(aiAnswer)
-                .padding(12)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.purple.opacity(0.1), in: .rect(cornerRadius: 8))
-        }
+        VStack(alignment: .leading, spacing: 12) {
+            if let aiAnswer {
+                Label(aiAnswer, systemImage: "sparkles")
+                    .font(.callout)
+            }
 
-        if isAsking {
-            ProgressView("La IA está pensando… (tiempo congelado ⏸)")
-        } else {
-            HStack {
-                TextField("Pregúntale a la IA…", text: $doubt)
-                    .textFieldStyle(.roundedBorder)
-                Button("Preguntar (\(availablePrompts))") {
-                    Task { await ask(about: exercise) }
+            if isAsking {
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text("La IA está pensando… (tiempo congelado ⏸)")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
                 }
-                .disabled(availablePrompts == 0 || doubt.trimmingCharacters(in: .whitespaces).isEmpty)
+            } else {
+                HStack {
+                    TextField("Pregúntale a la IA…", text: $doubt)
+                        .textFieldStyle(.roundedBorder)
+                    Button("Preguntar (\(availablePrompts))") {
+                        Task { await ask(about: exercise) }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.purple)
+                    .disabled(availablePrompts == 0 || doubt.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
             }
         }
+        .card(tint: .purple)
     }
 
     /// Solo se gasta el prompt si la IA respondió. Orden: entrada → tema → permanentes.
@@ -240,13 +401,6 @@ struct ExcerciseView:View {
         }
     }
 
-    private func optionColor(_ index: Int, correct: Int) -> Color {
-        guard let selectedIndex else { return .gray.opacity(0.1) }
-        if index == correct { return .green.opacity(0.3) }
-        if index == selectedIndex { return .red.opacity(0.3) }
-        return .gray.opacity(0.1)
-    }
-
     /// Vidas = base + permanentes (PlayerState) + temporales del tema (TopicBoost).
     private func setup() async {
         let boost = TopicBoost.forTopic(topicId, in: context)
@@ -266,16 +420,61 @@ struct ExcerciseView:View {
         selectedIndex = nil
         showHint = false
         timedOut = false
-        rewardMessage = nil
+        reward = nil
         aiAnswer = nil
         doubt = ""
-        // Mostrar el tiempo completo mientras se genera (antes se veía 0 s o el del intento anterior).
         secondsLeft = timeLimit
+        // La IA genera un ejercicio nuevo cada vez (RAG sobre knowledge.json).
+        // Si tarda demasiado o falla, se usa uno de respaldo del mismo ejercicio.
         do {
-            exercise = try await ExerciseGenerator().generate(topic: topic, prompt: prompt)
-            round += 1
+            exercise = try await ExerciseGenerator().generate(topic: topic, prompt: prompt,
+                                                              within: Self.generationLimit)
+            origin = .ai
         } catch {
-            errorMessage = error.localizedDescription
+            // Si el alumno ya salió de la pantalla no hace falta respaldo.
+            guard !Task.isCancelled else { return }
+            guard loadFallback(topicId: topic.id) else {
+                errorMessage = error.localizedDescription
+                return
+            }
+        }
+        round += 1
+    }
+
+    /// Respaldo del mismo ejercicio, en este orden:
+    /// 1. Una variante del banco que todavía no haya salido (están escritas y verificadas).
+    /// 2. Uno de la IA guardado en este teléfono (SavedExercise.fallback decide cuál).
+    /// 3. Una variante del banco aunque ya haya salido.
+    /// false si no hay ninguno.
+    private func loadFallback(topicId: String) -> Bool {
+        let picker = QuestionPicker.shared
+        if let variant = picker.nextExercise(topicId: topicId, prompt: prompt, refill: false) {
+            exercise = variant
+            origin = .bank
+        } else if let saved = SavedExercise.fallback(topicId: topicId, prompt: prompt, in: context) {
+            saved.timesShown += 1
+            exercise = saved.exercise
+            origin = .saved(saved)
+        } else if let variant = picker.nextExercise(topicId: topicId, prompt: prompt) {
+            exercise = variant
+            origin = .bank
+        } else {
+            return false
+        }
+        return true
+    }
+
+    /// Guarda el ejercicio de la IA (bien o mal) para usarlo de respaldo más adelante.
+    /// Los del banco no se guardan, y uno que ya estaba guardado solo actualiza su resultado.
+    private func remember(correct: Bool) {
+        guard let exercise else { return }
+        switch origin {
+        case .ai:
+            context.insert(SavedExercise(exercise, topicId: topicId, prompt: prompt, answeredCorrectly: correct))
+        case .saved(let saved):
+            saved.answeredCorrectly = correct
+        case .bank:
+            break
         }
     }
 
@@ -294,13 +493,14 @@ struct ExcerciseView:View {
     }
 
     private func finish(correct: Bool) {
+        remember(correct: correct)
         guard let boost, let topic else { return }
         if !correct {
             if isHard { livesLeft -= 1 }
             return
         }
-        let outcome = Rewards.shared.recordCorrect(prompt: prompt, topic: topic, boost: boost, player: player)
-        rewardMessage = outcome.message
+        let player = player ?? PlayerState.forMode(mode, in: context)
+        reward = Rewards.shared.recordCorrect(prompt: prompt, topic: topic, boost: boost, player: player)
     }
 }
 
@@ -308,7 +508,7 @@ struct ExcerciseView:View {
 
 #Preview {
     NavigationStack {
-        ExcerciseView(topicId: "while", prompt: "contar del 1 al 10 con while")
+        ExcerciseView(topicId: "ciclos", prompt: "for-in con rango cerrado")
     }
     .environment(Router())
 }

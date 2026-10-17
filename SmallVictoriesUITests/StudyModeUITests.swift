@@ -14,10 +14,11 @@ final class StudyModeUITests: XCTestCase {
     }
 
     /// `mode` nil: sin forzar el modo, para poder cambiarlo desde el panel.
+    /// `-sampleExercise` usa un ejercicio fijo (correcta: "1, 2 y 3") en vez del banco al azar.
     private func launch(mode: String?) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(es)", "-AppleLocale", "es_MX", "-uiTesting",
-                                "-hasSeenTutorial", "YES"]
+                                "-sampleExercise", "-hasSeenTutorial", "YES"]
         if let mode {
             app.launchArguments += ["-studyMode", mode]
         }
@@ -29,9 +30,10 @@ final class StudyModeUITests: XCTestCase {
         app.buttons["topic.\(id)"]
     }
 
-    private func openTopics(_ app: XCUIApplication) {
+    /// Cada modo tiene su propio bloque: A (lineal) empieza con constantes, B (autonomía) con opcionales.
+    private func openTopics(_ app: XCUIApplication, firstTopic: String) {
         app.buttons["Ir a los temas"].tap()
-        XCTAssertTrue(topicRow("while", in: app).waitForExistence(timeout: 5))
+        XCTAssertTrue(topicRow(firstTopic, in: app).waitForExistence(timeout: 5))
     }
 
     private func selectModeInHiddenPanel(_ label: String, in app: XCUIApplication) {
@@ -46,34 +48,37 @@ final class StudyModeUITests: XCTestCase {
     @MainActor
     func testLinearLocksExercisesAhead() {
         let app = launch(mode: "linear")
-        openTopics(app)
-        topicRow("while", in: app).tap()
+        openTopics(app, firstTopic: "constantes")
+        topicRow("constantes", in: app).tap()
 
-        let first = app.buttons["sintaxis básica de while"]
+        let first = app.buttons["let vs var: cuál se puede cambiar"]
         XCTAssertTrue(first.waitForExistence(timeout: 5))
         XCTAssertTrue(first.isEnabled, "El primer fácil debe estar abierto")
-        XCTAssertFalse(app.buttons["contar del 1 al 10 con while"].isEnabled)
-        XCTAssertFalse(app.buttons["encontrar el error que causa un ciclo infinito en un while"].isEnabled)
-        XCTAssertFalse(app.buttons["programa complejo con while y condiciones anidadas"].isEnabled)
+        XCTAssertFalse(app.buttons["inferencia de tipos: qué tipo tiene let x = 3.5"].isEnabled)
+        XCTAssertFalse(app.buttons["encontrar el error al reasignar una constante"].isEnabled)
+        XCTAssertFalse(app.buttons["predecir el valor final tras +=, -=, *=, / y %"].isEnabled)
     }
 
     @MainActor
     func testLinearLocksTopicsUntilTheBossIsDefeated() {
         let app = launch(mode: "linear")
-        openTopics(app)
+        openTopics(app, firstTopic: "constantes")
 
-        XCTAssertTrue(topicRow("while", in: app).isEnabled)
-        XCTAssertFalse(topicRow("for-in", in: app).isEnabled)
+        XCTAssertTrue(topicRow("constantes", in: app).isEnabled)
+        XCTAssertFalse(topicRow("condicionales", in: app).isEnabled)
+        // Los temas del modo B no aparecen en el modo A.
+        XCTAssertFalse(topicRow("opcionales", in: app).exists)
     }
 
     @MainActor
     func testAutonomyOpensEverything() {
         let app = launch(mode: "autonomy")
-        openTopics(app)
-        XCTAssertTrue(topicRow("for-in", in: app).isEnabled)
+        openTopics(app, firstTopic: "opcionales")
+        XCTAssertTrue(topicRow("funciones", in: app).isEnabled)
+        XCTAssertFalse(topicRow("constantes", in: app).exists)
 
-        topicRow("while", in: app).tap()
-        let boss = app.buttons["programa complejo con while y condiciones anidadas"]
+        topicRow("opcionales", in: app).tap()
+        let boss = app.buttons["predecir la salida combinando if let, guard let y ??"]
         XCTAssertTrue(boss.waitForExistence(timeout: 5))
         XCTAssertTrue(boss.isEnabled, "En autonomía se puede ir directo al jefe")
     }
@@ -83,12 +88,54 @@ final class StudyModeUITests: XCTestCase {
         let app = launch(mode: nil)
 
         selectModeInHiddenPanel("A · Lineal", in: app)
-        openTopics(app)
-        XCTAssertFalse(topicRow("for-in", in: app).isEnabled)
+        openTopics(app, firstTopic: "constantes")
+        XCTAssertFalse(topicRow("condicionales", in: app).isEnabled)
         app.navigationBars.buttons.firstMatch.tap()
 
         selectModeInHiddenPanel("B · Autonomía", in: app)
-        openTopics(app)
-        XCTAssertTrue(topicRow("for-in", in: app).isEnabled)
+        openTopics(app, firstTopic: "opcionales")
+        XCTAssertTrue(topicRow("funciones", in: app).isEnabled)
+    }
+
+    /// Recorrido completo del modo A: "Siguiente ejercicio" sigue el orden fijo, terminar los fáciles
+    /// desbloquea la documentación y el primer intermedio da un power-up.
+    @MainActor
+    func testLinearFlowUnlocksDocsAndGivesPowerUps() {
+        let app = launch(mode: "linear")
+        openTopics(app, firstTopic: "constantes")
+        topicRow("constantes", in: app).tap()
+        app.buttons["let vs var: cuál se puede cambiar"].tap()
+
+        let correct = app.buttons["1, 2 y 3"]
+        let next = app.buttons["Siguiente ejercicio"]
+
+        /// Espera a que la pantalla muestre ese ejercicio (al cambiar hay una animación).
+        func waitForExercise(_ expected: String) {
+            let shown = app.staticTexts.matching(
+                NSPredicate(format: "identifier == 'exercise.prompt' AND label == %@", expected)).firstMatch
+            XCTAssertTrue(shown.waitForExistence(timeout: 5), "No se abrió: \(expected)")
+            XCTAssertTrue(correct.waitForExistence(timeout: 5))
+        }
+
+        let easies = ["Let vs var: cuál se puede cambiar", "Inferencia de tipos: qué tipo tiene let x = 3.5",
+                      "Interpolación de strings con \\(…)"]
+        for (index, expected) in easies.enumerated() {
+            waitForExercise(expected)
+            XCTAssertFalse(app.buttons["Documentación"].exists, "La documentación se abre al terminar los fáciles")
+            correct.tap()
+            if index < easies.count - 1 { next.tap() }
+        }
+
+        let unlocked = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Documentación desbloqueada'"))
+        XCTAssertTrue(unlocked.firstMatch.waitForExistence(timeout: 5))
+        app.buttons["Documentación"].tap()
+        XCTAssertTrue(app.navigationBars["Documentación: Constantes, variables y tipos"].waitForExistence(timeout: 5))
+        app.buttons["Cerrar"].tap()
+
+        next.tap()
+        waitForExercise("Encontrar el error al reasignar una constante")
+        correct.tap()
+        let powerUp = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Power-up:'"))
+        XCTAssertTrue(powerUp.firstMatch.waitForExistence(timeout: 5))
     }
 }

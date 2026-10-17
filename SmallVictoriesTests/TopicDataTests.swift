@@ -2,7 +2,8 @@
 //  TopicDataTests.swift
 //  SmallVictoriesTests
 //
-//  Revisa el banco de preguntas (topics.json) y la documentación (knowledge.json).
+//  Revisa el banco de preguntas (question_bank.json: bloque 1 para A, bloque 2 para B)
+//  y la documentación (knowledge.json).
 //  Si alguien edita los JSON y rompe algo, estos tests lo detectan antes del estudio.
 //
 
@@ -19,16 +20,49 @@ struct TopicDataTests {
         return try JSONDecoder().decode([DocChunk].self, from: Data(contentsOf: url))
     }
 
-    // MARK: - topics.json
+    // MARK: - Temas
 
     @Test func topicsJSONLoads() {
-        // Si falta una clave (p. ej. listQuestionMedium), el decode falla y la lista queda vacía.
+        // Si falta una clave (p. ej. listQuestionMedium), el decode falla y ese banco queda vacío.
         #expect(!topics.isEmpty)
+        #expect(topics.count == TopicStore.linear.count + TopicStore.autonomy.count)
     }
 
     @Test func topicIdsAreUnique() {
         let ids = topics.map(\.id)
         #expect(Set(ids).count == ids.count)
+    }
+
+    // MARK: - Un banco por modo
+
+    @Test func eachModeHasItsOwnTopics() {
+        #expect(!TopicStore.linear.isEmpty)
+        #expect(!TopicStore.autonomy.isEmpty)
+        #expect(TopicStore.topics(for: .linear) == TopicStore.linear)
+        #expect(TopicStore.topics(for: .autonomy) == TopicStore.autonomy)
+    }
+
+    /// El progreso (TopicBoost) se guarda por id: un id compartido mezclaría las dos fases.
+    @Test func modesDoNotShareTopics() {
+        let linearIds = Set(TopicStore.linear.map(\.id))
+        let autonomyIds = Set(TopicStore.autonomy.map(\.id))
+        #expect(linearIds.isDisjoint(with: autonomyIds))
+    }
+
+    /// Para comparar A y B, los dos bancos deben pedir la misma cantidad de trabajo.
+    @Test func bothModesHaveTheSameAmountOfExercises() {
+        func counts(_ bank: [TopicModels]) -> [Int] {
+            [bank.map(\.listQuestionEasy.count).reduce(0, +),
+             bank.map(\.listQuestionMedium.count).reduce(0, +),
+             bank.map(\.listQuestionHard.count).reduce(0, +)]
+        }
+        #expect(TopicStore.linear.count == TopicStore.autonomy.count, "Mismo número de temas")
+        #expect(counts(TopicStore.linear) == counts(TopicStore.autonomy), "Fáciles/intermedios/difíciles")
+    }
+
+    @Test func topicByIdSearchesBothModes() {
+        #expect(TopicStore.topicById(id: "constantes") != nil)
+        #expect(TopicStore.topicById(id: "opcionales") != nil)
     }
 
     @Test func everyTopicHasEasyMediumAndHard() {
@@ -60,6 +94,100 @@ struct TopicDataTests {
             #expect(TopicStore.topicById(id: topic.id) == topic)
         }
         #expect(TopicStore.topicById(id: "no-existe") == nil)
+    }
+
+    // MARK: - question_bank.json
+
+    private var bankExercises: [BankExercise] { TopicStore.bank.flatMap(\.exercises) }
+
+    @Test func eachModeSeesOnlyItsBlock() {
+        #expect(TopicStore.linear.allSatisfy { $0.difficultRate == TopicStore.block(for: .linear) })
+        #expect(TopicStore.autonomy.allSatisfy { $0.difficultRate == TopicStore.block(for: .autonomy) })
+        #expect(TopicStore.block(for: .linear) != TopicStore.block(for: .autonomy))
+    }
+
+    /// Sin variantes, el ejercicio se abriría con el error "todavía no tiene preguntas".
+    @Test func everyExerciseHasVariants() {
+        for exercise in bankExercises {
+            #expect(!exercise.variants.isEmpty, "\(exercise.id) sin variantes")
+        }
+    }
+
+    @Test func everyPromptFindsItsBankExercise() {
+        for topic in topics {
+            for prompt in topic.listQuestionEasy + topic.listQuestionMedium + topic.listQuestionHard {
+                #expect(TopicStore.bankExercise(topicId: topic.id, prompt: prompt) != nil, "\(prompt)")
+            }
+        }
+    }
+
+    @Test func exerciseAndVariantIdsAreUnique() {
+        let ids = bankExercises.map(\.id) + bankExercises.flatMap(\.variants).map(\.id)
+        #expect(Set(ids).count == ids.count)
+    }
+
+    /// Una opción repetida o igual a la correcta haría la pregunta injusta.
+    @Test func everyVariantHasOneCorrectAndDistinctOptions() {
+        for variant in bankExercises.flatMap(\.variants) {
+            let options = ([variant.correctAnswer] + variant.wrongAnswers)
+                .map { $0.trimmingCharacters(in: .whitespaces).lowercased() }
+            #expect(variant.wrongAnswers.count >= 2, "\(variant.id) necesita al menos 2 incorrectas")
+            #expect(Set(options).count == options.count, "\(variant.id) tiene opciones repetidas")
+            #expect(!variant.question.isEmpty && !variant.explanation.isEmpty, "\(variant.id) incompleta")
+        }
+    }
+
+    @Test func docChunksExistInTheirTopic() {
+        for topic in TopicStore.bank {
+            for exercise in topic.exercises {
+                guard let id = exercise.docChunk else { continue }
+                #expect(VectorIndex.shared.chunk(id: id)?.topicId == topic.id, "\(exercise.id) → \(id)")
+            }
+        }
+    }
+
+    @Test func exerciseFromVariantKeepsTheCorrectAnswer() throws {
+        let variant = try #require(bankExercises.first?.variants.first)
+        let exercise = Exercise(variant)
+        #expect(exercise.options[exercise.correctOptionIndex] == variant.correctAnswer)
+        #expect(exercise.question == variant.question)
+    }
+
+    // MARK: - QuestionPicker
+
+    private func poolExercise(size: Int) -> BankExercise {
+        BankExercise(id: "pool", title: "pool", docChunk: nil, variants: (1...size).map {
+            BankVariant(id: "v\($0)", question: "q", codeSnippet: nil, correctAnswer: "a",
+                        wrongAnswers: ["b", "c"], hint: "", explanation: "")
+        })
+    }
+
+    /// Al reintentar sale otra pregunta: ninguna se repite hasta agotar la bolsa.
+    @Test func pickerDoesNotRepeatUntilTheBagIsEmpty() {
+        let picker = QuestionPicker()
+        let exercise = poolExercise(size: 10)
+        let firstRound = (0..<10).compactMap { _ in picker.next(from: exercise)?.id }
+        #expect(Set(firstRound).count == 10)
+    }
+
+    @Test func pickerNeverRepeatsBackToBackWhenRefilling() {
+        let picker = QuestionPicker()
+        let exercise = poolExercise(size: 3)
+        let ids = (0..<60).compactMap { _ in picker.next(from: exercise)?.id }
+        #expect(ids.count == 60)
+        #expect(zip(ids, ids.dropFirst()).allSatisfy { $0 != $1 })
+    }
+
+    @Test func pickerReturnsNilWithoutVariants() {
+        let empty = BankExercise(id: "vacío", title: "vacío", docChunk: nil, variants: [])
+        #expect(QuestionPicker().next(from: empty) == nil)
+    }
+
+    @Test func pickerBuildsTheExerciseWithItsIntroduction() throws {
+        let topic = try #require(TopicStore.bank.first { $0.id == "ciclos" })
+        let easy = try #require(topic.easy.first)
+        let exercise = try #require(QuestionPicker().nextExercise(topicId: topic.id, prompt: easy.title))
+        #expect(exercise.sources.first?.id == easy.docChunk)
     }
 
     // MARK: - difficulty(of:)
@@ -96,14 +224,14 @@ struct TopicDataTests {
     }
 
     @Test func docsShowOnlyTheTopicInJSONOrder() throws {
-        let expected = try knowledgeChunks().filter { $0.topicId == "while" }.map(\.id)
-        #expect(VectorIndex.shared.chunks(for: "while").map(\.id) == expected)
+        let expected = try knowledgeChunks().filter { $0.topicId == "ciclos" }.map(\.id)
+        #expect(VectorIndex.shared.chunks(for: "ciclos").map(\.id) == expected)
     }
 
     @Test func searchOnlyReturnsChunksOfTheTopic() {
-        let results = VectorIndex.shared.search("contar con un ciclo", topicId: "for-in", topK: 2)
+        let results = VectorIndex.shared.search("contar con un ciclo", topicId: "ciclos", topK: 2)
         #expect(!results.isEmpty)
         #expect(results.count <= 2)
-        #expect(results.allSatisfy { $0.topicId == "for-in" })
+        #expect(results.allSatisfy { $0.topicId == "ciclos" })
     }
 }

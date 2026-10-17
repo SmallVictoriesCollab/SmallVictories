@@ -51,14 +51,14 @@ enum TutorialContent {
             symbol: "trophy.fill",
             color: .yellow,
             title: "Bienvenido a SmallVictories",
-            message: "Aprende Swift, una pequeña victoria a la vez. Cada ejercicio lo genera una IA en tu iPhone, así que siempre hay algo nuevo que practicar."
+            message: "Aprende Swift, una pequeña victoria a la vez. Cada ejercicio tiene varias versiones, así que al repetirlo siempre hay algo nuevo que practicar."
         ),
         TutorialStep(
             id: "topics",
             symbol: "books.vertical.fill",
             color: .blue,
             title: "Temas y ejercicios",
-            message: "Cada tema, como el ciclo while o for-in, tiene ejercicios fáciles para empezar, intermedios para practicar y retos difíciles para demostrar lo que sabes."
+            message: "Cada tema tiene ejercicios fáciles para empezar, intermedios para practicar y retos difíciles para demostrar lo que sabes."
         ),
         TutorialStep(
             id: "easy",
@@ -86,7 +86,7 @@ enum TutorialContent {
             symbol: "crown.fill",
             color: .purple,
             title: "Vence al jefe",
-            message: "Supera todos los difíciles de un tema y ganarás una recompensa permanente para todo el curso: más vidas, más tiempo o más prompts."
+            message: "Supera todos los difíciles de un tema y ganarás una recompensa permanente para todos los temas: más vidas, más tiempo o más prompts."
         ),
         TutorialStep(
             id: "start",

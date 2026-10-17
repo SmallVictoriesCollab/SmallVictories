@@ -35,28 +35,4 @@ struct ExerciseShuffleTests {
         #expect(exercise.options.sorted() == ["let", "var"])
         #expect(exercise.options[exercise.correctOptionIndex] == "let")
     }
-
-    @Test func removesLetterPrefixesButKeepsCode() {
-        let exercise = makeExercise(correct: "C) while n < 5 { print(n) }",
-                                    wrong: ["A) while n > 5", "b. repeat { } while n > 5", "a.count"])
-        #expect(exercise.options[exercise.correctOptionIndex] == "while n < 5 { print(n) }")
-        #expect(exercise.options.contains("while n > 5"))
-        #expect(exercise.options.contains("repeat { } while n > 5"))
-        #expect(exercise.options.contains("a.count"))
-        #expect(exercise.isValid)
-    }
-
-    /// El caso real que salió: opciones dentro de la pregunta y la correcta era solo "C".
-    @Test func rejectsMalformedExercise() {
-        let letterOnly = makeExercise(correct: "C", wrong: ["B) repeat { print(n) } while n > 5", "A) while n > 5 { print(n) }", "D) while n <= 5 { print(n) }"])
-        #expect(!letterOnly.isValid)
-
-        let optionsInQuestion = Exercise(
-            question: "¿Cuál es la sintaxis? A) while n > 5 B) repeat { } while n > 5",
-            codeSnippet: "", correctAnswer: "while n < 5 { }", wrongAnswers: ["x", "y", "z"],
-            hint: "", explanation: "")
-        #expect(!optionsInQuestion.isValid)
-
-        #expect(makeExercise().isValid)
-    }
 }

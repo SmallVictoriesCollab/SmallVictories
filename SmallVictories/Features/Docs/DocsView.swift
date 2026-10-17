@@ -32,6 +32,6 @@ struct DocsView: View {
 }
 
 #Preview {
-    DocsView(topic: TopicModels(id: "while", difficultRate: 1, title: "Ciclo while", descriptionTopic: "",
+    DocsView(topic: TopicModels(id: "ciclos", difficultRate: 1, title: "Ciclos", descriptionTopic: "",
                                 listQuestionEasy: [], listQuestionMedium: [], listQuestionHard: [], status: false))
 }

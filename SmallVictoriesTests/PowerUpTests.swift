@@ -106,7 +106,7 @@ final class PowerUpTests {
     @Test func grantLocalGivesEachPowerUpOncePerRound() {
         let rewards = Rewards(defaults: defaults)
         let boost = TopicBoost.forTopic("while", in: context)
-        for _ in LocalPowerUp.allCases { rewards.grantLocal(to: boost) }
+        for _ in LocalPowerUp.allCases { rewards.grantLocal(to: boost, mode: .linear) }
         #expect(boost.extraLives == 1)
         #expect(boost.extraSeconds == 30)
         #expect(boost.guides == 1)
@@ -131,22 +131,27 @@ final class PowerUpTests {
         #expect(try context.fetchCount(FetchDescriptor<TopicBoost>()) == 1)
     }
 
-    @Test func resetAllClearsProgressAndBonuses() throws {
+    @Test func resetAllClearsProgressAndBonusesOfBothModes() throws {
         let rewards = Rewards(defaults: defaults)
-        let player = PlayerState(lives: 2, promptCount: 3, timeMultiplier: 1.3)
-        context.insert(player)
+        let players = [PlayerState(mode: .linear, lives: 2, promptCount: 3, timeMultiplier: 1.3),
+                       PlayerState(mode: .autonomy, lives: 1, promptCount: 1, timeMultiplier: 1.1)]
+        players.forEach(context.insert)
         let boost = TopicBoost.forTopic("while", in: context)
         boost.completedEasy = ["e1"]
         boost.docsUnlocked = true
-        rewards.grantLocal(to: boost)
+        rewards.grantLocal(to: boost, mode: .linear)
+        rewards.grantLocal(to: boost, mode: .autonomy)
 
-        rewards.resetAll(player: player, in: context)
+        rewards.resetAll(in: context)
 
         #expect(try context.fetchCount(FetchDescriptor<TopicBoost>()) == 0)
-        #expect(player.lives == 0)
-        #expect(player.promptCount == 0)
-        #expect(player.timeMultiplier == 1.0)
-        #expect(defaults.stringArray(forKey: "bag.localPowerUps") == nil)
+        for player in players {
+            #expect(player.lives == 0, "\(player.mode)")
+            #expect(player.promptCount == 0, "\(player.mode)")
+            #expect(player.timeMultiplier == 1.0, "\(player.mode)")
+        }
+        #expect(defaults.stringArray(forKey: "bag.localPowerUps.linear") == nil)
+        #expect(defaults.stringArray(forKey: "bag.localPowerUps.autonomy") == nil)
 
         let fresh = TopicBoost.forTopic("while", in: context)
         #expect(fresh.completedEasy.isEmpty)

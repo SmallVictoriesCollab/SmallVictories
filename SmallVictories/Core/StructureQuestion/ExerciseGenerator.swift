@@ -60,10 +60,20 @@ struct Exercise {
         self.correctOptionIndex = options.firstIndex(of: correct) ?? 0
         self.hint = hint
         self.explanation = explanation
-        self.isValid = correct.count > 1
+        // Un enunciado con código o muy largo es que el modelo metió todo el ejercicio en la pregunta.
+        self.isValid = !correct.isEmpty
+            && correct.wholeMatch(of: /[A-Da-d]/) == nil  // solo la letra ("C"), no la respuesta
             && uniqueWrong.count >= 2
             && !Self.listsOptions(question)
+            && !question.contains("```")
+            && question.count <= Self.maxQuestionLength
     }
+
+    private static let maxQuestionLength = 300
+
+    /// La correcta y las incorrectas sin mezclar, para guardarlo (SavedExercise).
+    var correctAnswer: String { options[correctOptionIndex] }
+    var wrongAnswers: [String] { options.indices.filter { $0 != correctOptionIndex }.map { options[$0] } }
 
     init(_ generated: GeneratedExercise) {
         self.init(question: generated.question, codeSnippet: generated.codeSnippet,
@@ -88,11 +98,35 @@ struct Exercise {
     }
 }
 
+#if DEBUG
+extension Exercise {
+    /// Ejercicio fijo para tests de UI y capturas de diseño (argumento `-sampleExercise`),
+    /// así no dependen de Apple Intelligence. No existe en la versión de producción.
+    static func sample(sources: [DocChunk]) -> Exercise {
+        var exercise = Exercise(
+            question: "¿Qué imprime este código?",
+            codeSnippet: "var i = 1\nwhile i <= 3 {\n    print(i)\n    i += 1\n}",
+            correctAnswer: "1, 2 y 3",
+            wrongAnswers: ["1 y 2", "Nada, el ciclo no se ejecuta", "Se repite para siempre"],
+            hint: "Revisa con qué valor de i deja de cumplirse la condición.",
+            explanation: "La condición i <= 3 se cumple con 1, 2 y 3; cuando i vale 4 el ciclo termina.")
+        exercise.sources = sources
+        return exercise
+    }
+}
+#endif
+
 enum ExerciseGeneratorError: LocalizedError {
     case modelUnavailable(SystemLanguageModel.Availability.UnavailableReason)
+    case timedOut
+    case invalidExercise
 
     var errorDescription: String? {
         switch self {
+        case .timedOut:
+            String(localized: "La IA tardó demasiado en crear el ejercicio.")
+        case .invalidExercise:
+            String(localized: "La IA no pudo crear un ejercicio válido.")
         case .modelUnavailable(.deviceNotEligible):
             String(localized: "Este dispositivo no es compatible con Apple Intelligence.")
         case .modelUnavailable(.appleIntelligenceNotEnabled):
@@ -106,16 +140,28 @@ enum ExerciseGeneratorError: LocalizedError {
 }
 
 /// RAG: busca contexto en VectorIndex y se lo pasa al modelo on-device.
+/// Genera los ejercicios y responde las dudas del alumno en los jefes.
 struct ExerciseGenerator {
     var index: VectorIndex = .shared
 
     func generate(topic: TopicModels, prompt: String) async throws -> Exercise {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-sampleExercise") {
+            return .sample(sources: Array(index.chunks(for: topic.id).prefix(1)))
+        }
+        #endif
+
         if case .unavailable(let reason) = SystemLanguageModel.default.availability {
             throw ExerciseGeneratorError.modelUnavailable(reason)
         }
 
-        // 1. Retrieval
-        let sources = index.search(prompt, topicId: topic.id, topK: 3)
+        // 1. Retrieval: el fragmento de introducción del ejercicio (docChunk) va primero,
+        // así la pregunta trata de lo mismo que la tarjeta "Introducción" de los fáciles.
+        var sources = index.search(prompt, topicId: topic.id, topK: 3)
+        if let intro = TopicStore.bankExercise(topicId: topic.id, prompt: prompt)?.docChunk
+            .flatMap(index.chunk(id:)) {
+            sources = Array(([intro] + sources.filter { $0.id != intro.id }).prefix(3))
+        }
         let context = sources
             .map(\.text)
             .joined(separator: "\n---\n")
@@ -137,23 +183,59 @@ struct ExerciseGenerator {
             Crea un ejercicio sobre: \(prompt)
             """
 
-        // 3. Generation: si el modelo devuelve un ejercicio mal formado, se reintenta con una sesión nueva.
+        // 3. Generation: si el modelo devuelve un ejercicio mal formado o falla (p. ej. se cicló
+        // y llegó al tope de tokens), se reintenta con una sesión nueva.
         func attempt() async throws -> Exercise {
             let session = LanguageModelSession(instructions: instructions)
-            return Exercise(try await session.respond(to: request, generating: GeneratedExercise.self).content)
+            let response = try await session.respond(to: request, generating: GeneratedExercise.self,
+                                                     options: Self.options)
+            return Exercise(response.content)
         }
 
-        var exercise = try await attempt()
-        var attempts = 1
-        while !exercise.isValid && attempts < Self.maxAttempts {
-            exercise = try await attempt()
-            attempts += 1
+        var lastError: (any Error)?
+        for _ in 0..<Self.maxAttempts {
+            try Task.checkCancellation()
+            do {
+                var exercise = try await attempt()
+                guard exercise.isValid else { continue }
+                exercise.sources = sources
+                return exercise
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                lastError = error
+            }
         }
-        exercise.sources = sources
-        return exercise
+        throw lastError ?? ExerciseGeneratorError.invalidExercise
     }
 
     private static let maxAttempts = 3
+    /// Un ejercicio normal cabe de sobra. Si el modelo se cicla (p. ej. escribe espacios sin parar),
+    /// corta en segundos en vez de seguir hasta llenar el contexto.
+    private static let options = GenerationOptions(maximumResponseTokens: 800)
+
+    /// Igual que `generate`, pero si no termina en `limit` la cancela y lanza `.timedOut`
+    /// sin esperar al modelo: si se cicló, podría tardar mucho en soltar.
+    func generate(topic: TopicModels, prompt: String, within limit: Duration) async throws -> Exercise {
+        let generation = Task { try await generate(topic: topic, prompt: prompt) }
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                let first = FirstResult(continuation)
+                let timer = Task {
+                    try await Task.sleep(for: limit)
+                    generation.cancel()
+                    first.resume(with: .failure(ExerciseGeneratorError.timedOut))
+                }
+                Task {
+                    let result = await generation.result
+                    timer.cancel()
+                    first.resume(with: result)
+                }
+            }
+        } onCancel: {
+            generation.cancel()
+        }
+    }
 
     /// Prompt de IA (power-up): responde la duda del alumno sin revelar la opción correcta.
     func answerDoubt(_ doubt: String, about exercise: Exercise, topic: TopicModels) async throws -> String {
@@ -184,5 +266,19 @@ struct ExerciseGenerator {
             """
 
         return try await session.respond(to: request).content
+    }
+}
+
+/// Entrega solo el primer resultado (la IA o el reloj); el que llegue después se ignora.
+private final class FirstResult {
+    private var continuation: CheckedContinuation<Exercise, any Error>?
+
+    init(_ continuation: CheckedContinuation<Exercise, any Error>) {
+        self.continuation = continuation
+    }
+
+    func resume(with result: Result<Exercise, any Error>) {
+        continuation?.resume(with: result)
+        continuation = nil
     }
 }

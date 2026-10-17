@@ -5,7 +5,6 @@ import SwiftUI
 struct RootView: View {
     @State private var router = Router()
     @Environment(\.modelContext) private var context
-    @Query private var players: [PlayerState]
     @AppStorage("hasSeenTutorial") private var hasSeenTutorial = false
 
     var body: some View {
@@ -33,8 +32,9 @@ struct RootView: View {
             TutorialView { hasSeenTutorial = true }
         }
         .onAppear{
-            if players.isEmpty{
-                context.insert(PlayerState())
+            // Un PlayerState por modo: las recompensas permanentes de una fase no pasan a la otra.
+            for mode in StudyMode.allCases {
+                _ = PlayerState.forMode(mode, in: context)
             }
         }
     }
