@@ -154,33 +154,32 @@ struct ExerciseGenerator {
         if case .unavailable(let reason) = SystemLanguageModel.default.availability {
             throw ExerciseGeneratorError.modelUnavailable(reason)
         }
+        
+        // El ejercicio del banco: da la introducción (docChunk) y los ejemplos del prompt.
+        let bankExercise = TopicStore.bankExercise(topicId: topic.id, prompt: prompt)
 
         // 1. Retrieval: el fragmento de introducción del ejercicio (docChunk) va primero,
         // así la pregunta trata de lo mismo que la tarjeta "Introducción" de los fáciles.
         var sources = index.search(prompt, topicId: topic.id, topK: 3)
-        if let intro = TopicStore.bankExercise(topicId: topic.id, prompt: prompt)?.docChunk
-            .flatMap(index.chunk(id:)) {
+        if let intro = bankExercise?.docChunk.flatMap(index.chunk(id:)) {
             sources = Array(([intro] + sources.filter { $0.id != intro.id }).prefix(3))
         }
+        
         let context = sources
             .map(\.text)
             .joined(separator: "\n---\n")
 
-        // 2. Augmented prompt
-        let instructions = """
-            Eres un tutor de Swift para principiantes que habla español.
-            Crea ejercicios de opción múltiple basados SOLO en la información del CONTEXTO.
-            El código debe ser Swift válido. No inventes funciones que no aparezcan en el contexto.
-            Solo UNA opción puede ser correcta: cada incorrecta debe tener un error claro de sintaxis o de lógica.
-            Las opciones van solo en correctAnswer y wrongAnswers, nunca dentro de la pregunta.
-            """
+
+        // 2. Augmented prompt: reglas, nivel y ejemplos están en PromtSystemQuestion.
+        let instructions = PromtSystemQuestion.instructions(for: bankExercise,
+                                                            difficulty: topic.difficulty(of: prompt))
 
         let request = """
             CONTEXTO:
             \(context)
 
             TEMA: \(topic.title) — \(topic.descriptionTopic)
-            Crea un ejercicio sobre: \(prompt)
+            Crea una variante NUEVA de: \(prompt)
             """
 
         // 3. Generation: si el modelo devuelve un ejercicio mal formado o falla (p. ej. se cicló

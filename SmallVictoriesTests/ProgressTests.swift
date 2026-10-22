@@ -3,7 +3,7 @@
 //  SmallVictoriesTests
 //
 //  Reglas de premios al acertar (Rewards.recordCorrect):
-//  fáciles → documentación, intermedios → power-ups, difíciles → jefe.
+//  fáciles → documentación, intermedios → power-ups, difíciles → recompensa permanente y jefe.
 //
 
 import Foundation
@@ -138,10 +138,19 @@ final class ProgressTests {
 
     // MARK: - Difíciles (jefe)
 
-    @Test func hardShowsBossProgress() {
-        #expect(correct("h1") == .bossProgress(beaten: 1, total: 2))
+    @Test func eachHardGrantsAPermanentReward() {
+        guard case .bossProgress(_, beaten: 1, total: 2) = correct("h1") else {
+            Issue.record("Se esperaba progreso del jefe con recompensa")
+            return
+        }
         #expect(!boost.bossDefeated)
-        #expect(milestones == 0)
+        #expect(milestones == 1)
+    }
+
+    @Test func repeatingAHardGivesNothing() {
+        correct("h1")
+        #expect(correct("h1") == .none)
+        #expect(milestones == 1)
     }
 
     @Test func beatingAllHardsDefeatsTheBossOnce() {
@@ -151,11 +160,20 @@ final class ProgressTests {
             return
         }
         #expect(boost.bossDefeated)
-        #expect(milestones == 1)
+        // Una por cada difícil: el jefe no da una extra.
+        #expect(milestones == 2)
 
         // Repetir un difícil ya no da otra recompensa permanente.
         #expect(correct("h1") == .none)
-        #expect(milestones == 1)
+        #expect(milestones == 2)
+    }
+
+    @Test func removedHardPromptsDoNotCount() {
+        boost.completedHard = ["un difícil que ya no está en el banco"]
+        guard case .bossProgress(_, beaten: 1, total: 2) = correct("h1") else {
+            Issue.record("Se esperaba 1/2")
+            return
+        }
     }
 
     @Test func hardsGiveNoLocalPowerUps() {
@@ -171,7 +189,7 @@ final class ProgressTests {
         #expect(ProgressOutcome.none.message == nil)
         let outcomes: [ProgressOutcome] = [
             .easyProgress(done: 2, total: 3), .docsUnlocked, .powerUp(.life),
-            .bossProgress(beaten: 1, total: 2), .bossDefeated(.lives),
+            .bossProgress(.lives, beaten: 1, total: 2), .bossDefeated(.lives),
         ]
         for outcome in outcomes {
             #expect(outcome.message?.isEmpty == false, "\(outcome)")

@@ -18,7 +18,8 @@ struct TopicModels: Identifiable, Codable, Hashable {
     var status: Bool
 }
 
-enum Difficulty {
+/// Los valores coinciden con el check de `attempts.difficulty` en Supabase.
+enum Difficulty: String {
     case easy
     case medium
     case hard

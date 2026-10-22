@@ -24,3 +24,7 @@ Carthage/Build/
 # ========================
 .DS_Store
 
+# env
+.env
+Secrets.xcconfig
+

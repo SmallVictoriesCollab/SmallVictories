@@ -16,7 +16,12 @@ struct SmallVictoriesApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .task {
+                    // Los tests de UI no suben nada para no ensuciar la base de datos.
+                    guard !isUITesting else { return }
+                    await UserSync.register()
+                }
         }
-        .modelContainer(for: [PlayerState.self, TopicBoost.self, SavedExercise.self], inMemory: isUITesting)
+        .modelContainer(for: [PlayerState.self, TopicBoost.self, SavedExercise.self, PendingAttempt.self], inMemory: isUITesting)
     }
 }

@@ -10,12 +10,14 @@ import Foundation
 /// Qué pasó al acertar un ejercicio. La vista solo lo convierte en mensaje,
 /// así la lógica de premios se puede probar sin la interfaz.
 enum ProgressOutcome: Equatable {
-    /// Ya estaba completado (o el jefe ya estaba vencido): no hay nada nuevo que mostrar.
+    /// Ya estaba completado: no hay nada nuevo que mostrar.
     case none
     case easyProgress(done: Int, total: Int)
     case docsUnlocked
     case powerUp(LocalPowerUp)
-    case bossProgress(beaten: Int, total: Int)
+    /// Un difícil superado por primera vez (todavía quedan otros para vencer al jefe).
+    case bossProgress(MilestoneReward, beaten: Int, total: Int)
+    /// El último difícil del tema: su recompensa permanente y el jefe vencido.
     case bossDefeated(MilestoneReward)
 
     var symbol: String {
@@ -39,8 +41,8 @@ enum ProgressOutcome: Equatable {
             String(localized: "📖 ¡Documentación desbloqueada! Ábrela desde cualquier ejercicio del tema")
         case .powerUp(let powerUp):
             String(localized: "Power-up: \(powerUp.label)")
-        case .bossProgress(let beaten, let total):
-            String(localized: "Reto superado (\(beaten)/\(total))")
+        case .bossProgress(let reward, let beaten, let total):
+            String(localized: "Reto superado (\(beaten)/\(total)) · \(reward.label)")
         case .bossDefeated(let reward):
             String(localized: "¡Jefe vencido! 🏆 \(reward.label)")
         }
@@ -51,7 +53,7 @@ extension Rewards {
     /// Registra un acierto y entrega el premio que toque según la dificultad:
     /// - Fácil: sin power-up; completar todos los fáciles desbloquea la documentación.
     /// - Intermedio: un power-up del tema la primera vez.
-    /// - Difícil: progreso del jefe y recompensa permanente al vencerlo.
+    /// - Difícil: una recompensa permanente la primera vez; superarlos todos vence al jefe.
     /// `player` son las recompensas del modo actual; su modo decide qué bolsas se usan.
     func recordCorrect(prompt: String, topic: TopicModels, boost: TopicBoost,
                        player: PlayerState) -> ProgressOutcome {
@@ -75,16 +77,16 @@ extension Rewards {
             return .powerUp(grantLocal(to: boost, mode: player.mode))
 
         case .hard:
-            if !boost.completedHard.contains(prompt) {
-                boost.completedHard.append(prompt)
-            }
-            guard !boost.bossDefeated else { return .none }
-            let hardPrompts = topic.listQuestionHard
-            if hardPrompts.allSatisfy(boost.completedHard.contains) {
+            guard !boost.completedHard.contains(prompt) else { return .none }
+            boost.completedHard.append(prompt)
+            let reward = grantMilestone(to: player)
+            let beaten = boost.hardBeaten(in: topic)
+            let total = topic.listQuestionHard.count
+            if !boost.bossDefeated, beaten == total {
                 boost.bossDefeated = true
-                return .bossDefeated(grantMilestone(to: player))
+                return .bossDefeated(reward)
             }
-            return .bossProgress(beaten: boost.completedHard.count, total: hardPrompts.count)
+            return .bossProgress(reward, beaten: beaten, total: total)
         }
     }
 }

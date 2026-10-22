@@ -40,4 +40,9 @@ extension TopicBoost {
         context.insert(new)
         return new
     }
+
+    /// Difíciles del tema ya superados. Ignora los que ya no están en el banco de preguntas.
+    func hardBeaten(in topic: TopicModels) -> Int {
+        topic.listQuestionHard.filter(completedHard.contains).count
+    }
 }

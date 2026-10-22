@@ -32,7 +32,14 @@
       }
     },
     "¿Restablecer todas las estadísticas?" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Reset All Statistics?"
+          }
+        }
+      }
     },
     "%lld" : {
       "localizations" : {
@@ -255,16 +262,6 @@
         }
       }
     },
-    "Aquí tienes tiempo límite y vidas. No hay pista, pero puedes gastar prompts para preguntarle a la IA. Mientras responde, el reloj se congela." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Here you have a time limit and lives. There's no hint, but you can spend prompts to ask the AI. While it answers, the clock freezes."
-          }
-        }
-      }
-    },
     "B · Autonomía" : {
       "localizations" : {
         "en" : {
@@ -296,7 +293,24 @@
       }
     },
     "Borra el progreso de todos los temas y todas las bonificaciones." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Clears progress for all topics and all bonuses."
+          }
+        }
+      }
+    },
+    "Cada difícil que superes por primera vez te da una recompensa permanente para todos los temas: más vidas, más tiempo o más prompts. Supéralos todos para vencer al jefe del tema." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each hard challenge you pass for the first time gives you a permanent reward for every topic: more lives, more time or more prompts. Pass them all to defeat the topic's boss."
+          }
+        }
+      }
     },
     "Cada tema tiene ejercicios fáciles para empezar, intermedios para practicar y retos difíciles para demostrar lo que sabes." : {
       "localizations" : {
@@ -326,6 +340,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Each topic, like the while or for-in loop, has easy exercises to practice with and hard challenges to show what you know."
+          }
+        }
+      }
+    },
+    "Cada uno es una ronda de 3 preguntas con tiempo límite y las mismas vidas. Si fallas y te quedan vidas, esa opción se marca en rojo y sigues con la misma pregunta. No hay pista, pero puedes gastar prompts para preguntarle a la IA; mientras responde, el reloj se congela." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each one is a round of 3 questions with a time limit and the same lives. If you get it wrong and still have lives, that option turns red and you keep going with the same question. There's no hint, but you can spend prompts to ask the AI; while it answers, the clock freezes."
           }
         }
       }
@@ -573,6 +597,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Incorrect"
+          }
+        }
+      }
+    },
+    "Incorrecto: pierdes una vida. Elige otra opción." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wrong: you lose a life. Pick another option."
           }
         }
       }
@@ -855,12 +889,27 @@
       }
     },
     "Restablecer" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Reset"
+          }
+        }
+      }
     },
     "Restablecer estadísticas" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Reset Statistics"
+          }
+        }
+      }
     },
     "Reto superado (%lld/%lld)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -876,12 +925,42 @@
         }
       }
     },
+    "Reto superado (%lld/%lld) · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Challenge passed (%1$lld/%2$lld) · %3$@"
+          }
+        }
+      }
+    },
     "Revisa lo que has ganado en «Mis bonificaciones». No se trata de ir rápido, sino de entender cada paso." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Check out what you've earned in “My Bonuses”. It's not about going fast, but about understanding each step."
+          }
+        }
+      }
+    },
+    "Se acabó el tiempo: pierdes una vida y el reloj vuelve a empezar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time's up: you lose a life and the clock starts over."
+          }
+        }
+      }
+    },
+    "Se ganan al superar cada difícil por primera vez y valen para todos los temas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earned by passing each hard challenge for the first time and valid for every topic."
           }
         }
       }
@@ -898,6 +977,7 @@
       }
     },
     "Se ganan al vencer al jefe de un tema y valen para todos los temas." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -929,7 +1009,14 @@
       }
     },
     "Se perderán los retos completados, los jefes vencidos y todas las bonificaciones. No se puede deshacer." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Completed challenges, defeated bosses, and all bonuses will be lost. This can’t be undone."
+          }
+        }
+      }
     },
     "Sigue el camino" : {
       "localizations" : {
@@ -962,11 +1049,22 @@
       }
     },
     "Siguiente intento" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Next attempt"
+          }
+        }
+      }
+    },
+    "Siguiente pregunta" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next question"
           }
         }
       }
@@ -1034,6 +1132,7 @@
       }
     },
     "Supera todos los difíciles de un tema y ganarás una recompensa permanente para todos los temas: más vidas, más tiempo o más prompts." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1044,6 +1143,7 @@
       }
     },
     "Te quedan %lld vida(s)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "variations" : {

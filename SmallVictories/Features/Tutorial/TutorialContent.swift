@@ -79,14 +79,14 @@ enum TutorialContent {
             symbol: "flame.fill",
             color: .orange,
             title: "Enfrenta los difíciles",
-            message: "Aquí tienes tiempo límite y vidas. No hay pista, pero puedes gastar prompts para preguntarle a la IA. Mientras responde, el reloj se congela."
+            message: "Cada uno es una ronda de 3 preguntas con tiempo límite y las mismas vidas. Si fallas y te quedan vidas, esa opción se marca en rojo y sigues con la misma pregunta. No hay pista, pero puedes gastar prompts para preguntarle a la IA; mientras responde, el reloj se congela."
         ),
         TutorialStep(
             id: "boss",
             symbol: "crown.fill",
             color: .purple,
             title: "Vence al jefe",
-            message: "Supera todos los difíciles de un tema y ganarás una recompensa permanente para todos los temas: más vidas, más tiempo o más prompts."
+            message: "Cada difícil que superes por primera vez te da una recompensa permanente para todos los temas: más vidas, más tiempo o más prompts. Supéralos todos para vencer al jefe del tema."
         ),
         TutorialStep(
             id: "start",

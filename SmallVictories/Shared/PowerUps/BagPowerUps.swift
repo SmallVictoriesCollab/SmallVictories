@@ -16,7 +16,7 @@ enum LocalPowerUp: String, CaseIterable {
     case guide
 }
 
-/// Recompensas de hito: se ganan al vencer a un jefe y valen para todos los temas del modo (PlayerState).
+/// Recompensas permanentes: se ganan al superar cada difícil por primera vez y valen para todos los temas del modo (PlayerState).
 enum MilestoneReward: String, CaseIterable {
     case lives
     case timeMulti
@@ -114,7 +114,7 @@ final class Rewards {
         return powerUp
     }
 
-    /// Llamar al vencer al jefe de un tema por primera vez. Usa la bolsa del modo del jugador.
+    /// Llamar al superar un difícil por primera vez. Usa la bolsa del modo del jugador.
     @discardableResult
     func grantMilestone(to player: PlayerState) -> MilestoneReward {
         let reward = milestoneBag(player.mode).next()

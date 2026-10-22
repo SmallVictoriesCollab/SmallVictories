@@ -88,5 +88,10 @@
     "id": "switch-04",
     "topicId": "condicionales",
     "text": "switch acepta rangos en los case. Ejemplo: let temperatura = 28; switch temperatura { case ..<0: print(\"Congelando\") case 0...15: print(\"Frío\") case 16...25: print(\"Templado\") default: print(\"Calor\") } imprime \"Calor\". 0...15 incluye el 15 y ..<0 representa todos los valores menores que 0."
-  }
+  },
+  {
+    "id": "opcionales-01",
+    "topicId": "opcionales",
+    "text": "El ciclo while repite un bloque de código mientras una condición sea verdadera. La condición se evalúa ANTES de cada vuelta, así que si es falsa desde el inicio el bloque no se ejecuta ni una vez. Sintaxis: while condicion { instrucciones }. Ejemplo: var i = 1; while i <= 3 { print(i); i += 1 } imprime 1, 2 y 3."
+  },
 ]

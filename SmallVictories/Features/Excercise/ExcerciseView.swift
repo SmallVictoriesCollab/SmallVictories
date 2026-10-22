@@ -31,6 +31,12 @@ struct ExcerciseView:View {
     @State private var timedOut = false
     @State private var round = 0
     @State private var reward: ProgressOutcome?
+    /// Pregunta actual de la ronda del jefe (1…bossQuestions); las vidas se comparten entre ellas.
+    @State private var step = 1
+    /// Opciones falladas con vidas de sobra: se quedan en rojo y ya no se pueden elegir.
+    @State private var struckOptions: Set<Int> = []
+    /// Última vida perdida sin cerrar la pregunta (.wrong o .timeout), para avisar al alumno.
+    @State private var lifeLost: AttemptResult?
 
     // Prompts de IA
     @State private var doubt = ""
@@ -38,9 +44,17 @@ struct ExcerciseView:View {
     @State private var isAsking = false
     @State private var freePrompts = 0
 
+    // Registro del intento para el estudio (PendingAttempt → Supabase)
+    /// Cuándo apareció la pregunta; nil = no hay intento abierto (no se registra dos veces).
+    @State private var startedAt: Date?
+    @State private var docsOpened = false
+    @State private var promptsUsed = 0
+
     private static let baseLives = 1
     private static let baseSeconds = 45
     private static let basePrompts = 1
+    /// Preguntas que hay que acertar en una misma ronda para superar un difícil.
+    private static let bossQuestions = 3
     /// Si la IA no termina en este tiempo, se usa un ejercicio de respaldo.
     private static let generationLimit: Duration = .seconds(20)
 
@@ -49,6 +63,15 @@ struct ExcerciseView:View {
         case ai
         case bank
         case saved(SavedExercise)
+
+        /// Valor de `attempts.source` en Supabase.
+        var source: String {
+            switch self {
+            case .ai: "ai"
+            case .bank: "bank"
+            case .saved: "saved"
+            }
+        }
     }
 
     private var topic: TopicModels? { TopicStore.topicById(id: topicId) }
@@ -57,6 +80,8 @@ struct ExcerciseView:View {
     private var difficulty: Difficulty { topic?.difficulty(of: prompt) ?? .easy }
     private var isHard: Bool { difficulty == .hard }
     private var isAnswered: Bool { selectedIndex != nil || timedOut }
+    /// En los difíciles el premio solo llega al acertar la última pregunta de la ronda.
+    private var isLastStep: Bool { !isHard || step == Self.bossQuestions }
 
     /// Prompt de entrada + prompts del tema (TopicBoost.guides) + permanentes (PlayerState.promptCount).
     private var availablePrompts: Int { freePrompts + (boost?.guides ?? 0) + (player?.promptCount ?? 0) }
@@ -99,7 +124,10 @@ struct ExcerciseView:View {
         .toolbar {
             // El tiempo del jefe NO se pausa aquí: la documentación es gratis e ilimitada.
             if boost?.docsUnlocked == true {
-                Button("Documentación", systemImage: "book.fill") { showDocs = true }
+                Button("Documentación", systemImage: "book.fill") {
+                    showDocs = true
+                    docsOpened = true
+                }
             }
         }
         .sheet(isPresented: $showDocs) {
@@ -109,8 +137,12 @@ struct ExcerciseView:View {
             guard let newValue, let exercise else { return nil }
             return newValue == exercise.correctOptionIndex ? .success : .error
         }
+        // Vida perdida con la pregunta abierta: selectedIndex no cambia, así que se avisa aquí.
+        .sensoryFeedback(trigger: livesLeft) { old, new in new < old && !isAnswered ? .error : nil }
         .task { await setup() }
         .task(id: round) { await runTimer() }
+        // Si sale con la pregunta sin responder cuenta como abandono; si ya respondió no hace nada.
+        .onDisappear { record(.abandoned) }
     }
 
     private var header: some View {
@@ -145,6 +177,7 @@ struct ExcerciseView:View {
 
     private var statsBar: some View {
         HStack(spacing: 8) {
+            StatChip(text: "\(step)/\(Self.bossQuestions)", systemImage: "flag.fill", color: .orange)
             StatChip(text: "\(livesLeft)", systemImage: "heart.fill", color: .red)
             StatChip(text: "\(secondsLeft) s", systemImage: isAsking ? "pause.circle.fill" : "timer",
                      color: isAsking ? .blue : (secondsLeft <= 10 ? .orange : .secondary))
@@ -195,6 +228,9 @@ struct ExcerciseView:View {
             resultCard(exercise)
             actionButtons(correct: selectedIndex == exercise.correctOptionIndex)
         } else if isHard {
+            if let lifeLost {
+                lifeLostNotice(lifeLost)
+            }
             aiHelp(exercise)
         } else if showHint {
             Label(exercise.hint, systemImage: "lightbulb.fill")
@@ -210,11 +246,11 @@ struct ExcerciseView:View {
     }
 
     /// Opción con su letra; al responder se marca en verde la correcta y en rojo la elegida si falló.
+    /// En los difíciles, las que se fallaron con vidas de sobra se quedan en rojo desde ese momento.
     private func optionButton(_ option: String, index: Int, correct: Int) -> some View {
         let state = optionState(index, correct: correct)
         return Button {
-            selectedIndex = index
-            finish(correct: index == correct)
+            choose(index, correct: correct)
         } label: {
             HStack(spacing: 12) {
                 ZStack {
@@ -248,7 +284,7 @@ struct ExcerciseView:View {
             .opacity(state == .dimmed ? 0.5 : 1)
         }
         .buttonStyle(.plain)
-        .allowsHitTesting(!isAnswered)
+        .allowsHitTesting(!isAnswered && !struckOptions.contains(index))
         .accessibilityLabel(option)
     }
 
@@ -273,6 +309,7 @@ struct ExcerciseView:View {
     }
 
     private func optionState(_ index: Int, correct: Int) -> OptionState {
+        if struckOptions.contains(index) { return .wrong }
         guard isAnswered else { return .idle }
         if index == correct { return .correct }
         if index == selectedIndex { return .wrong }
@@ -297,29 +334,44 @@ struct ExcerciseView:View {
                     .padding(.vertical, 8)
                     .background(Color.accentColor, in: .capsule)
             }
+            // Un difícil solo se cierra fallando al perder la última vida.
             if isHard && !correct {
-                if livesLeft > 0 {
-                    Label("Te quedan \(livesLeft) vida(s)", systemImage: "heart.fill")
-                        .font(.subheadline.bold())
-                        .foregroundStyle(.red)
-                } else {
-                    Text("Derrota 💀 Practica los intermedios para conseguir más ayudas.")
-                        .font(.subheadline.bold())
-                }
+                Text("Derrota 💀 Practica los intermedios para conseguir más ayudas.")
+                    .font(.subheadline.bold())
             }
         }
         .card(tint: color)
     }
 
+    /// Aviso de vida perdida mientras la pregunta sigue abierta.
+    private func lifeLostNotice(_ result: AttemptResult) -> some View {
+        Label {
+            if result == .timeout {
+                Text("Se acabó el tiempo: pierdes una vida y el reloj vuelve a empezar.")
+            } else {
+                Text("Incorrecto: pierdes una vida. Elige otra opción.")
+            }
+        } icon: {
+            Image(systemName: "heart.slash.fill")
+        }
+        .font(.subheadline.bold())
+        .foregroundStyle(.red)
+        .card(tint: .red)
+    }
+
     @ViewBuilder
     private func actionButtons(correct: Bool) -> some View {
         Group {
-            if correct && mode == .linear {
+            if correct && !isLastStep {
+                primaryButton("Siguiente pregunta", systemImage: "arrow.right") {
+                    step += 1
+                    Task { await loadExercise() }
+                }
+            } else if correct && mode == .linear {
                 linearNextButton
             } else if !isHard || correct {
-                primaryButton("Otro ejercicio", systemImage: "arrow.clockwise") { Task { await loadExercise() } }
-            } else if livesLeft > 0 {
-                primaryButton("Siguiente intento", systemImage: "arrow.clockwise") { Task { await loadExercise() } }
+                // En los difíciles es una ronda nueva del jefe, con las vidas completas.
+                primaryButton("Otro ejercicio", systemImage: "arrow.clockwise") { Task { await startRun() } }
             } else {
                 primaryButton("Volver al tema", systemImage: "chevron.left") { router.back() }
             }
@@ -389,6 +441,7 @@ struct ExcerciseView:View {
         do {
             aiAnswer = try await ExerciseGenerator().answerDoubt(doubt, about: exercise, topic: topic)
             doubt = ""
+            promptsUsed += 1
             if freePrompts > 0 {
                 freePrompts -= 1
             } else if let boost, boost.guides > 0 {
@@ -401,12 +454,17 @@ struct ExcerciseView:View {
         }
     }
 
-    /// Vidas = base + permanentes (PlayerState) + temporales del tema (TopicBoost).
     private func setup() async {
-        let boost = TopicBoost.forTopic(topicId, in: context)
-        self.boost = boost
-        livesLeft = Self.baseLives + (player?.lives ?? 0) + boost.extraLives
+        boost = TopicBoost.forTopic(topicId, in: context)
+        await startRun()
+    }
+
+    /// Ronda nueva del jefe desde la primera pregunta (en fáciles e intermedios solo carga otro ejercicio).
+    /// Vidas = base + permanentes (PlayerState) + temporales del tema (TopicBoost).
+    private func startRun() async {
+        livesLeft = Self.baseLives + (player?.lives ?? 0) + (boost?.extraLives ?? 0)
         freePrompts = Self.basePrompts
+        step = 1
         await loadExercise()
     }
 
@@ -418,11 +476,16 @@ struct ExcerciseView:View {
         exercise = nil
         errorMessage = nil
         selectedIndex = nil
+        struckOptions = []
+        lifeLost = nil
         showHint = false
         timedOut = false
         reward = nil
         aiAnswer = nil
         doubt = ""
+        startedAt = nil
+        docsOpened = false
+        promptsUsed = 0
         secondsLeft = timeLimit
         // La IA genera un ejercicio nuevo cada vez (RAG sobre knowledge.json).
         // Si tarda demasiado o falla, se usa uno de respaldo del mismo ejercicio.
@@ -438,6 +501,7 @@ struct ExcerciseView:View {
                 return
             }
         }
+        startedAt = .now
         round += 1
     }
 
@@ -480,27 +544,75 @@ struct ExcerciseView:View {
 
     /// Cuenta atrás de los difíciles; arranca cuando ya hay pregunta generada.
     /// Se pausa mientras la IA responde un prompt, para no castigar su latencia.
+    /// Con vidas de sobra, el tiempo agotado cuesta una vida y el reloj vuelve a empezar.
     private func runTimer() async {
         guard isHard, exercise != nil else { return }
         secondsLeft = timeLimit
-        while secondsLeft > 0 {
-            try? await Task.sleep(for: .seconds(1))
-            if Task.isCancelled || isAnswered { return }
-            if !isAsking { secondsLeft -= 1 }
+        while true {
+            while secondsLeft > 0 {
+                try? await Task.sleep(for: .seconds(1))
+                if Task.isCancelled || isAnswered { return }
+                if !isAsking { secondsLeft -= 1 }
+            }
+            guard livesLeft > 1 else { break }
+            loseLife(.timeout)
+            secondsLeft = timeLimit
         }
         timedOut = true
         finish(correct: false)
     }
 
+    /// En los difíciles, fallar con vidas de sobra solo tacha la opción y la pregunta sigue abierta.
+    /// Con la última vida, el fallo cierra la pregunta (derrota).
+    private func choose(_ index: Int, correct: Int) {
+        if isHard, index != correct, livesLeft > 1 {
+            struckOptions.insert(index)
+            loseLife(.wrong)
+            return
+        }
+        selectedIndex = index
+        finish(correct: index == correct)
+    }
+
+    /// Pierde una vida sin cerrar la pregunta: registra el fallo y abre un intento nuevo
+    /// para medir lo que tarda en volver a responder.
+    private func loseLife(_ result: AttemptResult) {
+        livesLeft -= 1
+        lifeLost = result
+        record(result)
+        startedAt = .now
+        docsOpened = false
+        promptsUsed = 0
+    }
+
     private func finish(correct: Bool) {
-        remember(correct: correct)
+        // Al final, para que lives_left ya tenga la vida que se pierde aquí.
+        defer { record(correct ? .correct : (timedOut ? .timeout : .wrong)) }
+        // Si perdió alguna vida en esta pregunta cuenta como fallada, para que el respaldo la repita.
+        remember(correct: correct && lifeLost == nil)
         guard let boost, let topic else { return }
         if !correct {
             if isHard { livesLeft -= 1 }
             return
         }
+        guard isLastStep else { return }
         let player = player ?? PlayerState.forMode(mode, in: context)
         reward = Rewards.shared.recordCorrect(prompt: prompt, topic: topic, boost: boost, player: player)
+    }
+
+    /// Guarda el intento en el teléfono; AttemptSync lo sube a Supabase cuando hay conexión.
+    /// Solo una vez por pregunta: al registrar se cierra el intento (startedAt = nil).
+    private func record(_ result: AttemptResult) {
+        guard let startedAt else { return }
+        self.startedAt = nil
+        context.insert(PendingAttempt(
+            mode: mode, topicId: topicId, prompt: prompt, difficulty: difficulty, result: result,
+            livesLeft: isHard ? livesLeft : nil, hintUsed: showHint, docsOpened: docsOpened,
+            promptsUsed: promptsUsed, source: origin.source, startedAt: startedAt
+        ))
+        // Se guarda ya: si la app se cierra antes del autoguardado, el intento no se pierde.
+        try? context.save()
+        Task { await AttemptSync.upload(in: context) }
     }
 }
 

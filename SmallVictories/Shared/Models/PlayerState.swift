@@ -8,7 +8,7 @@
 import Foundation
 import SwiftData
 
-/// Recompensas permanentes (las que da el jefe). Hay una por modo del estudio,
+/// Recompensas permanentes (las que dan los difíciles). Hay una por modo del estudio,
 /// así lo ganado en la fase A no ayuda en la fase B.
 @Model
 final class PlayerState {

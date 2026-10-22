@@ -33,7 +33,7 @@ struct BonusesView: View {
             } header: {
                 Text("Permanentes")
             } footer: {
-                Text("Se ganan al vencer al jefe de un tema y valen para todos los temas.")
+                Text("Se ganan al superar cada difícil por primera vez y valen para todos los temas.")
             }
 
             Section {
@@ -122,7 +122,7 @@ struct BonusesView: View {
         if boost?.bossDefeated == true {
             Text("🏆")
         } else {
-            let beaten = boost?.completedHard.count ?? 0
+            let beaten = boost?.hardBeaten(in: topic) ?? 0
             Text("Jefe \(beaten)/\(topic.listQuestionHard.count)")
                 .font(.caption)
                 .foregroundStyle(.secondary)
