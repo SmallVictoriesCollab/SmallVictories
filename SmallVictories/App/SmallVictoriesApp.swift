@@ -13,14 +13,14 @@ struct SmallVictoriesApp: App {
     /// Los tests de UI arrancan con `-uiTesting` para usar datos en memoria y empezar sin progreso.
     private let isUITesting = ProcessInfo.processInfo.arguments.contains("-uiTesting")
 
+    init() {
+        // Como recién instalada: los tests que no pasan `-consentVersion 1` empiezan en el consentimiento.
+        if isUITesting { ConsentContent.reset() }
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .task {
-                    // Los tests de UI no suben nada para no ensuciar la base de datos.
-                    guard !isUITesting else { return }
-                    await UserSync.register()
-                }
         }
         .modelContainer(for: [PlayerState.self, TopicBoost.self, SavedExercise.self, PendingAttempt.self], inMemory: isUITesting)
     }

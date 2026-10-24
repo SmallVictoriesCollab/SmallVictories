@@ -6,8 +6,19 @@ struct RootView: View {
     @State private var router = Router()
     @Environment(\.modelContext) private var context
     @AppStorage("hasSeenTutorial") private var hasSeenTutorial = false
+    @AppStorage(ConsentContent.versionKey) private var consentVersion = 0
 
     var body: some View {
+        // Sin consentimiento (o si cambió su versión) no se entra a la app.
+        if consentVersion >= ConsentContent.version {
+            studyApp
+        } else {
+            ConsentView()
+        }
+    }
+
+    @ViewBuilder
+    private var studyApp: some View {
         @Bindable var router = router
         NavigationStack(path: $router.path) {
             MainView()

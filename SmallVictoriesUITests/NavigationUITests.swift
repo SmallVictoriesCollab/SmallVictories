@@ -18,7 +18,7 @@ final class NavigationUITests: XCTestCase {
     /// Estos tests revisan la navegación libre, así que por defecto usan el modo B.
     private func launch(skipTutorial: Bool, mode: String = "autonomy") -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(es)", "-AppleLocale", "es_MX", "-uiTesting",
+        app.launchArguments += ["-AppleLanguages", "(es)", "-AppleLocale", "es_MX", "-uiTesting", "-consentVersion", "1",
                                 "-studyMode", mode]
         if skipTutorial {
             app.launchArguments += ["-hasSeenTutorial", "YES"]

@@ -7,17 +7,9 @@ import Foundation
 import Supabase
 
 /// Identificador de este teléfono en el estudio. Se crea la primera vez y se reutiliza siempre,
-/// para que las dos fases (A y B) queden con el mismo participante.
+/// para que las dos fases (A y B) queden con el mismo participante. Es anónimo: no se une con su nombre.
 enum ParticipantID {
     static let storageKey = "participantID"
-    /// Código del participante (P01, P02…) que pone el investigador en el panel oculto.
-    static let codeKey = "participantCode"
-
-    /// nil si el investigador todavía no lo puso.
-    static var code: String? {
-        let code = UserDefaults.standard.string(forKey: codeKey)?.trimmingCharacters(in: .whitespaces)
-        return code?.isEmpty == false ? code : nil
-    }
 
     static var current: UUID {
         let defaults = UserDefaults.standard
@@ -30,22 +22,27 @@ enum ParticipantID {
     }
 }
 
-/// Fila de la tabla `User`. `created_at` lo pone Supabase.
+/// Fila de la tabla `User`. `created_at` lo pone Supabase (sirve como fecha del consentimiento).
 private struct RemoteUser: Encodable {
     let id: UUID
+    let isParticipant: Bool
 
     enum CodingKeys: String, CodingKey {
         case id = "Id_user_from_ios"
+        case isParticipant = "is_participant"
     }
 }
 
 enum UserSync {
-    /// Registra al participante en Supabase. Si ya existía, Supabase responde "duplicado" y se da por bueno.
+    /// Crea la cuenta en Supabase, marcada como participante o no según la build (StudyConfig).
+    /// Si ya existía, Supabase responde "duplicado" y se da por bueno.
     /// insert con `returning: .minimal` solo necesita permiso de insertar (upsert necesitaría leer la tabla).
     /// Devuelve false si no se pudo (p. ej. sin red).
     @discardableResult
     static func register() async -> Bool {
-        let user = RemoteUser(id: ParticipantID.current)
+        // Los tests de UI no suben nada para no ensuciar la base de datos.
+        guard !ProcessInfo.processInfo.arguments.contains("-uiTesting") else { return false }
+        let user = RemoteUser(id: ParticipantID.current, isParticipant: StudyConfig.isParticipantBuild)
         do {
             try await client.from("User")
                 .insert(user, returning: .minimal)

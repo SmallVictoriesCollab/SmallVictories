@@ -47,6 +47,8 @@ struct ExcerciseView:View {
     // Registro del intento para el estudio (PendingAttempt → Supabase)
     /// Cuándo apareció la pregunta; nil = no hay intento abierto (no se registra dos veces).
     @State private var startedAt: Date?
+    /// Ronda actual: cambia en cada startRun(); con `step` dice a qué pregunta pertenece cada intento.
+    @State private var runId = UUID()
     @State private var docsOpened = false
     @State private var promptsUsed = 0
 
@@ -93,32 +95,15 @@ struct ExcerciseView:View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                header
-
-                if isHard {
-                    statsBar
+        ScrollViewReader { proxy in
+            exerciseScroll
+                // Al responder, la explicación y los botones quedan abajo de las opciones: se baja hasta ellos.
+                // En un Task para que la tarjeta del resultado ya esté en pantalla al desplazarse.
+                .onChange(of: isAnswered) { _, answered in
+                    guard answered else { return }
+                    Task { withAnimation { proxy.scrollTo(Self.resultID, anchor: .bottom) } }
                 }
-
-                if let exercise {
-                    exerciseContent(exercise)
-                } else if let errorMessage {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
-                            .foregroundStyle(.red)
-                        Button("Reintentar") { Task { await loadExercise() } }
-                            .buttonStyle(.bordered)
-                    }
-                    .card(tint: .red)
-                } else {
-                    loading
-                }
-            }
-            .padding(20)
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .background(Color(.systemGroupedBackground))
         .navigationTitle("Ejercicio")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -145,6 +130,38 @@ struct ExcerciseView:View {
         .onDisappear { record(.abandoned) }
     }
 
+    /// Id de la tarjeta del resultado y sus botones, para desplazarse hasta ella.
+    private static let resultID = "result"
+
+    private var exerciseScroll: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                header
+
+                if isHard {
+                    statsBar
+                }
+
+                if let exercise {
+                    exerciseContent(exercise)
+                } else if let errorMessage {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
+                            .foregroundStyle(.red)
+                        Button("Reintentar") { Task { await loadExercise() } }
+                            .buttonStyle(.bordered)
+                    }
+                    .card(tint: .red)
+                } else {
+                    loading
+                }
+            }
+            .padding(20)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .background(Color(.systemGroupedBackground))
+    }
+
     private var header: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
@@ -154,7 +171,7 @@ struct ExcerciseView:View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
-            Text(prompt.sentenceCased)
+            Text(TopicStore.displayTitle(topicId: topicId, prompt: prompt))
                 .font(.title2.bold())
                 .accessibilityIdentifier("exercise.prompt")
         }
@@ -225,8 +242,11 @@ struct ExcerciseView:View {
         }
 
         if isAnswered {
-            resultCard(exercise)
-            actionButtons(correct: selectedIndex == exercise.correctOptionIndex)
+            VStack(alignment: .leading, spacing: 20) {
+                resultCard(exercise)
+                actionButtons(correct: selectedIndex == exercise.correctOptionIndex)
+            }
+            .id(Self.resultID)
         } else if isHard {
             if let lifeLost {
                 lifeLostNotice(lifeLost)
@@ -336,7 +356,7 @@ struct ExcerciseView:View {
             }
             // Un difícil solo se cierra fallando al perder la última vida.
             if isHard && !correct {
-                Text("Derrota 💀 Practica los intermedios para conseguir más ayudas.")
+                Text("Si tienes dificultad, puedes practicar en los ejercicios sencillos para entender y desbloquear ayudas que te pueden faltar.")
                     .font(.subheadline.bold())
             }
         }
@@ -359,9 +379,10 @@ struct ExcerciseView:View {
         .card(tint: .red)
     }
 
+    /// Botón principal según el resultado y, debajo, la salida al tema (igual en los dos modos).
     @ViewBuilder
     private func actionButtons(correct: Bool) -> some View {
-        Group {
+        VStack(spacing: 10) {
             if correct && !isLastStep {
                 primaryButton("Siguiente pregunta", systemImage: "arrow.right") {
                     step += 1
@@ -369,13 +390,36 @@ struct ExcerciseView:View {
                 }
             } else if correct && mode == .linear {
                 linearNextButton
-            } else if !isHard || correct {
+            } else if isHard && !correct {
+                // Derrota: ronda nueva del jefe desde la primera pregunta, con las vidas completas.
+                primaryButton("Reintentar", systemImage: "arrow.counterclockwise") { Task { await startRun() } }
+            } else {
                 // En los difíciles es una ronda nueva del jefe, con las vidas completas.
                 primaryButton("Otro ejercicio", systemImage: "arrow.clockwise") { Task { await startRun() } }
-            } else {
-                primaryButton("Volver al tema", systemImage: "chevron.left") { router.back() }
+            }
+
+            if showsExit(correct: correct) {
+                exitButton
             }
         }
+    }
+
+    /// "Salir" en fáciles e intermedios, y en los difíciles solo tras la derrota (a media ronda no).
+    /// No se repite si el botón principal ya es "Volver al tema" (modo lineal con el tema terminado).
+    private func showsExit(correct: Bool) -> Bool {
+        let primaryGoesBack = correct && mode == .linear && topic?.nextPrompt(after: boost) == nil
+        return (!isHard || !correct) && !primaryGoesBack
+    }
+
+    private var exitButton: some View {
+        Button { router.back() } label: {
+            Label("Salir", systemImage: "rectangle.portrait.and.arrow.right")
+                .font(.headline)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 6)
+        }
+        .buttonStyle(.bordered)
+        .controlSize(.large)
     }
 
     private func primaryButton(_ title: LocalizedStringKey, systemImage: String,
@@ -465,6 +509,7 @@ struct ExcerciseView:View {
         livesLeft = Self.baseLives + (player?.lives ?? 0) + (boost?.extraLives ?? 0)
         freePrompts = Self.basePrompts
         step = 1
+        runId = UUID()
         await loadExercise()
     }
 
@@ -608,7 +653,8 @@ struct ExcerciseView:View {
         context.insert(PendingAttempt(
             mode: mode, topicId: topicId, prompt: prompt, difficulty: difficulty, result: result,
             livesLeft: isHard ? livesLeft : nil, hintUsed: showHint, docsOpened: docsOpened,
-            promptsUsed: promptsUsed, source: origin.source, startedAt: startedAt
+            promptsUsed: promptsUsed, source: origin.source, runId: runId, step: step,
+            exercise: exercise, startedAt: startedAt
         ))
         // Se guarda ya: si la app se cierra antes del autoguardado, el intento no se pierde.
         try? context.save()

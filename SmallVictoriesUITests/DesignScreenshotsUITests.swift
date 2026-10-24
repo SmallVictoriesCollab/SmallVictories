@@ -20,7 +20,7 @@ final class DesignScreenshotsUITests: XCTestCase {
     /// `-sampleExercise` usa un ejercicio fijo en vez del banco al azar (solo en builds de desarrollo).
     private func launch(mode: String) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(es)", "-AppleLocale", "es_MX", "-uiTesting",
+        app.launchArguments += ["-AppleLanguages", "(es)", "-AppleLocale", "es_MX", "-uiTesting", "-consentVersion", "1",
                                 "-sampleExercise", "-hasSeenTutorial", "YES", "-studyMode", mode]
         app.launch()
         return app
@@ -79,9 +79,27 @@ final class DesignScreenshotsUITests: XCTestCase {
     }
 
     @MainActor
+    func testTourConsent() {
+        let app = XCUIApplication()
+        // Sin `-consentVersion`: arranca en el consentimiento.
+        app.launchArguments += ["-AppleLanguages", "(es)", "-AppleLocale", "es_MX", "-uiTesting"]
+        app.launch()
+        _ = app.buttons["consent.accept"].waitForExistence(timeout: 5)
+        snap("0-consentimiento", app)
+
+        app.swipeUp()
+        app.buttons["consent.read"].tap()
+        snap("0b-consentimiento-final", app)
+
+        app.buttons["consent.decline"].tap()
+        _ = app.buttons["consent.review"].waitForExistence(timeout: 5)
+        snap("0c-consentimiento-rechazado", app)
+    }
+
+    @MainActor
     func testTourTutorial() {
         let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(es)", "-AppleLocale", "es_MX", "-uiTesting",
+        app.launchArguments += ["-AppleLanguages", "(es)", "-AppleLocale", "es_MX", "-uiTesting", "-consentVersion", "1",
                                 "-studyMode", "linear"]
         app.launch()
         if !app.buttons["Siguiente"].waitForExistence(timeout: 3) {

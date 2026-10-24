@@ -41,6 +41,16 @@
         }
       }
     },
+    "%@ · %@ · %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@ · %3$@"
+          }
+        }
+      }
+    },
     "%lld" : {
       "localizations" : {
         "en" : {
@@ -212,6 +222,12 @@
         }
       }
     },
+    "Acepto participar" : {
+
+    },
+    "Antes de empezar" : {
+
+    },
     "Aplica lo aprendido en casos pequeños, también sin reloj y con pista. La primera vez que aciertas cada uno ganas un power-up para ese tema: una vida, +30 s o un prompt de IA." : {
       "localizations" : {
         "en" : {
@@ -292,7 +308,11 @@
         }
       }
     },
+    "Borra el progreso de todos los temas y todas las bonificaciones de este teléfono, en los dos modos. Lo que ya se subió a Supabase no se borra." : {
+
+    },
     "Borra el progreso de todos los temas y todas las bonificaciones." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -301,6 +321,9 @@
           }
         }
       }
+    },
+    "Build" : {
+
     },
     "Cada difícil que superes por primera vez te da una recompensa permanente para todos los temas: más vidas, más tiempo o más prompts. Supéralos todos para vencer al jefe del tema." : {
       "localizations" : {
@@ -374,6 +397,18 @@
         }
       }
     },
+    "Configuración" : {
+
+    },
+    "Contacto" : {
+
+    },
+    "Copiar identificador" : {
+
+    },
+    "Dejar de participar" : {
+
+    },
     "Derrota 💀 Practica los fáciles para conseguir más ayudas." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -386,6 +421,7 @@
       }
     },
     "Derrota 💀 Practica los intermedios para conseguir más ayudas." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -488,6 +524,9 @@
         }
       }
     },
+    "El ID es el de su cuenta en Supabase (User). Si alguien pide retirarse, búscalo aquí y borra sus filas. Antes de cerrar una fase, revisa que no queden intentos sin subir." : {
+
+    },
     "El modelo de Apple Intelligence todavía se está descargando. Espera unos minutos y reintenta." : {
       "localizations" : {
         "en" : {
@@ -538,6 +577,18 @@
           }
         }
       }
+    },
+    "Es anónimo: no está unido a tu nombre. Con él se encuentran tus datos si pides que se borren." : {
+
+    },
+    "Es voluntario" : {
+
+    },
+    "Escríbele al investigador (%@) con tu identificador y él borrará tu cuenta y todos tus datos." : {
+
+    },
+    "Escribir al investigador" : {
+
     },
     "Este dispositivo no es compatible con Apple Intelligence." : {
       "localizations" : {
@@ -591,6 +642,9 @@
         }
       }
     },
+    "ID" : {
+
+    },
     "Incorrecto" : {
       "localizations" : {
         "en" : {
@@ -610,6 +664,9 @@
           }
         }
       }
+    },
+    "Intentos sin subir" : {
+
     },
     "Intermedio" : {
       "localizations" : {
@@ -727,6 +784,9 @@
         }
       }
     },
+    "Leí y entendí la información" : {
+
+    },
     "Listo" : {
       "localizations" : {
         "en" : {
@@ -777,6 +837,15 @@
         }
       }
     },
+    "No acepto" : {
+
+    },
+    "No hay problema" : {
+
+    },
+    "No participantes" : {
+
+    },
     "No se encontró el tema %@" : {
       "localizations" : {
         "en" : {
@@ -806,6 +875,18 @@
           }
         }
       }
+    },
+    "Para qué se usan" : {
+
+    },
+    "Participante" : {
+
+    },
+    "Participantes" : {
+
+    },
+    "Participar no afecta tus calificaciones. Puedes dejar de participar cuando quieras: escríbele al investigador (%@) con tu identificador, que ves en Configuración, y él borrará todos tus datos." : {
+
     },
     "Permanentes" : {
       "localizations" : {
@@ -878,6 +959,18 @@
         }
       }
     },
+    "Qué datos se guardan" : {
+
+    },
+    "Qué harás" : {
+
+    },
+    "Qué no se guarda" : {
+
+    },
+    "Quiero dejar de participar en el estudio. Mi identificador es: %@" : {
+
+    },
     "Reintentar" : {
       "localizations" : {
         "en" : {
@@ -944,6 +1037,9 @@
           }
         }
       }
+    },
+    "Salir" : {
+
     },
     "Se acabó el tiempo: pierdes una vida y el reloj vuelve a empezar." : {
       "localizations" : {
@@ -1018,6 +1114,9 @@
         }
       }
     },
+    "Si tienes dificultad, puedes practicar en los ejercicios sencillos para entender y desbloquear ayudas que te pueden faltar." : {
+
+    },
     "Sigue el camino" : {
       "localizations" : {
         "en" : {
@@ -1090,6 +1189,9 @@
         }
       }
     },
+    "Sin tu consentimiento no puedes usar la app del estudio y no se registra ningún dato tuyo. Si cambias de opinión, vuelve a leer la información." : {
+
+    },
     "SmallVictories" : {
       "localizations" : {
         "en" : {
@@ -1099,6 +1201,15 @@
           }
         }
       }
+    },
+    "SmallVictories es parte de una investigación. Lee cómo funciona y decide si quieres participar." : {
+
+    },
+    "SmallVictories: dejar de participar" : {
+
+    },
+    "Solo para esta investigación. Se guardan en un servidor protegido al que solo accede el investigador, y los resultados se publican en conjunto, nunca de forma individual." : {
+
     },
     "Son la introducción: lees un fragmento de la documentación y respondes un ejercicio sencillo, sin reloj ni vidas. Al completarlos todos desbloqueas la documentación del tema, que puedes abrir desde cualquier ejercicio." : {
       "localizations" : {
@@ -1256,6 +1367,12 @@
         }
       }
     },
+    "Tu identificador" : {
+
+    },
+    "Tu nombre, tu correo, tu ubicación ni tus contactos. Tampoco el texto de lo que le preguntas a la IA: eso se procesa solo en tu teléfono." : {
+
+    },
     "Tu progreso" : {
       "localizations" : {
         "en" : {
@@ -1265,6 +1382,12 @@
           }
         }
       }
+    },
+    "Un identificador anónimo que crea la app y cada intento: qué ejercicio hiciste, si acertaste, cuánto tardaste y si usaste pistas, documentación o preguntas a la IA." : {
+
+    },
+    "Usarás la app durante unas tres semanas para resolver ejercicios de Swift y contestarás algunos cuestionarios breves y anónimos. No se evalúa a ti: se estudia la app." : {
+
     },
     "Vence al jefe" : {
       "localizations" : {
@@ -1296,6 +1419,9 @@
         }
       }
     },
+    "Versión %lld" : {
+
+    },
     "Vidas extra" : {
       "localizations" : {
         "en" : {
@@ -1305,6 +1431,9 @@
           }
         }
       }
+    },
+    "Volver a leer" : {
+
     },
     "Volver al tema" : {
       "localizations" : {

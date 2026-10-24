@@ -98,7 +98,7 @@ struct TopicView:View {
                 .font(.title3)
                 .frame(width: 28)
 
-                Text(tema.sentenceCased)
+                Text(TopicStore.displayTitle(topicId: topics.id, prompt: tema))
                     .foregroundStyle(locked ? Color.secondary : Color.primary)
 
                 Spacer(minLength: 0)

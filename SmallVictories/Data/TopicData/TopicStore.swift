@@ -42,6 +42,11 @@ enum TopicStore {
         bank.first { $0.id == topicId }?.exercises.first { $0.title == prompt }
     }
 
+    /// Título que ve el alumno: `displayTitle` si el ejercicio lo tiene, si no el prompt.
+    static func displayTitle(topicId: String, prompt: String) -> String {
+        bankExercise(topicId: topicId, prompt: prompt)?.displayTitle ?? prompt.sentenceCased
+    }
+
     private static func topics(inBlock block: Int) -> [TopicModels] {
         bank.filter { $0.block == block }.map(\.topicModel)
     }

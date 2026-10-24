@@ -8,26 +8,27 @@
       {
         "id": "constantes-e1",
         "title": "let vs var: cuál se puede cambiar",
-        "docChunk": null,
+        "docChunk": "constantes-01",
         "variants": [
           {
             "id": "constantes-e1-v1",
-            "question": "¿Qué diferencias hay entre let vs var",
+            "question": "¿Qué diferencia hay entre let y var?",
             "codeSnippet": null,
-            "correctAnswer": "Let es una varible que no se puede cambiar, mientras que var si se puede cambiar duante el código",
+            "correctAnswer": "Lo que declaras con let no se puede cambiar; lo que declaras con var sí se puede cambiar durante el código",
             "wrongAnswers": [
-              "Var es una varible que no se puede cambiar, mientras que let si se puede cambiar duante el código",
-              "Var y let son similares, se pueden cambiar"
+              "Lo que declaras con var no se puede cambiar; lo que declaras con let sí se puede cambiar durante el código",
+              "Son iguales: las dos se pueden cambiar",
+              "let solo sirve para números y var para texto"
             ],
-            "hint": "Siempre recomiendan usar let por defecto para hacer el código más seguro, var es solo para ciertos casos",
-            "explanation": "let es una declaración inmutable, mientras que var se puede modificar."
+            "hint": "Se recomienda usar let por defecto porque hace el código más seguro; var solo se usa en ciertos casos.",
+            "explanation": "let declara una constante: su valor ya no se puede cambiar. var declara una variable, que sí se puede modificar."
           }
         ]
       },
       {
         "id": "constantes-e2",
         "title": "inferencia de tipos: qué tipo tiene let x = 3.5",
-        "docChunk": null,
+        "docChunk": "constantes-02",
         "variants": [
           {
             "id": "constantes-e2-v1",
@@ -44,16 +45,16 @@
           },
           {
             "id": "constantes-e2-v2",
-            "question": "¿Qué tipo infiere Swift para precio?",
-            "codeSnippet": "let nombre = 'Hola'",
+            "question": "¿Qué tipo infiere Swift para nombre?",
+            "codeSnippet": "let nombre = \"Hola\"",
             "correctAnswer": "String",
             "wrongAnswers": [
+              "Character",
               "Int",
-              "Float",
               "Double"
             ],
-            "hint": "Si un número tiene punto decimal, Swift elige por defecto el tipo con más precisión.",
-            "explanation": "Swift infiere el tipo a partir del valor. Un número con decimales se infiere como Double; Float solo se usa si lo escribes de forma explícita."
+            "hint": "Fíjate en lo que está entre comillas dobles.",
+            "explanation": "Swift infiere el tipo a partir del valor. Un texto entre comillas dobles se infiere como String, aunque tenga una sola letra. Las comillas simples no sirven para texto en Swift."
           }
 
         ]
@@ -61,7 +62,7 @@
       {
         "id": "constantes-e3",
         "title": "interpolación de strings con \\(…)",
-        "docChunk": null,
+        "docChunk": "constantes-03",
         "variants": [
           {
             "id": "constantes-e3-v1",
@@ -83,6 +84,7 @@
       {
         "id": "constantes-m1",
         "title": "encontrar el error al reasignar una constante",
+        "displayTitle": "Encuentra la línea que no compila",
         "variants": [
           {
             "id": "constantes-m1-v1",
@@ -271,6 +273,7 @@
       {
         "id": "condicionales-h1",
         "title": "clasificar una calificación: el orden de las condiciones importa",
+        "displayTitle": "Clasificar una calificación",
         "variants": [
           {
             "id": "condicionales-h1-v1",
@@ -503,6 +506,7 @@
       {
         "id": "ciclos-m1",
         "title": "encontrar el error que causa un ciclo infinito",
+        "displayTitle": "Encuentra el error del ciclo",
         "variants": [
           {
             "id": "ciclos-m1-v1",
@@ -574,6 +578,7 @@
       {
         "id": "ciclos-m2",
         "title": "while vs repeat-while con la condición falsa desde el inicio",
+        "displayTitle": "while vs repeat-while",
         "variants": [
           {
             "id": "ciclos-m2-v1",
@@ -927,6 +932,7 @@
       {
         "id": "colecciones-e1",
         "title": "acceder a un array por índice (empieza en 0)",
+        "displayTitle": "Acceder a un array por índice",
         "docChunk": null,
         "variants": [
           {
@@ -1007,6 +1013,7 @@
       {
         "id": "colecciones-m3",
         "title": "Set no guarda repetidos",
+        "displayTitle": "Insertar elementos en un Set",
         "variants": [
           {
             "id": "colecciones-m3-v1",
@@ -1028,6 +1035,7 @@
       {
         "id": "colecciones-h1",
         "title": "índice fuera de rango: qué línea falla",
+        "displayTitle": "¿En qué línea se detiene?",
         "variants": [
           {
             "id": "colecciones-h1-v1",
@@ -1155,6 +1163,7 @@
       {
         "id": "opcionales-m2",
         "title": "Int(\"abc\") devuelve nil",
+        "displayTitle": "Convertir texto a número",
         "variants": [
           {
             "id": "opcionales-m2-v1",
@@ -1174,6 +1183,7 @@
       {
         "id": "opcionales-m3",
         "title": "encontrar el ! que hace fallar el programa",
+        "displayTitle": "¿Por qué se detiene el programa?",
         "variants": [
           {
             "id": "opcionales-m3-v1",
@@ -1432,6 +1442,7 @@
       {
         "id": "structs-clases-m1",
         "title": "mutating en un método de un struct",
+        "displayTitle": "Un método que cambia el struct",
         "variants": [
           {
             "id": "structs-clases-m1-v1",
@@ -1470,6 +1481,7 @@
       {
         "id": "structs-clases-m3",
         "title": "una class necesita init",
+        "displayTitle": "Una class que no compila",
         "variants": [
           {
             "id": "structs-clases-m3-v1",
@@ -1557,6 +1569,7 @@
       {
         "id": "enums-e2",
         "title": "usar .caso con inferencia de tipo",
+        "displayTitle": "Escribir .caso sin el nombre del enum",
         "docChunk": null,
         "variants": [
           {
@@ -1599,6 +1612,7 @@
       {
         "id": "enums-m1",
         "title": "switch al que le falta un caso: por qué no compila",
+        "displayTitle": "Un switch que no compila",
         "variants": [
           {
             "id": "enums-m1-v1",

@@ -9,14 +9,12 @@ import Foundation
 import SwiftData
 import SwiftUI
 
-/// Muestra las recompensas permanentes (PlayerState) y las temporales de cada tema (TopicBoost),
-/// y permite restablecerlas todas.
+/// Muestra las recompensas permanentes (PlayerState) y las temporales de cada tema (TopicBoost).
+/// Restablecerlas está en el panel del investigador (ResearcherView), no a la vista del alumno.
 struct BonusesView: View {
-    @Environment(\.modelContext) private var context
     @Query private var players: [PlayerState]
     @Query private var boosts: [TopicBoost]
     @AppStorage(StudyMode.storageKey) private var mode = StudyMode.initial
-    @State private var showResetConfirmation = false
 
     /// Recompensas permanentes del modo actual.
     private var player: PlayerState? { players.first { $0.mode == mode } }
@@ -45,25 +43,8 @@ struct BonusesView: View {
             } footer: {
                 Text("Se ganan en los ejercicios intermedios y solo valen dentro de su tema.")
             }
-
-            Section {
-                Button("Restablecer estadísticas", role: .destructive) {
-                    showResetConfirmation = true
-                }
-            } footer: {
-                Text("Borra el progreso de todos los temas y todas las bonificaciones.")
-            }
         }
         .navigationTitle("Mis bonificaciones")
-        .confirmationDialog("¿Restablecer todas las estadísticas?",
-                            isPresented: $showResetConfirmation,
-                            titleVisibility: .visible) {
-            Button("Restablecer", role: .destructive) {
-                Rewards.shared.resetAll(in: context)
-            }
-        } message: {
-            Text("Se perderán los retos completados, los jefes vencidos y todas las bonificaciones. No se puede deshacer.")
-        }
     }
 
     private var timeMultiplierText: String {

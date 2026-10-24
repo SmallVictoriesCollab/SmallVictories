@@ -17,7 +17,7 @@ final class StudyModeUITests: XCTestCase {
     /// `-sampleExercise` usa un ejercicio fijo (correcta: "1, 2 y 3") en vez del banco al azar.
     private func launch(mode: String?) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(es)", "-AppleLocale", "es_MX", "-uiTesting",
+        app.launchArguments += ["-AppleLanguages", "(es)", "-AppleLocale", "es_MX", "-uiTesting", "-consentVersion", "1",
                                 "-sampleExercise", "-hasSeenTutorial", "YES"]
         if let mode {
             app.launchArguments += ["-studyMode", mode]
@@ -83,6 +83,20 @@ final class StudyModeUITests: XCTestCase {
         XCTAssertTrue(boss.isEnabled, "En autonomía se puede ir directo al jefe")
     }
 
+    /// El ID del participante y "Restablecer" están en el panel oculto, no a la vista del alumno.
+    @MainActor
+    func testHiddenPanelHasTheIdAndTheReset() {
+        let app = launch(mode: "linear")
+        app.buttons["Mis bonificaciones"].tap()
+        XCTAssertTrue(app.navigationBars["Mis bonificaciones"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Restablecer estadísticas"].exists)
+        app.navigationBars.buttons.firstMatch.tap()
+
+        app.staticTexts["home.title"].press(forDuration: 2.5)
+        XCTAssertTrue(app.staticTexts["researcher.id"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Restablecer estadísticas"].exists)
+    }
+
     @MainActor
     func testHiddenPanelSwitchesBetweenModes() {
         let app = launch(mode: nil)
@@ -133,7 +147,8 @@ final class StudyModeUITests: XCTestCase {
         app.buttons["Cerrar"].tap()
 
         next.tap()
-        waitForExercise("Encontrar el error al reasignar una constante")
+        // Este ejercicio muestra su displayTitle (el título original revelaría la respuesta).
+        waitForExercise("Encuentra la línea que no compila")
         correct.tap()
         let powerUp = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Power-up:'"))
         XCTAssertTrue(powerUp.firstMatch.waitForExistence(timeout: 5))

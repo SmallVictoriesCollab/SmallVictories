@@ -1,5 +1,30 @@
 [
   {
+    "id": "constantes-01",
+    "topicId": "constantes",
+    "text": "En Swift guardas datos con let o con var. let declara una constante: después de darle un valor ya no se puede cambiar. var declara una variable, que sí se puede cambiar. Ejemplo: let nombre = \"Ana\" no se puede reasignar, pero con var vidas = 3 puedes escribir después vidas = 2. Si intentas cambiar una constante, el código no compila. Se recomienda usar let por defecto y var solo cuando el valor vaya a cambiar."
+  },
+  {
+    "id": "constantes-02",
+    "topicId": "constantes",
+    "text": "Cada valor en Swift tiene un tipo. Los más comunes son Int (números enteros, como 3), Double (números con decimales, como 3.5), String (texto entre comillas dobles, como \"Hola\") y Bool (true o false). Swift infiere el tipo a partir del valor: let edad = 19 es Int, let precio = 3.5 es Double y let saludo = \"Hola\" es String. También puedes escribir el tipo: let altura: Double = 1.75. Una variable no puede guardar después un valor de otro tipo."
+  },
+  {
+    "id": "constantes-03",
+    "topicId": "constantes",
+    "text": "Para meter el valor de una constante o variable dentro de un texto se usa la interpolación: \\(nombre) dentro de las comillas. Ejemplo: let nombre = \"Luis\"; let edad = 19; print(\"Hola, \\(nombre). Tienes \\(edad) años.\") imprime Hola, Luis. Tienes 19 años. Dentro de \\( ) también puedes escribir operaciones, como \\(edad + 1)."
+  },
+  {
+    "id": "constantes-04",
+    "topicId": "constantes",
+    "text": "Los operadores aritméticos son +, -, *, / y %. Con Int, la división / descarta los decimales: 14 / 4 es 3. El operador % da el residuo de la división: 14 % 4 es 2. Los operadores compuestos cambian una variable usando su propio valor: x += 3 es lo mismo que x = x + 3, y también existen -=, *= y /=. Solo funcionan con var, porque cambian el valor."
+  },
+  {
+    "id": "constantes-05",
+    "topicId": "constantes",
+    "text": "Swift no mezcla Int y Double automáticamente: si manzanas es Int y precio es Double, manzanas * precio no compila. Hay que convertir uno de los dos, por ejemplo Double(manzanas) * precio. Al convertir un Double a Int con Int(3.9) se descartan los decimales y queda 3."
+  },
+  {
     "id": "while-01",
     "topicId": "ciclos",
     "text": "El ciclo while repite un bloque de código mientras una condición sea verdadera. La condición se evalúa ANTES de cada vuelta, así que si es falsa desde el inicio el bloque no se ejecuta ni una vez. Sintaxis: while condicion { instrucciones }. Ejemplo: var i = 1; while i <= 3 { print(i); i += 1 } imprime 1, 2 y 3."
@@ -93,5 +118,5 @@
     "id": "opcionales-01",
     "topicId": "opcionales",
     "text": "El ciclo while repite un bloque de código mientras una condición sea verdadera. La condición se evalúa ANTES de cada vuelta, así que si es falsa desde el inicio el bloque no se ejecuta ni una vez. Sintaxis: while condicion { instrucciones }. Ejemplo: var i = 1; while i <= 3 { print(i); i += 1 } imprime 1, 2 y 3."
-  },
+  }
 ]

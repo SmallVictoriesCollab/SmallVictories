@@ -31,7 +31,10 @@ struct BankTopic: Decodable {
 
 struct BankExercise: Decodable {
     let id: String
+    /// Clave del ejercicio: el progreso se guarda con él y la IA lo recibe como prompt. No cambiarlo.
     let title: String
+    /// Lo que ve el alumno, cuando `title` revelaría la respuesta. nil = se muestra `title`.
+    var displayTitle: String?
     /// Fragmento de knowledge.json que se muestra como introducción (solo en los fáciles).
     let docChunk: String?
     let variants: [BankVariant]

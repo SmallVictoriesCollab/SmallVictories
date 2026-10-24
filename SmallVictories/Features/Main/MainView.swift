@@ -15,6 +15,7 @@ struct MainView: View {
     @AppStorage("hasSeenTutorial") private var hasSeenTutorial = false
     @AppStorage(StudyMode.storageKey) private var mode = StudyMode.initial
     @State private var showResearcher = false
+    @State private var showSettings = false
 
     /// Solo cuenta los temas del modo actual.
     private var topics: [TopicModels] { TopicStore.topics(for: mode) }
@@ -40,8 +41,17 @@ struct MainView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Color(.systemGroupedBackground))
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Configuración", systemImage: "gearshape") { showSettings = true }
+                    .accessibilityIdentifier("home.settings")
+            }
+        }
         .sheet(isPresented: $showResearcher) {
             ResearcherView()
+        }
+        .sheet(isPresented: $showSettings) {
+            SettingsView()
         }
     }
 

@@ -8,10 +8,10 @@ import Supabase
 import SwiftData
 
 /// Fila de la tabla `attempts`. `uploaded_at` lo pone Supabase.
+/// El código del participante no va aquí: está en `User` y se une por `user_id`.
 private struct RemoteAttempt: Encodable {
     let id: UUID
     let userId: UUID
-    let participantCode: String?
     let mode: String
     let topicId: String
     let prompt: String
@@ -28,7 +28,6 @@ private struct RemoteAttempt: Encodable {
     enum CodingKeys: String, CodingKey {
         case id, mode, prompt, difficulty, result, source
         case userId = "user_id"
-        case participantCode = "participant_code"
         case topicId = "topic_id"
         case livesLeft = "lives_left"
         case hintUsed = "hint_used"
@@ -41,7 +40,6 @@ private struct RemoteAttempt: Encodable {
     init(_ attempt: PendingAttempt) {
         id = attempt.id
         userId = attempt.userId
-        participantCode = attempt.participantCode
         mode = attempt.modeRaw
         topicId = attempt.topicId
         prompt = attempt.prompt
@@ -54,6 +52,39 @@ private struct RemoteAttempt: Encodable {
         source = attempt.source
         startedAt = attempt.startedAt
         endedAt = attempt.endedAt
+    }
+}
+
+/// Fila de la tabla `attempt_details` (uno a uno con `attempts`). `uploaded_at` lo pone Supabase.
+struct RemoteAttemptDetail: Encodable {
+    let attemptId: UUID
+    let runId: UUID
+    let step: Int
+    let question: String
+    let codeSnippet: String?
+    let correctAnswer: String
+    let appVersion: String?
+
+    enum CodingKeys: String, CodingKey {
+        case step, question
+        case attemptId = "attempt_id"
+        case runId = "run_id"
+        case codeSnippet = "code_snippet"
+        case correctAnswer = "correct_answer"
+        case appVersion = "app_version"
+    }
+
+    /// nil si el intento no tiene detalle (se guardó con una versión anterior de la app).
+    init?(_ attempt: PendingAttempt) {
+        guard let runId = attempt.runId, let step = attempt.step,
+              let question = attempt.question, let correctAnswer = attempt.correctAnswer else { return nil }
+        attemptId = attempt.id
+        self.runId = runId
+        self.step = step
+        self.question = question
+        codeSnippet = attempt.codeSnippet
+        self.correctAnswer = correctAnswer
+        appVersion = attempt.appVersion
     }
 }
 
@@ -70,6 +101,8 @@ enum AttemptSync {
     static func upload(in context: ModelContext) async {
         // Los tests de UI no suben nada para no ensuciar la base de datos.
         guard !ProcessInfo.processInfo.arguments.contains("-uiTesting"), !isUploading else { return }
+        // Sin consentimiento no se sube ni se registra nada.
+        guard ConsentContent.isAccepted else { return }
         isUploading = true
         defer { isUploading = false }
 
@@ -84,12 +117,14 @@ enum AttemptSync {
 
         var uploaded = 0
         for attempt in pending {
+            // Primero el intento y luego su detalle (attempt_details.attempt_id apunta a attempts).
+            // Solo se marca como subido cuando entraron los dos; si se corta la red en medio,
+            // la próxima vez el intento responde "ya existe" y se sube el detalle que faltaba.
             do {
-                try await client.from("attempts")
-                    .insert(RemoteAttempt(attempt), returning: .minimal)
-                    .execute()
-            } catch let error as PostgrestError where error.code == duplicateKey {
-                // Ya estaba en Supabase: un envío anterior llegó pero no se alcanzó a marcar.
+                try await insert(RemoteAttempt(attempt), into: "attempts")
+                if let detail = RemoteAttemptDetail(attempt) {
+                    try await insert(detail, into: "attempt_details")
+                }
             } catch {
                 print("Supabase: no se pudieron subir los intentos:", error)
                 break
@@ -99,5 +134,16 @@ enum AttemptSync {
             uploaded += 1
         }
         print("Supabase: \(uploaded) de \(pending.count) intento(s) subido(s)")
+    }
+
+    /// Inserta una fila; si ya estaba (un envío anterior llegó pero no se alcanzó a marcar), no es error.
+    private static func insert(_ row: some Encodable, into table: String) async throws {
+        do {
+            try await client.from(table)
+                .insert(row, returning: .minimal)
+                .execute()
+        } catch let error as PostgrestError where error.code == duplicateKey {
+            // Ya estaba en Supabase.
+        }
     }
 }
