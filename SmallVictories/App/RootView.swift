@@ -5,6 +5,7 @@ import SwiftUI
 struct RootView: View {
     @State private var router = Router()
     @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
     @AppStorage("hasSeenTutorial") private var hasSeenTutorial = false
     @AppStorage(ConsentContent.versionKey) private var consentVersion = 0
 
@@ -48,5 +49,19 @@ struct RootView: View {
                 _ = PlayerState.forMode(mode, in: context)
             }
         }
+        // Se revisa la fecha de la fase B al abrir la app o volver a ella, y al regresar al inicio.
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .active { applyPhaseBStart() }
+        }
+        .onChange(of: router.path.isEmpty) { _, atHome in
+            if atHome { applyPhaseBStart() }
+        }
+    }
+
+    /// El día de la fase B la app cambia sola de modo y vuelve a explicar las reglas.
+    /// Solo en la pantalla de inicio, para no cambiar el modo a la mitad de un ejercicio.
+    private func applyPhaseBStart() {
+        guard router.path.isEmpty, StudyMode.applyPhaseBStart() else { return }
+        hasSeenTutorial = false
     }
 }

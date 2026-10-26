@@ -22,6 +22,32 @@
             ],
             "hint": "Se recomienda usar let por defecto porque hace el código más seguro; var solo se usa en ciertos casos.",
             "explanation": "let declara una constante: su valor ya no se puede cambiar. var declara una variable, que sí se puede modificar."
+          },
+          {
+            "id": "constantes-e1-v2",
+            "question": "¿Con qué palabra declaras un dato que vas a cambiar después, como el puntaje de un juego?",
+            "codeSnippet": null,
+            "correctAnswer": "var",
+            "wrongAnswers": [
+              "let",
+              "const",
+              "func"
+            ],
+            "hint": "Piensa en cuál de las dos permite volver a asignar el valor.",
+            "explanation": "var declara una variable: después puedes escribir puntaje = 20. let declara una constante, que ya no se puede reasignar. const no existe en Swift y func sirve para declarar funciones."
+          },
+          {
+            "id": "constantes-e1-v3",
+            "question": "¿Qué pasa con este código?",
+            "codeSnippet": "let dias = 7\ndias = 8",
+            "correctAnswer": "No compila: dias es una constante y no se puede cambiar",
+            "wrongAnswers": [
+              "dias vale 8",
+              "dias vale 7 y la segunda línea se ignora",
+              "dias vale 15"
+            ],
+            "hint": "Fíjate con qué palabra se declaró dias.",
+            "explanation": "dias se declaró con let, así que es una constante: la línea dias = 8 da un error al compilar. No se ignora ni se suma; para poder cambiarla habría que declararla con var."
           }
         ]
       },
@@ -55,8 +81,20 @@
             ],
             "hint": "Fíjate en lo que está entre comillas dobles.",
             "explanation": "Swift infiere el tipo a partir del valor. Un texto entre comillas dobles se infiere como String, aunque tenga una sola letra. Las comillas simples no sirven para texto en Swift."
+          },
+          {
+            "id": "constantes-e2-v3",
+            "question": "¿Qué tipo infiere Swift para activo?",
+            "codeSnippet": "let activo = true",
+            "correctAnswer": "Bool",
+            "wrongAnswers": [
+              "String",
+              "Int",
+              "Double"
+            ],
+            "hint": "true y false son los únicos valores de un tipo especial para sí/no.",
+            "explanation": "true es un valor booleano, así que Swift infiere Bool. No es String porque no lleva comillas, y no es un número."
           }
-
         ]
       },
       {
@@ -76,6 +114,32 @@
             ],
             "hint": "\\(…) dentro de un String se reemplaza por el valor de lo que está entre paréntesis.",
             "explanation": "La interpolación \\(nombre) pone el valor de nombre dentro del texto, y \\(edad) el de edad."
+          },
+          {
+            "id": "constantes-e3-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let producto = \"Café\"\nlet precio = 35\nprint(\"Un \\(producto) cuesta \\(precio) pesos.\")",
+            "correctAnswer": "Un Café cuesta 35 pesos.",
+            "wrongAnswers": [
+              "Un \\(producto) cuesta \\(precio) pesos.",
+              "Un producto cuesta precio pesos.",
+              "Un Café cuesta precio pesos."
+            ],
+            "hint": "Lo que va dentro de \\( ) se reemplaza por su valor.",
+            "explanation": "La interpolación \\(producto) pone el valor de producto (Café) y \\(precio) pone 35. Las demás opciones dejan el código o el nombre de la variable en lugar de su valor."
+          },
+          {
+            "id": "constantes-e3-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let a = 4\nlet b = 6\nprint(\"La suma de \\(a) y \\(b) es \\(a + b)\")",
+            "correctAnswer": "La suma de 4 y 6 es 10",
+            "wrongAnswers": [
+              "La suma de 4 y 6 es 46",
+              "La suma de a y b es a + b",
+              "La suma de 4 y 6 es 4 + 6"
+            ],
+            "hint": "Dentro de \\( ) también se pueden hacer operaciones.",
+            "explanation": "\\(a + b) primero calcula 4 + 6 = 10 y luego lo pone en el texto. No se pegan los dígitos (46) porque a y b son Int, no textos."
           }
         ]
       }
@@ -98,6 +162,32 @@
             ],
             "hint": "Busca una línea que intente cambiar algo declarado con let.",
             "explanation": "puntos es una constante (let), así que no se puede reasignar. vidas sí se puede cambiar porque es var. Para arreglarlo, declara puntos con var."
+          },
+          {
+            "id": "constantes-m1-v2",
+            "question": "Este código no compila. ¿Qué línea causa el error?",
+            "codeSnippet": "var nivel = 1\nlet nombre = \"Ana\"\nnivel = nivel + 1\nnombre = \"Luis\"",
+            "correctAnswer": "nombre = \"Luis\"",
+            "wrongAnswers": [
+              "nivel = nivel + 1",
+              "let nombre = \"Ana\"",
+              "var nivel = 1"
+            ],
+            "hint": "Busca la línea que cambia algo declarado con let.",
+            "explanation": "nombre se declaró con let, así que no se puede reasignar. nivel sí se puede cambiar porque se declaró con var, y las líneas que declaran no tienen error."
+          },
+          {
+            "id": "constantes-m1-v3",
+            "question": "Este código no compila. ¿Qué línea causa el error?",
+            "codeSnippet": "let maximo = 100\nvar energia = 80\nmaximo -= 10\nenergia += 30",
+            "correctAnswer": "maximo -= 10",
+            "wrongAnswers": [
+              "energia += 30",
+              "var energia = 80",
+              "let maximo = 100"
+            ],
+            "hint": "-= y += también cambian el valor, igual que una asignación.",
+            "explanation": "maximo -= 10 es lo mismo que maximo = maximo - 10, y maximo es una constante (let). energia += 30 está bien porque energia es var."
           }
         ]
       },
@@ -117,6 +207,32 @@
             ],
             "hint": "Swift no mezcla Int y Double automáticamente: hay que convertir uno de los dos.",
             "explanation": "manzanas es Int y precio es Double. Para multiplicarlos hay que convertir manzanas con Double(manzanas). Int(manzanas) sigue siendo Int."
+          },
+          {
+            "id": "constantes-m2-v2",
+            "question": "¿Cuál de estas líneas compila para calcular el pago?",
+            "codeSnippet": "let horas = 8        // Int\nlet tarifa = 52.5    // Double",
+            "correctAnswer": "let pago = Double(horas) * tarifa",
+            "wrongAnswers": [
+              "let pago = horas * tarifa",
+              "let pago = String(horas) * tarifa",
+              "let pago: Double = horas * tarifa"
+            ],
+            "hint": "Swift no multiplica un Int por un Double: primero hay que convertir uno de los dos.",
+            "explanation": "Double(horas) convierte el 8 a 8.0 y así los dos valores son Double. horas * tarifa mezcla Int con Double; String(horas) es texto; y declarar pago como Double no convierte a horas."
+          },
+          {
+            "id": "constantes-m2-v3",
+            "question": "¿Cuál de estas líneas compila para calcular la calificación total?",
+            "codeSnippet": "let base = 7        // Int\nlet bono = 1.5      // Double",
+            "correctAnswer": "let total = Double(base) + bono",
+            "wrongAnswers": [
+              "let total = base + bono",
+              "let total = Int(base) + bono",
+              "let total: Int = base + bono"
+            ],
+            "hint": "Para sumar, los dos valores tienen que ser del mismo tipo.",
+            "explanation": "Double(base) convierte el 7 a 7.0 y se puede sumar con 1.5. Int(base) sigue siendo Int, y escribir total: Int no cambia el tipo de bono."
           }
         ]
       }
@@ -138,6 +254,32 @@
             ],
             "hint": "Sigue el valor de x línea por línea. Con Int, / descarta los decimales y % da el residuo.",
             "explanation": "x pasa por 10, 20 y 14. 14 / 4 = 3 (la división entre Int descarta los decimales) y 14 % 4 = 2 (el residuo)."
+          },
+          {
+            "id": "constantes-h1-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "var x = 4\nx *= 5\nx += 6\nx -= 4\nlet cociente = x / 4\nlet residuo = x % 4\nprint(cociente, residuo)",
+            "correctAnswer": "5 2",
+            "wrongAnswers": [
+              "5.5 2",
+              "2 5",
+              "6 2"
+            ],
+            "hint": "Entre dos Int, / descarta los decimales y % da lo que sobra.",
+            "explanation": "x pasa por 4 → 20 → 26 → 22. 22 / 4 da 5 (sin decimales, porque son Int) y 22 % 4 da 2, lo que sobra. 5.5 sería con Double y 6 sería redondear."
+          },
+          {
+            "id": "constantes-h1-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "var x = 10\nx -= 3\nx *= 3\nx += 2\nlet cociente = x / 5\nlet residuo = x % 5\nprint(cociente, residuo)",
+            "correctAnswer": "4 3",
+            "wrongAnswers": [
+              "4.6 3",
+              "3 4",
+              "5 3"
+            ],
+            "hint": "Calcula x paso por paso y recuerda que / entre Int no da decimales.",
+            "explanation": "x pasa por 10 → 7 → 21 → 23. 23 / 5 da 4 (se descartan los decimales) y 23 % 5 da 3. 4.6 sería con Double y 5 sería redondear."
           }
         ]
       }
@@ -166,6 +308,32 @@
             ],
             "hint": "El bloque del if solo se ejecuta si la condición es verdadera; lo que está fuera se ejecuta siempre.",
             "explanation": "30 > 25 es verdadero, así que se imprime «Hace calor». print(\"Fin\") está fuera del if, así que se imprime siempre."
+          },
+          {
+            "id": "condicionales-e1-v2",
+            "question": "¿Qué imprime este código, en orden?",
+            "codeSnippet": "let saldo = 50\nif saldo > 100 {\n    print(\"Puedes comprarlo\")\n}\nprint(\"Gracias\")",
+            "correctAnswer": "Solo «Gracias»",
+            "wrongAnswers": [
+              "Puedes comprarlo / Gracias",
+              "Solo «Puedes comprarlo»",
+              "Nada"
+            ],
+            "hint": "¿50 es mayor que 100? ¿Y la última línea está dentro o fuera del if?",
+            "explanation": "50 > 100 es falso, así que el bloque del if no se ejecuta. print(\"Gracias\") está fuera del if, así que se ejecuta siempre."
+          },
+          {
+            "id": "condicionales-e1-v3",
+            "question": "¿Qué imprime este código, en orden?",
+            "codeSnippet": "let bateria = 15\nif bateria < 20 {\n    print(\"Batería baja\")\n}\nprint(\"Listo\")",
+            "correctAnswer": "Batería baja / Listo",
+            "wrongAnswers": [
+              "Solo «Listo»",
+              "Solo «Batería baja»",
+              "Nada"
+            ],
+            "hint": "Revisa la condición y luego lo que está fuera de las llaves.",
+            "explanation": "15 < 20 es verdadero, así que se imprime «Batería baja». Después se ejecuta print(\"Listo\"), que está fuera del if y corre siempre."
           }
         ]
       },
@@ -186,6 +354,32 @@
             ],
             "hint": "else se ejecuta cuando la condición del if es falsa.",
             "explanation": "15 >= 18 es falso, así que se salta el bloque del if y se ejecuta el del else."
+          },
+          {
+            "id": "condicionales-e2-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let nota = 72\nif nota >= 60 {\n    print(\"Aprobado\")\n} else {\n    print(\"Reprobado\")\n}",
+            "correctAnswer": "Aprobado",
+            "wrongAnswers": [
+              "Reprobado",
+              "Las dos frases",
+              "Nada"
+            ],
+            "hint": "else solo se ejecuta cuando la condición del if es falsa.",
+            "explanation": "72 >= 60 es verdadero, así que se ejecuta el bloque del if. El else se salta: nunca se ejecutan los dos bloques."
+          },
+          {
+            "id": "condicionales-e2-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let hora = 21\nif hora < 12 {\n    print(\"Buenos días\")\n} else {\n    print(\"Buenas noches\")\n}",
+            "correctAnswer": "Buenas noches",
+            "wrongAnswers": [
+              "Buenos días",
+              "Las dos frases",
+              "Nada"
+            ],
+            "hint": "¿21 es menor que 12?",
+            "explanation": "21 < 12 es falso, así que se salta el if y se ejecuta el else. Siempre se ejecuta exactamente uno de los dos bloques."
           }
         ]
       },
@@ -206,6 +400,32 @@
             ],
             "hint": "== pregunta si son iguales y != si son distintos.",
             "explanation": "4 > 7 es falso, 4 == 7 es falso y 4 != 7 es verdadero."
+          },
+          {
+            "id": "condicionales-e3-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let x = 9\nlet y = 9\nprint(x > y, x == y, x != y)",
+            "correctAnswer": "false true false",
+            "wrongAnswers": [
+              "true true false",
+              "false true true",
+              "true false true"
+            ],
+            "hint": "Si dos números son iguales, ninguno es mayor que el otro.",
+            "explanation": "9 > 9 es false porque son iguales; 9 == 9 es true; y 9 != 9 es false, porque != pregunta si son distintos."
+          },
+          {
+            "id": "condicionales-e3-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let a = 12\nlet b = 5\nprint(a > b, a == b, a != b)",
+            "correctAnswer": "true false true",
+            "wrongAnswers": [
+              "false false true",
+              "true true false",
+              "true false false"
+            ],
+            "hint": "!= significa «es distinto de».",
+            "explanation": "12 > 5 es true; 12 == 5 es false; y 12 != 5 es true porque son distintos."
           }
         ]
       }
@@ -227,6 +447,32 @@
             ],
             "hint": "Swift revisa las condiciones de arriba hacia abajo y se detiene en la primera verdadera.",
             "explanation": "75 >= 90 es falso; 75 >= 70 es verdadero, así que imprime «Plata» y ya no revisa las demás, aunque 75 >= 50 también sea verdadero."
+          },
+          {
+            "id": "condicionales-m1-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let velocidad = 95\nif velocidad > 120 {\n    print(\"Multa grave\")\n} else if velocidad > 90 {\n    print(\"Multa leve\")\n} else if velocidad > 60 {\n    print(\"Advertencia\")\n} else {\n    print(\"Sin multa\")\n}",
+            "correctAnswer": "Multa leve",
+            "wrongAnswers": [
+              "Advertencia",
+              "Multa leve / Advertencia",
+              "Sin multa"
+            ],
+            "hint": "Las condiciones se revisan de arriba hacia abajo y solo se ejecuta la primera que se cumple.",
+            "explanation": "95 > 120 es falso; 95 > 90 es verdadero, así que imprime «Multa leve» y se salta el resto. Aunque 95 > 60 también es cierto, esa rama ya no se revisa."
+          },
+          {
+            "id": "condicionales-m1-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let edad = 10\nif edad >= 65 {\n    print(\"Boleto de adulto mayor\")\n} else if edad >= 18 {\n    print(\"Boleto de adulto\")\n} else if edad >= 12 {\n    print(\"Boleto juvenil\")\n} else {\n    print(\"Boleto infantil\")\n}",
+            "correctAnswer": "Boleto infantil",
+            "wrongAnswers": [
+              "Boleto juvenil",
+              "Boleto juvenil / Boleto infantil",
+              "Boleto de adulto"
+            ],
+            "hint": "Revisa cada condición en orden. ¿Alguna se cumple con 10?",
+            "explanation": "10 no es >= 65, ni >= 18, ni >= 12, así que ninguna condición se cumple y se ejecuta el else: «Boleto infantil». Solo se ejecuta una rama."
           }
         ]
       },
@@ -246,6 +492,32 @@
             ],
             "hint": "|| necesita que al menos una condición sea verdadera; && necesita que las dos lo sean.",
             "explanation": "edad >= 18 es falso y tienePermiso es verdadero. Con || basta una verdadera, así que imprime «Puede ir». Con && hacen falta las dos, así que no imprime «Puede manejar»."
+          },
+          {
+            "id": "condicionales-m2-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let edad = 20\nlet tieneBoleto = false\nif edad >= 18 && tieneBoleto {\n    print(\"Puede entrar\")\n}\nif edad >= 18 || tieneBoleto {\n    print(\"Puede esperar en la fila\")\n}",
+            "correctAnswer": "Solo «Puede esperar en la fila»",
+            "wrongAnswers": [
+              "Solo «Puede entrar»",
+              "«Puede entrar» y «Puede esperar en la fila»",
+              "Nada"
+            ],
+            "hint": "&& necesita que las dos partes sean verdaderas; || con una basta.",
+            "explanation": "edad >= 18 es true pero tieneBoleto es false: con && el resultado es false, así que no entra. Con || basta con que una sea true, así que sí imprime «Puede esperar en la fila»."
+          },
+          {
+            "id": "condicionales-m2-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let calificacion = 85\nlet asistencia = 95\nif calificacion >= 90 || asistencia >= 90 {\n    print(\"Diploma\")\n}\nif calificacion >= 80 && asistencia >= 80 {\n    print(\"Constancia\")\n}",
+            "correctAnswer": "«Diploma» y «Constancia»",
+            "wrongAnswers": [
+              "Solo «Diploma»",
+              "Solo «Constancia»",
+              "Nada"
+            ],
+            "hint": "Evalúa cada if por separado: los dos se revisan.",
+            "explanation": "En el primero, 85 >= 90 es false pero 95 >= 90 es true, y con || basta una: imprime «Diploma». En el segundo, las dos partes son true, así que && también se cumple: imprime «Constancia»."
           }
         ]
       },
@@ -265,6 +537,32 @@
             ],
             "hint": "Un case puede tener varios valores separados por comas; basta con que coincida uno.",
             "explanation": "«sábado» es uno de los valores del primer case, así que imprime «Fin de semana». En Swift solo se ejecuta un case: no pasa al siguiente ni al default."
+          },
+          {
+            "id": "condicionales-m3-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let letra = \"e\"\nswitch letra {\ncase \"a\", \"e\", \"i\", \"o\", \"u\":\n    print(\"Vocal\")\ncase \"y\":\n    print(\"A veces vocal\")\ndefault:\n    print(\"Consonante\")\n}",
+            "correctAnswer": "Vocal",
+            "wrongAnswers": [
+              "Consonante",
+              "A veces vocal",
+              "Vocal / Consonante"
+            ],
+            "hint": "Un case con varios valores separados por comas se cumple si coincide cualquiera.",
+            "explanation": "\"e\" está en la lista del primer case, así que imprime «Vocal». En Swift el switch termina al acabar ese case, así que no sigue al default."
+          },
+          {
+            "id": "condicionales-m3-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let mes = 4\nswitch mes {\ncase 12, 1, 2:\n    print(\"Invierno\")\ncase 3, 4, 5:\n    print(\"Primavera\")\ncase 6, 7, 8:\n    print(\"Verano\")\ndefault:\n    print(\"Otoño\")\n}",
+            "correctAnswer": "Primavera",
+            "wrongAnswers": [
+              "Invierno",
+              "Otoño",
+              "Primavera / Verano"
+            ],
+            "hint": "Busca el case que contiene el 4.",
+            "explanation": "El 4 está en case 3, 4, 5, así que imprime «Primavera». Solo se ejecuta un case: el switch no continúa con los siguientes."
           }
         ]
       }
@@ -287,6 +585,32 @@
             ],
             "hint": "Swift se queda con la primera condición verdadera, de arriba hacia abajo.",
             "explanation": "95 >= 60 es verdadero, así que imprime «Aprobado» y nunca llega a revisar >= 90. Hay que poner primero la condición más estricta: calificacion >= 90."
+          },
+          {
+            "id": "condicionales-h1-v2",
+            "question": "Este código debería imprimir «Fiebre alta» para 39.5, pero imprime otra cosa. ¿Cuál es el problema?",
+            "codeSnippet": "let temperatura = 39.5\nif temperatura >= 37.5 {\n    print(\"Fiebre\")\n} else if temperatura >= 39 {\n    print(\"Fiebre alta\")\n} else {\n    print(\"Normal\")\n}",
+            "correctAnswer": "La condición >= 37.5 va primero y también atrapa al 39.5",
+            "wrongAnswers": [
+              "Un Double no se puede comparar con >=",
+              "Falta un else if solo para el 39.5",
+              "Debería usar > en lugar de >="
+            ],
+            "hint": "Solo se ejecuta la primera condición que se cumple. ¿Cuál es?",
+            "explanation": "39.5 >= 37.5 ya es verdadero, así que imprime «Fiebre» y nunca llega a revisar >= 39. La condición más estricta (>= 39) debe ir primero. Los Double sí se comparan con >=, y cambiar a > no cambia nada aquí."
+          },
+          {
+            "id": "condicionales-h1-v3",
+            "question": "Este código debería imprimir «Descuento grande» para una compra de 1500, pero imprime otra cosa. ¿Cuál es el problema?",
+            "codeSnippet": "let compra = 1500\nif compra > 500 {\n    print(\"Descuento chico\")\n} else if compra > 1000 {\n    print(\"Descuento grande\")\n} else {\n    print(\"Sin descuento\")\n}",
+            "correctAnswer": "La condición > 500 va primero y también atrapa al 1500",
+            "wrongAnswers": [
+              "Falta un else if solo para el 1500",
+              "Un if solo puede tener un else if",
+              "Hay que usar >= en lugar de >"
+            ],
+            "hint": "¿1500 cumple la primera condición?",
+            "explanation": "1500 > 500 es verdadero, así que imprime «Descuento chico» y se salta el resto. Hay que revisar primero > 1000. Un if puede tener varios else if, y >= no cambia el resultado con 1500."
           }
         ]
       },
@@ -306,6 +630,32 @@
             ],
             "hint": "0..<15 no incluye el 15; 15...25 sí lo incluye.",
             "explanation": "15 no entra en 0..<15 porque ..< deja fuera el último número. Sí entra en 15...25, así que imprime «Templado». Swift solo ejecuta el primer case que coincide."
+          },
+          {
+            "id": "condicionales-h2-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let edad = 13\nswitch edad {\ncase 0..<3:\n    print(\"Bebé\")\ncase 3..<13:\n    print(\"Niño\")\ncase 13...17:\n    print(\"Adolescente\")\ndefault:\n    print(\"Adulto\")\n}",
+            "correctAnswer": "Adolescente",
+            "wrongAnswers": [
+              "Niño",
+              "Niño / Adolescente",
+              "Adulto"
+            ],
+            "hint": "..< no incluye el último número; ... sí lo incluye.",
+            "explanation": "3..<13 va del 3 al 12, así que el 13 no entra ahí. 13...17 incluye el 13, así que imprime «Adolescente». Solo se ejecuta un case."
+          },
+          {
+            "id": "condicionales-h2-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let puntos = 70\nswitch puntos {\ncase ..<50:\n    print(\"Reprobado\")\ncase 50..<70:\n    print(\"Suficiente\")\ncase 70..<90:\n    print(\"Bien\")\ndefault:\n    print(\"Excelente\")\n}",
+            "correctAnswer": "Bien",
+            "wrongAnswers": [
+              "Suficiente",
+              "Suficiente / Bien",
+              "Excelente"
+            ],
+            "hint": "Fíjate si el 70 está incluido en 50..<70.",
+            "explanation": "50..<70 llega hasta el 69, así que el 70 no entra. 70..<90 sí empieza en 70, así que imprime «Bien»."
           }
         ]
       }
@@ -933,7 +1283,7 @@
         "id": "colecciones-e1",
         "title": "acceder a un array por índice (empieza en 0)",
         "displayTitle": "Acceder a un array por índice",
-        "docChunk": null,
+        "docChunk": "colecciones-01",
         "variants": [
           {
             "id": "colecciones-e1-v1",
@@ -947,13 +1297,39 @@
             ],
             "hint": "El primer elemento de un array está en el índice 0.",
             "explanation": "Los índices empiezan en 0: manzana es 0, pera es 1, uva es 2 y kiwi es 3."
+          },
+          {
+            "id": "colecciones-e1-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let dias = [\"lunes\", \"martes\", \"miércoles\", \"jueves\"]\nprint(dias[1])",
+            "correctAnswer": "martes",
+            "wrongAnswers": [
+              "lunes",
+              "miércoles",
+              "jueves"
+            ],
+            "hint": "El primer elemento de un array está en el índice 0.",
+            "explanation": "Los índices empiezan en 0: dias[0] es lunes y dias[1] es martes. Si contaras desde 1 elegirías lunes."
+          },
+          {
+            "id": "colecciones-e1-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let numeros = [10, 20, 30, 40, 50]\nprint(numeros[0] + numeros[3])",
+            "correctAnswer": "50",
+            "wrongAnswers": [
+              "40",
+              "70",
+              "Error: el índice 0 no existe"
+            ],
+            "hint": "numeros[0] es el primero. ¿Cuál es el que está en el índice 3?",
+            "explanation": "numeros[0] es 10 y numeros[3] es 40 (el cuarto elemento), así que la suma es 50. Con 40 contarías desde 1, y el índice 0 sí existe: es el primero."
           }
         ]
       },
       {
         "id": "colecciones-e2",
         "title": "append y count",
-        "docChunk": null,
+        "docChunk": "colecciones-02",
         "variants": [
           {
             "id": "colecciones-e2-v1",
@@ -967,6 +1343,32 @@
             ],
             "hint": "append agrega un elemento al final del array; count dice cuántos hay.",
             "explanation": "El array empieza con 2 elementos y append agrega 2 más: 4 en total."
+          },
+          {
+            "id": "colecciones-e2-v2",
+            "question": "¿Cuántos elementos tiene nombres al final?",
+            "codeSnippet": "var nombres = [\"Ana\"]\nnombres.append(\"Beto\")\nnombres.append(\"Caro\")",
+            "correctAnswer": "3 elementos",
+            "wrongAnswers": [
+              "1 elemento",
+              "2 elementos",
+              "4 elementos"
+            ],
+            "hint": "Cada append agrega un elemento al final.",
+            "explanation": "Empieza con 1 elemento y cada append agrega uno más: 1 + 2 = 3."
+          },
+          {
+            "id": "colecciones-e2-v3",
+            "question": "¿Cuántos elementos tiene compras al final?",
+            "codeSnippet": "var compras = [\"pan\", \"leche\", \"huevos\"]\ncompras.append(\"café\")\ncompras.remove(at: 0)",
+            "correctAnswer": "3 elementos",
+            "wrongAnswers": [
+              "4 elementos",
+              "2 elementos",
+              "5 elementos"
+            ],
+            "hint": "append suma uno y remove(at:) quita uno.",
+            "explanation": "Empieza con 3, append lo deja en 4 y remove(at: 0) quita el pan, así que quedan 3: leche, huevos y café."
           }
         ]
       }
@@ -988,6 +1390,32 @@
             ],
             "hint": "En cada vuelta, precio toma el siguiente valor del array.",
             "explanation": "total va acumulando cada precio: 12 + 5 + 8 + 20 = 45."
+          },
+          {
+            "id": "colecciones-m1-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let goles = [2, 0, 3, 1]\nvar total = 0\nfor g in goles {\n    total += g\n}\nprint(total)",
+            "correctAnswer": "6",
+            "wrongAnswers": [
+              "1",
+              "4",
+              "3"
+            ],
+            "hint": "En cada vuelta, total suma el elemento actual.",
+            "explanation": "total va 0 → 2 → 2 → 5 → 6. 1 sería solo el último elemento, 4 es cuántos elementos hay y 3 es el mayor."
+          },
+          {
+            "id": "colecciones-m1-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let cantidades = [2, 3, 5]\nvar total = 0\nfor c in cantidades {\n    total += c * 10\n}\nprint(total)",
+            "correctAnswer": "100",
+            "wrongAnswers": [
+              "10",
+              "50",
+              "3"
+            ],
+            "hint": "Primero se multiplica cada elemento por 10 y luego se suma.",
+            "explanation": "total suma 20, luego 30 y luego 50: 100. 10 sería sumar sin multiplicar, 50 solo el último y 3 es la cantidad de elementos."
           }
         ]
       },
@@ -1007,6 +1435,32 @@
             ],
             "hint": "Asignar a una clave que ya existe reemplaza su valor; asignar a una clave nueva la agrega.",
             "explanation": "inventario[\"peras\"] = 8 reemplaza el 5 por 8 (no agrega otra clave). inventario[\"uvas\"] = 2 agrega una clave nueva. Quedan 3 pares: manzanas, peras y uvas."
+          },
+          {
+            "id": "colecciones-m2-v2",
+            "question": "¿Cómo queda edades al final?",
+            "codeSnippet": "var edades = [\"Ana\": 20, \"Luis\": 22]\nedades[\"Ana\"] = 21\nedades[\"Sofía\"] = 19",
+            "correctAnswer": "3 pares, y Ana vale 21",
+            "wrongAnswers": [
+              "2 pares, y Ana vale 21",
+              "3 pares, y Ana vale 20",
+              "4 pares, y Ana vale 21"
+            ],
+            "hint": "Una clave que ya existe se reemplaza; una nueva se agrega.",
+            "explanation": "edades[\"Ana\"] = 21 reemplaza el 20 (no crea otro par) y edades[\"Sofía\"] = 19 agrega un par nuevo. Quedan 3 pares."
+          },
+          {
+            "id": "colecciones-m2-v3",
+            "question": "¿Cómo queda stock al final?",
+            "codeSnippet": "var stock = [\"lápiz\": 10, \"goma\": 4]\nstock[\"goma\"] = 0\nstock[\"regla\"] = 7\nstock[\"lápiz\"] = 12",
+            "correctAnswer": "3 pares, y lápiz vale 12",
+            "wrongAnswers": [
+              "5 pares, y lápiz vale 12",
+              "3 pares, y lápiz vale 22",
+              "2 pares, y lápiz vale 10"
+            ],
+            "hint": "Asignar a una clave que ya existe no suma: reemplaza.",
+            "explanation": "goma y lápiz ya existían, así que sus valores se reemplazan (lápiz pasa de 10 a 12, no a 22). regla es nueva y se agrega. Quedan 3 pares; poner goma en 0 no la borra."
           }
         ]
       },
@@ -1027,6 +1481,32 @@
             ],
             "hint": "Un Set ignora los elementos que ya contiene.",
             "explanation": "Solo «verde» es nuevo; «rojo» y «azul» ya estaban, así que insert no los repite. Quedan 3."
+          },
+          {
+            "id": "colecciones-m3-v2",
+            "question": "¿Cuántos elementos tiene etiquetas al final?",
+            "codeSnippet": "var etiquetas: Set = [\"swift\", \"ios\"]\netiquetas.insert(\"xcode\")\netiquetas.insert(\"swift\")",
+            "correctAnswer": "3 elementos",
+            "wrongAnswers": [
+              "4 elementos",
+              "2 elementos",
+              "1 elemento"
+            ],
+            "hint": "Un Set no guarda valores repetidos.",
+            "explanation": "insert(\"xcode\") agrega un elemento nuevo. insert(\"swift\") no hace nada porque swift ya estaba. Quedan 3."
+          },
+          {
+            "id": "colecciones-m3-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "var vistos: Set<Int> = []\nfor n in [3, 1, 3, 2, 1] {\n    vistos.insert(n)\n}\nprint(vistos.count)",
+            "correctAnswer": "3",
+            "wrongAnswers": [
+              "5",
+              "2",
+              "0"
+            ],
+            "hint": "Cuenta los números distintos que aparecen.",
+            "explanation": "Se insertan 5 números, pero el 3 y el 1 se repiten y el Set los guarda una sola vez: quedan 1, 2 y 3."
           }
         ]
       }
@@ -1049,6 +1529,32 @@
             ],
             "hint": "Después de cada línea, cuenta cuántos elementos tiene el array. El último índice válido es count - 1.",
             "explanation": "Tras append hay 4 elementos (índices 0 a 3), así que la línea 3 imprime 10. remove(at: 0) deja 3 elementos (índices 0 a 2), por eso notas[3] en la línea 5 está fuera de rango."
+          },
+          {
+            "id": "colecciones-h1-v2",
+            "question": "Este programa compila, pero se detiene con un error al ejecutarse. ¿En qué línea?",
+            "codeSnippet": "let colores = [\"rojo\", \"verde\", \"azul\"]\nprint(colores[0])                 // línea 2\nprint(colores[colores.count - 1]) // línea 3\nprint(colores[colores.count])     // línea 4\nprint(colores[1])                 // línea 5",
+            "correctAnswer": "Línea 4",
+            "wrongAnswers": [
+              "Línea 3",
+              "Línea 5",
+              "Línea 2"
+            ],
+            "hint": "Si hay 3 elementos, ¿cuál es el último índice válido?",
+            "explanation": "colores.count es 3, así que los índices válidos son 0, 1 y 2. colores[count - 1] es colores[2] y funciona; colores[count] es colores[3], que no existe, y ahí se detiene."
+          },
+          {
+            "id": "colecciones-h1-v3",
+            "question": "Este programa compila, pero se detiene con un error al ejecutarse. ¿En qué línea?",
+            "codeSnippet": "var notas = [6, 9]\nnotas.remove(at: 0)    // línea 2\nprint(notas[1])        // línea 3\nnotas.append(7)        // línea 4\nprint(notas[1])        // línea 5",
+            "correctAnswer": "Línea 3",
+            "wrongAnswers": [
+              "Línea 5",
+              "Línea 2",
+              "Línea 4"
+            ],
+            "hint": "Después de remove(at: 0), ¿cuántos elementos quedan?",
+            "explanation": "Después de quitar el 6 solo queda [9], así que el único índice válido es 0 y notas[1] detiene el programa en la línea 3. La línea 5 funcionaría, pero ya no se llega a ella."
           }
         ]
       },
@@ -1068,6 +1574,32 @@
             ],
             "hint": "default: 0 solo se usa la primera vez que aparece una clave; después se suma sobre el valor guardado.",
             "explanation": "Cada voto suma 1 a su letra; si la letra aún no existe, empieza en 0. A aparece 3 veces, B 2 y C 1."
+          },
+          {
+            "id": "colecciones-h2-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let palabras = [\"sol\", \"mar\", \"sol\", \"luna\", \"sol\", \"mar\"]\nvar conteo: [String: Int] = [:]\nfor p in palabras {\n    conteo[p, default: 0] += 1\n}\nprint(conteo[\"sol\", default: 0], conteo[\"mar\", default: 0], conteo[\"cielo\", default: 0])",
+            "correctAnswer": "3 2 0",
+            "wrongAnswers": [
+              "3 2 1",
+              "1 1 0",
+              "3 2 nil"
+            ],
+            "hint": "default: 0 da 0 cuando la clave no existe.",
+            "explanation": "sol aparece 3 veces y mar 2. cielo nunca se agregó, así que conteo[\"cielo\", default: 0] da 0 en lugar de nil."
+          },
+          {
+            "id": "colecciones-h2-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let tiradas = [6, 2, 6, 6, 3, 2]\nvar veces: [Int: Int] = [:]\nfor t in tiradas {\n    veces[t, default: 0] += 1\n}\nprint(veces[6, default: 0], veces[2, default: 0], veces.count)",
+            "correctAnswer": "3 2 3",
+            "wrongAnswers": [
+              "3 2 6",
+              "1 1 3",
+              "3 2 4"
+            ],
+            "hint": "veces.count cuenta las claves distintas, no las tiradas.",
+            "explanation": "El 6 sale 3 veces y el 2 sale 2 veces. Las claves distintas son 6, 2 y 3, así que veces.count es 3 (no 6, que es el número de tiradas)."
           }
         ]
       }
@@ -1082,7 +1614,7 @@
       {
         "id": "opcionales-e1",
         "title": "qué significa Int? y nil",
-        "docChunk": null,
+        "docChunk": "opcionales-01",
         "variants": [
           {
             "id": "opcionales-e1-v1",
@@ -1096,13 +1628,39 @@
             ],
             "hint": "Int? puede guardar un Int o nil (ausencia de valor).",
             "explanation": "edad empieza sin valor (nil), así que la primera comparación da true. Después se le asigna 20 y ya no es nil."
+          },
+          {
+            "id": "opcionales-e1-v2",
+            "question": "¿Qué imprime este código, en orden?",
+            "codeSnippet": "var telefono: String? = \"555-1234\"\nprint(telefono == nil)\ntelefono = nil\nprint(telefono == nil)",
+            "correctAnswer": "false / true",
+            "wrongAnswers": [
+              "true / false",
+              "false / false",
+              "No compila: un String no puede ser nil"
+            ],
+            "hint": "nil significa «no hay valor». ¿Cuándo no hay valor?",
+            "explanation": "Al principio telefono tiene un texto, así que telefono == nil es false. Después se le asigna nil y la comparación da true. Puede ser nil porque es String? (opcional), no String."
+          },
+          {
+            "id": "opcionales-e1-v3",
+            "question": "¿Cuál de estas líneas no compila?",
+            "codeSnippet": null,
+            "correctAnswer": "var a: Int = nil",
+            "wrongAnswers": [
+              "var b: Int? = nil",
+              "var c: Int? = 5",
+              "var d: String? = nil"
+            ],
+            "hint": "Solo los tipos con ? pueden guardar nil.",
+            "explanation": "Int sin ? siempre tiene que tener un número, así que no acepta nil. Int? y String? son opcionales: pueden guardar un valor o nil."
           }
         ]
       },
       {
         "id": "opcionales-e2",
         "title": "valor por defecto con ??",
-        "docChunk": null,
+        "docChunk": "opcionales-02",
         "variants": [
           {
             "id": "opcionales-e2-v1",
@@ -1116,13 +1674,39 @@
             ],
             "hint": "?? usa el valor de la izquierda si existe; si es nil, usa el de la derecha.",
             "explanation": "apodo es nil, así que ?? usa \"Invitado\". nombre es un String normal (no opcional), por eso se imprime sin Optional(…)."
+          },
+          {
+            "id": "opcionales-e2-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let cupon: Int? = nil\nlet descuento = cupon ?? 0\nprint(\"Descuento: \\(descuento)\")",
+            "correctAnswer": "Descuento: 0",
+            "wrongAnswers": [
+              "Descuento: nil",
+              "Descuento: ",
+              "Descuento: Optional(0)"
+            ],
+            "hint": "?? usa el valor de la derecha cuando el de la izquierda es nil.",
+            "explanation": "cupon es nil, así que cupon ?? 0 da 0. El resultado ya no es opcional, por eso no aparece Optional(0) ni nil."
+          },
+          {
+            "id": "opcionales-e2-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let ciudad: String? = \"Mérida\"\nlet destino = ciudad ?? \"Sin destino\"\nprint(destino)",
+            "correctAnswer": "Mérida",
+            "wrongAnswers": [
+              "Sin destino",
+              "Optional(\"Mérida\")",
+              "Mérida Sin destino"
+            ],
+            "hint": "El valor de la derecha de ?? solo se usa si el opcional es nil.",
+            "explanation": "ciudad tiene valor, así que ?? usa ese valor: Mérida. \"Sin destino\" solo se usaría si ciudad fuera nil, y destino ya no es opcional, así que no se imprime Optional(...)."
           }
         ]
       },
       {
         "id": "opcionales-e3",
         "title": "if let básico",
-        "docChunk": null,
+        "docChunk": "opcionales-03",
         "variants": [
           {
             "id": "opcionales-e3-v1",
@@ -1136,6 +1720,32 @@
             ],
             "hint": "if let saca el valor del opcional solo si no es nil.",
             "explanation": "mascota tiene un valor, así que if let lo guarda en nombre (ya sin Optional) y ejecuta el primer bloque."
+          },
+          {
+            "id": "opcionales-e3-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let puntaje: Int? = nil\nif let p = puntaje {\n    print(\"Puntaje: \\(p)\")\n} else {\n    print(\"Sin puntaje\")\n}",
+            "correctAnswer": "Sin puntaje",
+            "wrongAnswers": [
+              "Puntaje: nil",
+              "Puntaje: 0",
+              "Nada"
+            ],
+            "hint": "if let solo entra al primer bloque si el opcional tiene valor.",
+            "explanation": "puntaje es nil, así que if let no puede sacar ningún valor y se ejecuta el else. No se convierte en 0 ni se imprime nil."
+          },
+          {
+            "id": "opcionales-e3-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let correo: String? = \"ana@mail.com\"\nif let correo {\n    print(\"Enviar a \\(correo)\")\n} else {\n    print(\"Falta el correo\")\n}",
+            "correctAnswer": "Enviar a ana@mail.com",
+            "wrongAnswers": [
+              "Falta el correo",
+              "Enviar a Optional(\"ana@mail.com\")",
+              "No compila: falta el = después de if let correo"
+            ],
+            "hint": "if let correo es la forma corta de if let correo = correo.",
+            "explanation": "correo tiene valor, así que entra al primer bloque, donde correo ya no es opcional: se imprime el texto sin Optional. La forma corta if let correo sí compila."
           }
         ]
       }
@@ -1157,6 +1767,32 @@
             ],
             "hint": "Si el opcional es nil, guard ejecuta su else, que tiene que salir de ese punto (aquí, con continue).",
             "explanation": "Para \"Ana\" y \"Luis\", guard let saca el valor y se imprime el saludo. Para nil entra al else: imprime «Sin nombre» y continue pasa al siguiente elemento, sin terminar el ciclo."
+          },
+          {
+            "id": "opcionales-m1-v2",
+            "question": "¿Qué imprime este código, en orden?",
+            "codeSnippet": "let edades: [Int?] = [18, nil, 30, nil]\nvar suma = 0\nfor edad in edades {\n    guard let e = edad else {\n        print(\"Falta una edad\")\n        continue\n    }\n    suma += e\n}\nprint(suma)",
+            "correctAnswer": "Falta una edad / Falta una edad / 48",
+            "wrongAnswers": [
+              "Falta una edad / 48",
+              "48",
+              "Falta una edad / Falta una edad / 0"
+            ],
+            "hint": "continue salta a la siguiente vuelta, no termina el ciclo.",
+            "explanation": "Hay dos nil, así que el else se ejecuta dos veces. Los valores 18 y 30 sí pasan el guard y se suman: 48."
+          },
+          {
+            "id": "opcionales-m1-v3",
+            "question": "¿Qué imprime este código, en orden?",
+            "codeSnippet": "let codigos: [String?] = [nil, \"A1\", \"B2\"]\nfor codigo in codigos {\n    guard let c = codigo else {\n        print(\"Código vacío\")\n        break\n    }\n    print(\"Código \\(c)\")\n}\nprint(\"Fin\")",
+            "correctAnswer": "Código vacío / Fin",
+            "wrongAnswers": [
+              "Código vacío / Código A1 / Código B2 / Fin",
+              "Fin",
+              "Código A1 / Código B2 / Fin"
+            ],
+            "hint": "Aquí el else usa break, no continue.",
+            "explanation": "El primer elemento es nil, así que imprime «Código vacío» y break termina todo el ciclo. A1 y B2 nunca se revisan; después se imprime «Fin»."
           }
         ]
       },
@@ -1177,6 +1813,32 @@
             ],
             "hint": "Int(texto) devuelve nil si el texto no es un número entero escrito tal cual.",
             "explanation": "\"15\" se convierte en 15. \"abc\" no es un número y \"7.5\" tiene decimales, así que los dos dan nil, y ?? los reemplaza por -1."
+          },
+          {
+            "id": "opcionales-m2-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let a = Int(\"42\")\nlet b = Int(\" 8\")\nlet c = Int(\"-3\")\nprint(a ?? 0, b ?? 0, c ?? 0)",
+            "correctAnswer": "42 0 -3",
+            "wrongAnswers": [
+              "42 8 -3",
+              "42 8 0",
+              "42 0 0"
+            ],
+            "hint": "Int(texto) solo funciona si el texto es exactamente un número entero.",
+            "explanation": "\"42\" y \"-3\" son enteros válidos. \" 8\" empieza con un espacio, así que Int(\" 8\") da nil y ?? 0 lo cambia por 0."
+          },
+          {
+            "id": "opcionales-m2-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let entrada = \"doce\"\nlet numero = Int(entrada) ?? 0\nprint(numero + 1)",
+            "correctAnswer": "1",
+            "wrongAnswers": [
+              "13",
+              "doce1",
+              "No compila: Int no acepta texto"
+            ],
+            "hint": "Int(\"doce\") no sabe leer números escritos con letras.",
+            "explanation": "Int(\"doce\") da nil, así que ?? 0 deja numero en 0 y se imprime 0 + 1 = 1. Int(texto) sí compila: devuelve un opcional."
           }
         ]
       },
@@ -1197,6 +1859,32 @@
             ],
             "hint": "! fuerza a sacar el valor; si el opcional es nil, el programa se detiene.",
             "explanation": "Int(\"8\") e Int(\"12\") sí dan número. Int(\"tres\") da nil, y el ! de la línea 4 intenta sacar un valor que no existe. Con ?? o if let se evitaría el error."
+          },
+          {
+            "id": "opcionales-m3-v2",
+            "question": "Este programa compila, pero se detiene con un error al ejecutarse. ¿En qué línea?",
+            "codeSnippet": "let precios = [\"café\": 30, \"té\": 25]\nlet a = precios[\"café\"]!   // línea 2\nlet b = precios[\"jugo\"]!   // línea 3\nlet c = precios[\"té\"]!     // línea 4\nprint(a + b + c)           // línea 5",
+            "correctAnswer": "Línea 3",
+            "wrongAnswers": [
+              "Línea 2",
+              "Línea 4",
+              "Línea 5"
+            ],
+            "hint": "Leer un diccionario con una clave que no existe da nil.",
+            "explanation": "\"jugo\" no está en el diccionario, así que precios[\"jugo\"] es nil y el ! detiene el programa en la línea 3. café y té sí existen."
+          },
+          {
+            "id": "opcionales-m3-v3",
+            "question": "Este programa compila, pero se detiene con un error al ejecutarse. ¿En qué línea?",
+            "codeSnippet": "var apodo: String? = \"Pepe\"\nprint(apodo!)        // línea 2\napodo = nil          // línea 3\nprint(apodo ?? \"-\")  // línea 4\nprint(apodo!)        // línea 5",
+            "correctAnswer": "Línea 5",
+            "wrongAnswers": [
+              "Línea 2",
+              "Línea 3",
+              "Línea 4"
+            ],
+            "hint": "! solo falla si en ese momento el valor es nil.",
+            "explanation": "En la línea 2 apodo vale \"Pepe\", así que ! funciona. Asignar nil (línea 3) no es error, y ?? (línea 4) lo maneja. En la línea 5, ! encuentra nil y detiene el programa."
           }
         ]
       }
@@ -1218,6 +1906,32 @@
             ],
             "hint": "guard sale de la vuelta actual con continue; ?? usa el valor de la derecha cuando el opcional es nil.",
             "explanation": "«jugo» no está en precios, así que guard imprime «No hay jugo» y continue pasa al siguiente producto. total = 30 + 25 = 55. descuento es nil, así que ?? usa 5: 55 - 5 = 50."
+          },
+          {
+            "id": "opcionales-h1-v2",
+            "question": "¿Qué imprime este código, en orden?",
+            "codeSnippet": "let inventario: [String: Int] = [\"lápiz\": 3, \"goma\": 0]\nlet pedido = [\"lápiz\", \"regla\", \"goma\"]\nvar piezas = 0\nfor articulo in pedido {\n    guard let cantidad = inventario[articulo] else {\n        print(\"No existe \\(articulo)\")\n        continue\n    }\n    if cantidad == 0 {\n        print(\"Agotado: \\(articulo)\")\n    }\n    piezas += cantidad\n}\nlet extra: Int? = 2\nprint(piezas + (extra ?? 0))",
+            "correctAnswer": "No existe regla / Agotado: goma / 5",
+            "wrongAnswers": [
+              "No existe regla / 5",
+              "No existe regla / Agotado: goma / 3",
+              "Agotado: goma / 5"
+            ],
+            "hint": "goma sí existe en el diccionario, aunque valga 0.",
+            "explanation": "regla no es clave del diccionario: el guard imprime «No existe regla». goma existe con valor 0, así que pasa el guard e imprime «Agotado: goma». piezas = 3 + 0 = 3 y extra vale 2, así que el final es 5."
+          },
+          {
+            "id": "opcionales-h1-v3",
+            "question": "¿Qué imprime este código, en orden?",
+            "codeSnippet": "let textos = [\"10\", \"x\", \"7\"]\nvar suma = 0\nfor t in textos {\n    if let n = Int(t) {\n        suma += n\n    } else {\n        print(\"Ignorado: \\(t)\")\n    }\n}\nlet bono: Int? = nil\nprint(suma + (bono ?? 3))",
+            "correctAnswer": "Ignorado: x / 20",
+            "wrongAnswers": [
+              "Ignorado: x / 17",
+              "Solo «20»",
+              "No compila: Int(t) puede ser nil"
+            ],
+            "hint": "bono es nil, así que ?? usa el 3.",
+            "explanation": "\"10\" y \"7\" se convierten y suman 17; \"x\" no es número, así que se imprime «Ignorado: x». Como bono es nil, bono ?? 3 da 3: 17 + 3 = 20."
           }
         ]
       }
@@ -1232,7 +1946,7 @@
       {
         "id": "funciones-e1",
         "title": "declarar y llamar una función con un parámetro",
-        "docChunk": null,
+        "docChunk": "funciones-01",
         "variants": [
           {
             "id": "funciones-e1-v1",
@@ -1246,13 +1960,39 @@
             ],
             "hint": "Al llamar la función, el parámetro nombre toma el valor que le pasas.",
             "explanation": "saludar(nombre: \"Sofía\") ejecuta el cuerpo de la función con nombre = \"Sofía\"."
+          },
+          {
+            "id": "funciones-e1-v2",
+            "question": "¿Qué imprime este código, en orden?",
+            "codeSnippet": "func despedir(nombre: String) {\n    print(\"Adiós, \\(nombre)\")\n}\ndespedir(nombre: \"Leo\")\ndespedir(nombre: \"Mia\")",
+            "correctAnswer": "Adiós, Leo / Adiós, Mia",
+            "wrongAnswers": [
+              "Adiós, nombre / Adiós, nombre",
+              "Adiós, Leo",
+              "Nada: declarar una función no la ejecuta"
+            ],
+            "hint": "La función se ejecuta una vez por cada llamada.",
+            "explanation": "Hay dos llamadas, y en cada una nombre toma el valor que se le pasa: primero Leo y luego Mia. La declaración sola no imprime nada, pero aquí sí se llama."
+          },
+          {
+            "id": "funciones-e1-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "func aplaudir() {\n    print(\"👏\")\n}\nprint(\"Inicio\")",
+            "correctAnswer": "Solo «Inicio»",
+            "wrongAnswers": [
+              "👏 / Inicio",
+              "Inicio / 👏",
+              "Nada"
+            ],
+            "hint": "¿En algún lugar se llama a aplaudir()?",
+            "explanation": "Declarar la función no la ejecuta. Como nunca se escribe aplaudir(), solo corre print(\"Inicio\")."
           }
         ]
       },
       {
         "id": "funciones-e2",
         "title": "valor de retorno -> Int",
-        "docChunk": null,
+        "docChunk": "funciones-02",
         "variants": [
           {
             "id": "funciones-e2-v1",
@@ -1266,13 +2006,39 @@
             ],
             "hint": "return entrega el resultado a quien llamó la función; ese valor se puede usar en una operación.",
             "explanation": "doble(numero: 7) devuelve 14, y luego se le suma 1: resultado = 15."
+          },
+          {
+            "id": "funciones-e2-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "func triple(numero: Int) -> Int {\n    return numero * 3\n}\nlet resultado = triple(numero: 4) - 2\nprint(resultado)",
+            "correctAnswer": "10",
+            "wrongAnswers": [
+              "12",
+              "14",
+              "2"
+            ],
+            "hint": "Primero se calcula lo que devuelve la función y después se resta.",
+            "explanation": "triple(numero: 4) devuelve 12, y 12 - 2 = 10. 12 sería olvidar la resta y 14 sería sumar en lugar de restar."
+          },
+          {
+            "id": "funciones-e2-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "func area(base: Int, altura: Int) -> Int {\n    return base * altura\n}\nlet total = area(base: 3, altura: 4) + area(base: 2, altura: 5)\nprint(total)",
+            "correctAnswer": "22",
+            "wrongAnswers": [
+              "12",
+              "14",
+              "120"
+            ],
+            "hint": "Cada llamada devuelve su propio resultado.",
+            "explanation": "La primera llamada devuelve 3 × 4 = 12 y la segunda 2 × 5 = 10; la suma es 22. 14 sería sumar los cuatro números y 120 multiplicar los dos resultados."
           }
         ]
       },
       {
         "id": "funciones-e3",
         "title": "etiquetas de argumento: _ y nombre externo",
-        "docChunk": null,
+        "docChunk": "funciones-03",
         "variants": [
           {
             "id": "funciones-e3-v1",
@@ -1286,13 +2052,39 @@
             ],
             "hint": "Al llamar se usa la etiqueta externa (la primera palabra); _ significa que no se escribe etiqueta.",
             "explanation": "pasos tiene _ como etiqueta, así que se pasa sin nombre. direccion tiene la etiqueta externa hacia, que es la que se escribe al llamar."
+          },
+          {
+            "id": "funciones-e3-v2",
+            "question": "¿Cuál es la forma correcta de llamar a esta función?",
+            "codeSnippet": "func sumar(_ a: Int, con b: Int) -> Int {\n    return a + b\n}",
+            "correctAnswer": "sumar(2, con: 5)",
+            "wrongAnswers": [
+              "sumar(a: 2, con: 5)",
+              "sumar(2, b: 5)",
+              "sumar(2, 5)"
+            ],
+            "hint": "_ quita la etiqueta; con es la etiqueta externa del segundo parámetro.",
+            "explanation": "El primer parámetro tiene _, así que va sin etiqueta. El segundo se llama b por dentro, pero por fuera su etiqueta es con. Por eso: sumar(2, con: 5)."
+          },
+          {
+            "id": "funciones-e3-v3",
+            "question": "¿Cuál es la forma correcta de llamar a esta función?",
+            "codeSnippet": "func enviar(mensaje texto: String, a destinatario: String) {\n    print(\"Para \\(destinatario): \\(texto)\")\n}",
+            "correctAnswer": "enviar(mensaje: \"Hola\", a: \"Ana\")",
+            "wrongAnswers": [
+              "enviar(texto: \"Hola\", destinatario: \"Ana\")",
+              "enviar(\"Hola\", a: \"Ana\")",
+              "enviar(mensaje: \"Hola\", destinatario: \"Ana\")"
+            ],
+            "hint": "Al llamar se usan las etiquetas externas, las primeras de cada parámetro.",
+            "explanation": "mensaje y a son las etiquetas externas; texto y destinatario solo se usan dentro de la función. Como no hay _, las dos etiquetas son obligatorias."
           }
         ]
       },
       {
         "id": "funciones-e4",
         "title": "parámetros con valor por defecto",
-        "docChunk": null,
+        "docChunk": "funciones-04",
         "variants": [
           {
             "id": "funciones-e4-v1",
@@ -1306,6 +2098,32 @@
             ],
             "hint": "Si no pasas un parámetro que tiene valor por defecto, se usa ese valor.",
             "explanation": "La primera llamada no pasa tamaño, así que usa \"mediano\". La segunda sí lo pasa y lo reemplaza por \"grande\"."
+          },
+          {
+            "id": "funciones-e4-v2",
+            "question": "¿Qué imprime este código, en orden?",
+            "codeSnippet": "func saludar(_ nombre: String, saludo: String = \"Hola\") {\n    print(\"\\(saludo), \\(nombre)\")\n}\nsaludar(\"Ana\")\nsaludar(\"Luis\", saludo: \"Buenas\")",
+            "correctAnswer": "Hola, Ana / Buenas, Luis",
+            "wrongAnswers": [
+              "Hola, Ana / Hola, Luis",
+              ", Ana / Buenas, Luis",
+              "Error: falta el argumento saludo"
+            ],
+            "hint": "Si no pasas el argumento, se usa el valor que está después del =.",
+            "explanation": "En la primera llamada no se pasa saludo, así que vale \"Hola\". En la segunda se pasa \"Buenas\", que reemplaza al valor por defecto."
+          },
+          {
+            "id": "funciones-e4-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "func precio(_ base: Int, propina: Int = 10) -> Int {\n    return base + propina\n}\nprint(precio(100), precio(100, propina: 0))",
+            "correctAnswer": "110 100",
+            "wrongAnswers": [
+              "100 100",
+              "110 110",
+              "Error: falta el argumento propina"
+            ],
+            "hint": "Pasar propina: 0 también reemplaza al valor por defecto.",
+            "explanation": "precio(100) usa la propina por defecto, 10: 110. En la segunda llamada propina vale 0, así que da 100."
           }
         ]
       }
@@ -1327,6 +2145,32 @@
             ],
             "hint": "map aplica la misma operación a cada elemento y devuelve un array nuevo del mismo tamaño.",
             "explanation": "$0 es cada precio: 10 + 1 = 11, 20 + 2 = 22 y 30 + 3 = 33. map no cambia precios: crea un array nuevo."
+          },
+          {
+            "id": "funciones-m1-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let palabras = [\"sol\", \"luna\", \"estrella\"]\nlet largos = palabras.map { $0.count }\nprint(largos)",
+            "correctAnswer": "[3, 4, 8]",
+            "wrongAnswers": [
+              "15",
+              "[\"sol\", \"luna\", \"estrella\"]",
+              "3"
+            ],
+            "hint": "map devuelve un array nuevo con el closure aplicado a cada elemento.",
+            "explanation": "map aplica $0.count a cada palabra y devuelve un array con los resultados: 3, 4 y 8 letras. 15 sería sumarlos y 3 es cuántas palabras hay: map no suma ni cuenta, transforma cada elemento. El array original no cambia."
+          },
+          {
+            "id": "funciones-m1-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let lados = [1, 2, 3]\nlet areas = lados.map { $0 * $0 }\nprint(areas)",
+            "correctAnswer": "[1, 4, 9]",
+            "wrongAnswers": [
+              "[2, 4, 6]",
+              "14",
+              "[1, 2, 3]"
+            ],
+            "hint": "$0 * $0 multiplica cada elemento por sí mismo.",
+            "explanation": "map aplica $0 * $0 a cada lado: 1 × 1, 2 × 2 y 3 × 3. [2, 4, 6] sería $0 * 2, y 14 sería sumar los resultados, pero map no suma: devuelve un array."
           }
         ]
       },
@@ -1346,6 +2190,32 @@
             ],
             "hint": "filter se queda con los elementos para los que la condición es verdadera.",
             "explanation": "Solo 18, 25 y 30 cumplen $0 >= 18. filter devuelve un array con ellos, en el mismo orden."
+          },
+          {
+            "id": "funciones-m2-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let palabras = [\"sol\", \"estrella\", \"mar\", \"planeta\"]\nlet largas = palabras.filter { $0.count > 3 }\nprint(largas)",
+            "correctAnswer": "[\"estrella\", \"planeta\"]",
+            "wrongAnswers": [
+              "[\"sol\", \"mar\"]",
+              "2",
+              "[\"estrella\", \"mar\", \"planeta\"]"
+            ],
+            "hint": "filter se queda con los elementos para los que la condición es true.",
+            "explanation": "Solo estrella y planeta tienen más de 3 letras. sol y mar tienen exactamente 3, y 3 > 3 es false. filter devuelve un array, no la cantidad."
+          },
+          {
+            "id": "funciones-m2-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let numeros = [3, 8, 11, 14, 20]\nlet pares = numeros.filter { $0 % 2 == 0 }\nprint(pares.count)",
+            "correctAnswer": "3",
+            "wrongAnswers": [
+              "2",
+              "[8, 14, 20]",
+              "5"
+            ],
+            "hint": "Fíjate en que se imprime pares.count, no pares.",
+            "explanation": "filter se queda con 8, 14 y 20 (los que tienen residuo 0 al dividir entre 2), y count da 3. El array completo se imprimiría con print(pares)."
           }
         ]
       }
@@ -1367,6 +2237,32 @@
             ],
             "hint": "reduce empieza con el valor inicial ($0) y le va combinando cada elemento ($1).",
             "explanation": "Empieza en 10: 10 + 4 = 14, 14 + 7 = 21, 21 + 2 = 23 y 23 + 5 = 28."
+          },
+          {
+            "id": "funciones-h1-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let factores = [2, 3, 4]\nlet producto = factores.reduce(1) { $0 * $1 }\nprint(producto)",
+            "correctAnswer": "24",
+            "wrongAnswers": [
+              "9",
+              "0",
+              "1"
+            ],
+            "hint": "$0 es lo acumulado y empieza con el valor inicial, 1.",
+            "explanation": "Empieza en 1 y multiplica: 1 × 2 = 2, 2 × 3 = 6, 6 × 4 = 24. 9 sería sumar, y 0 sería empezar con 0, porque todo lo que se multiplica por 0 da 0."
+          },
+          {
+            "id": "funciones-h1-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let gastos = [120, 80, 50]\nlet restante = gastos.reduce(500) { $0 - $1 }\nprint(restante)",
+            "correctAnswer": "250",
+            "wrongAnswers": [
+              "750",
+              "500",
+              "-250"
+            ],
+            "hint": "Empieza en 500 y en cada paso resta el gasto actual.",
+            "explanation": "500 - 120 = 380, 380 - 80 = 300, 300 - 50 = 250. 750 sería sumar y -250 sería empezar en 0."
           }
         ]
       },
@@ -1386,6 +2282,32 @@
             ],
             "hint": "Ve paso a paso: primero filter, luego map sobre lo que quedó y al final reduce.",
             "explanation": "filter deja [2, 4, 6]; map los triplica: [6, 12, 18]; reduce(0, +) los suma: 36."
+          },
+          {
+            "id": "funciones-h2-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let precios = [50, 120, 80, 200]\nlet total = precios\n    .filter { $0 >= 100 }\n    .map { $0 / 2 }\n    .reduce(0, +)\nprint(total)",
+            "correctAnswer": "160",
+            "wrongAnswers": [
+              "320",
+              "225",
+              "65"
+            ],
+            "hint": "Haz cada paso en orden: primero filter, luego map y al final reduce.",
+            "explanation": "filter deja [120, 200], map los divide entre 2: [60, 100], y reduce suma 160. 320 sería olvidar el map, 225 dividir todos sin filtrar y 65 quedarse con los menores de 100."
+          },
+          {
+            "id": "funciones-h2-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "let notas = [7, 10, 5, 9, 6]\nlet resultado = notas\n    .filter { $0 >= 7 }\n    .map { $0 + 1 }\n    .reduce(0, +)\nprint(resultado)",
+            "correctAnswer": "29",
+            "wrongAnswers": [
+              "26",
+              "42",
+              "21"
+            ],
+            "hint": ">= 7 incluye al 7.",
+            "explanation": "filter deja [7, 10, 9], map suma 1 a cada uno: [8, 11, 10], y reduce da 29. 26 sería olvidar el map, 42 sumar 1 a todos sin filtrar y 21 dejar fuera al 7."
           }
         ]
       }
@@ -1400,7 +2322,7 @@
       {
         "id": "structs-clases-e1",
         "title": "declarar un struct con propiedades",
-        "docChunk": null,
+        "docChunk": "structs-clases-01",
         "variants": [
           {
             "id": "structs-clases-e1-v1",
@@ -1414,13 +2336,39 @@
             ],
             "hint": "Dentro de las llaves de un struct, cada propiedad se declara con var o let, su nombre y su tipo.",
             "explanation": "Un struct se declara con struct Nombre { … } y adentro cada propiedad lleva var (o let), nombre y tipo."
+          },
+          {
+            "id": "structs-clases-e1-v2",
+            "question": "¿Cuál es la forma correcta de declarar un struct Alumno con nombre y edad?",
+            "codeSnippet": null,
+            "correctAnswer": "struct Alumno { var nombre: String; var edad: Int }",
+            "wrongAnswers": [
+              "struct Alumno(nombre: String, edad: Int)",
+              "struct Alumno { nombre: String, edad: Int }",
+              "class Alumno = { var nombre: String; var edad: Int }"
+            ],
+            "hint": "Las propiedades van dentro de llaves y cada una lleva var o let.",
+            "explanation": "Un struct se declara con llaves, y cada propiedad lleva var (o let), nombre y tipo. No lleva paréntesis como una función ni se asigna con =."
+          },
+          {
+            "id": "structs-clases-e1-v3",
+            "question": "¿Cuál de estas declaraciones compila?",
+            "codeSnippet": null,
+            "correctAnswer": "struct Punto { var x: Int; var y: Int }",
+            "wrongAnswers": [
+              "struct Punto { x: Int; y: Int }",
+              "struct Punto(x: Int, y: Int)",
+              "struct Punto { var x: Int, var y: Int }"
+            ],
+            "hint": "Cada propiedad es como declarar una variable: var, nombre y tipo.",
+            "explanation": "Las propiedades se separan como líneas distintas (o con ;) y cada una necesita var o let. Sin var no compila, la forma con paréntesis no existe para structs, y la coma no puede separar dos var."
           }
         ]
       },
       {
         "id": "structs-clases-e2",
         "title": "crear una instancia y acceder a sus propiedades",
-        "docChunk": null,
+        "docChunk": "structs-clases-02",
         "variants": [
           {
             "id": "structs-clases-e2-v1",
@@ -1434,6 +2382,32 @@
             ],
             "hint": "Con un punto (libro.titulo) se lee una propiedad de la instancia.",
             "explanation": "Swift crea automáticamente Libro(titulo:paginas:) para los structs. libro.titulo vale \"Dune\" y libro.paginas vale 600."
+          },
+          {
+            "id": "structs-clases-e2-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "struct Mascota {\n    var nombre: String\n    var edad: Int\n}\nlet m = Mascota(nombre: \"Toby\", edad: 4)\nprint(\"\\(m.nombre) tiene \\(m.edad) años\")",
+            "correctAnswer": "Toby tiene 4 años",
+            "wrongAnswers": [
+              "nombre tiene edad años",
+              "Mascota tiene 4 años",
+              "Error: el struct no tiene init"
+            ],
+            "hint": "m.nombre lee la propiedad nombre de la instancia m.",
+            "explanation": "Swift crea solo el init Mascota(nombre:edad:). m.nombre vale Toby y m.edad vale 4, y la interpolación pone esos valores."
+          },
+          {
+            "id": "structs-clases-e2-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "struct Producto {\n    var nombre: String\n    var precio: Int\n}\nvar p = Producto(nombre: \"Taza\", precio: 80)\np.precio = 95\nprint(p.nombre, p.precio)",
+            "correctAnswer": "Taza 95",
+            "wrongAnswers": [
+              "Taza 80",
+              "Producto 95",
+              "Error: no se puede cambiar una propiedad"
+            ],
+            "hint": "p se declaró con var.",
+            "explanation": "Como p es var y precio es var, se puede cambiar: pasa de 80 a 95. p.nombre sigue siendo Taza; Producto es el nombre del tipo, no de la instancia."
           }
         ]
       }
@@ -1456,6 +2430,32 @@
             ],
             "hint": "Un método de un struct que cambia sus propiedades tiene que avisarlo.",
             "explanation": "Los métodos de un struct no pueden modificar sus propiedades a menos que se marquen con mutating."
+          },
+          {
+            "id": "structs-clases-m1-v2",
+            "question": "Este struct no compila. ¿Cómo se arregla?",
+            "codeSnippet": "struct Termometro {\n    var grados = 20\n    func calentar() {\n        grados += 5\n    }\n}",
+            "correctAnswer": "Escribir mutating antes de func calentar()",
+            "wrongAnswers": [
+              "Cambiar var grados por let grados",
+              "Escribir self.grados = 25 en lugar de grados += 5",
+              "Agregar return grados al final del método"
+            ],
+            "hint": "Un método que cambia una propiedad del struct necesita una palabra especial.",
+            "explanation": "En un struct, los métodos no pueden cambiar sus propiedades a menos que se marquen con mutating. Con let sería peor, y self.grados = 25 también cambia la propiedad, así que tampoco compila sin mutating."
+          },
+          {
+            "id": "structs-clases-m1-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "struct Marcador {\n    var puntos = 0\n    mutating func anotar(_ n: Int) {\n        puntos += n\n    }\n}\nvar m = Marcador()\nm.anotar(3)\nm.anotar(2)\nprint(m.puntos)",
+            "correctAnswer": "5",
+            "wrongAnswers": [
+              "0",
+              "2",
+              "Error: un struct no puede cambiar"
+            ],
+            "hint": "Cada llamada a anotar suma a puntos.",
+            "explanation": "anotar es mutating y m es var, así que cada llamada cambia puntos: 0 + 3 + 2 = 5. 2 sería quedarse solo con la última llamada."
           }
         ]
       },
@@ -1475,6 +2475,32 @@
             ],
             "hint": "Los structs son tipos de valor: al asignarlos se copian.",
             "explanation": "var b = a crea una copia independiente. Cambiar b.x no afecta a a.x."
+          },
+          {
+            "id": "structs-clases-m2-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "struct Color {\n    var nombre: String\n}\nlet original = Color(nombre: \"rojo\")\nvar copia = original\ncopia.nombre = \"azul\"\nprint(original.nombre, copia.nombre)",
+            "correctAnswer": "rojo azul",
+            "wrongAnswers": [
+              "azul azul",
+              "rojo rojo",
+              "azul rojo"
+            ],
+            "hint": "Al copiar un struct obtienes un valor independiente.",
+            "explanation": "var copia = original crea una copia. Cambiar copia no toca a original, así que original sigue en rojo y copia queda en azul."
+          },
+          {
+            "id": "structs-clases-m2-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "struct Contador {\n    var valor: Int\n}\nvar a = Contador(valor: 10)\nvar b = a\na.valor += 1\nb.valor += 5\nprint(a.valor, b.valor)",
+            "correctAnswer": "11 15",
+            "wrongAnswers": [
+              "16 16",
+              "11 16",
+              "10 15"
+            ],
+            "hint": "b es una copia de a en el momento de la asignación.",
+            "explanation": "b copia el 10. Después cada uno cambia por su lado: a queda en 11 y b en 15. Si fueran el mismo objeto (como con una clase), los dos valdrían 16."
           }
         ]
       },
@@ -1495,6 +2521,32 @@
             ],
             "hint": "A diferencia de los structs, las clases no reciben un inicializador automático con sus propiedades.",
             "explanation": "Una class con propiedades sin valor inicial necesita su propio init que les asigne valor. Los structs sí reciben uno automático."
+          },
+          {
+            "id": "structs-clases-m3-v2",
+            "question": "Esta clase no compila. ¿Por qué?",
+            "codeSnippet": "class Cuenta {\n    var titular: String\n    var saldo: Int\n    init(titular: String) {\n        self.titular = titular\n    }\n}",
+            "correctAnswer": "El init no le da valor a saldo",
+            "wrongAnswers": [
+              "Una class no puede tener init",
+              "Falta escribir mutating antes de init",
+              "titular y saldo deberían ser let"
+            ],
+            "hint": "Al terminar el init, todas las propiedades deben tener valor.",
+            "explanation": "El init solo asigna titular; saldo se queda sin valor y por eso no compila. Se arregla con self.saldo = 0 dentro del init o con var saldo = 0. Las clases sí tienen init y no usan mutating."
+          },
+          {
+            "id": "structs-clases-m3-v3",
+            "question": "¿Cuál de estas clases compila?",
+            "codeSnippet": null,
+            "correctAnswer": "class Gato { var nombre = \"Michi\" }",
+            "wrongAnswers": [
+              "class Gato { var nombre: String }",
+              "class Gato { let nombre: String; init() {} }",
+              "class Gato(nombre: String) {}"
+            ],
+            "hint": "Si todas las propiedades ya tienen un valor inicial, la clase no necesita escribir un init.",
+            "explanation": "nombre tiene valor inicial, así que la clase compila sin init. Sin valor y sin init no compila, y un init vacío tampoco, porque deja nombre sin valor. Las clases no reciben parámetros entre paréntesis en su declaración."
           }
         ]
       }
@@ -1516,6 +2568,32 @@
             ],
             "hint": "Una class es tipo de referencia: dos constantes pueden apuntar al mismo objeto. Un struct se copia.",
             "explanation": "c2 = c1 no copia la cuenta: las dos apuntan al mismo objeto, así que c1.saldo también baja a 70. b2 = b1 sí copia la billetera, así que b1.saldo sigue en 100."
+          },
+          {
+            "id": "structs-clases-h1-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "class Caja {\n    var objetos: Int\n    init(objetos: Int) { self.objetos = objetos }\n}\nstruct Bolsa {\n    var objetos: Int\n}\nlet caja1 = Caja(objetos: 2)\nlet caja2 = caja1\ncaja2.objetos += 3\nlet bolsa1 = Bolsa(objetos: 2)\nvar bolsa2 = bolsa1\nbolsa2.objetos += 3\nprint(caja1.objetos, bolsa1.objetos)",
+            "correctAnswer": "5 2",
+            "wrongAnswers": [
+              "2 2",
+              "5 5",
+              "2 5"
+            ],
+            "hint": "Una class se comparte por referencia; un struct se copia.",
+            "explanation": "caja2 apunta al mismo objeto que caja1, así que sumar 3 en caja2 también cambia caja1: 5. bolsa2 es una copia independiente, así que bolsa1 sigue en 2."
+          },
+          {
+            "id": "structs-clases-h1-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "class Perfil {\n    var seguidores = 0\n}\nlet a = Perfil()\nlet b = a\nlet c = Perfil()\nb.seguidores += 10\nc.seguidores += 1\nprint(a.seguidores, b.seguidores, c.seguidores)",
+            "correctAnswer": "10 10 1",
+            "wrongAnswers": [
+              "0 10 1",
+              "11 11 11",
+              "10 10 11"
+            ],
+            "hint": "¿Cuántos objetos Perfil distintos se crean?",
+            "explanation": "Se crean dos objetos: uno compartido por a y b, y otro en c. Sumar 10 en b cambia también a. c es un objeto aparte, así que solo tiene 1."
           }
         ]
       },
@@ -1535,6 +2613,32 @@
             ],
             "hint": "let en un struct congela todo el valor; let en una class solo fija a qué objeto apunta.",
             "explanation": "s es una constante de tipo valor, así que no se puede cambiar ninguna de sus propiedades. c es una constante que apunta a un objeto; el objeto sí se puede modificar porque x es var."
+          },
+          {
+            "id": "structs-clases-h2-v2",
+            "question": "¿Qué pasa al compilar este código?",
+            "codeSnippet": "struct Config { var volumen = 5 }\nclass Ajustes { var volumen = 5 }\nlet config = Config()\nlet ajustes = Ajustes()\najustes.volumen = 8   // línea A\nconfig.volumen = 8    // línea B",
+            "correctAnswer": "Falla la línea B; la línea A sí compila",
+            "wrongAnswers": [
+              "Fallan las dos líneas",
+              "Compilan las dos líneas",
+              "Falla la línea A; la línea B sí compila"
+            ],
+            "hint": "let con un struct congela todo el valor; let con una clase solo fija a qué objeto apunta.",
+            "explanation": "config es un struct declarado con let, así que ninguna propiedad se puede cambiar: falla la línea B. ajustes es una clase: let no deja apuntar a otro objeto, pero sí cambiar sus propiedades var."
+          },
+          {
+            "id": "structs-clases-h2-v3",
+            "question": "¿Qué pasa al compilar este código?",
+            "codeSnippet": "struct Punto { var x = 0 }\nclass Nave { var x = 0 }\nvar p = Punto()\nlet n = Nave()\np.x = 3    // línea A\nn.x = 3    // línea B",
+            "correctAnswer": "Compilan las dos líneas",
+            "wrongAnswers": [
+              "Falla la línea A; la línea B sí compila",
+              "Falla la línea B; la línea A sí compila",
+              "Fallan las dos líneas"
+            ],
+            "hint": "Fíjate con qué palabra se declaró cada uno.",
+            "explanation": "p es un struct declarado con var, así que sus propiedades se pueden cambiar. n es una clase: aunque sea let, sus propiedades var se pueden cambiar. Compilan las dos."
           }
         ]
       }
@@ -1549,7 +2653,7 @@
       {
         "id": "enums-e1",
         "title": "declarar un enum con casos",
-        "docChunk": null,
+        "docChunk": "enums-01",
         "variants": [
           {
             "id": "enums-e1-v1",
@@ -1563,6 +2667,32 @@
             ],
             "hint": "Cada valor posible de un enum se declara con la palabra case.",
             "explanation": "Un enum lista sus casos con case; se pueden poner varios en la misma línea separados por comas."
+          },
+          {
+            "id": "enums-e1-v2",
+            "question": "¿Cuál es la forma correcta de declarar un enum con los tamaños de un café?",
+            "codeSnippet": null,
+            "correctAnswer": "enum Tamaño { case chico, mediano, grande }",
+            "wrongAnswers": [
+              "enum Tamaño { chico, mediano, grande }",
+              "enum Tamaño = [chico, mediano, grande]",
+              "enum Tamaño { var chico; var mediano; var grande }"
+            ],
+            "hint": "Cada caso de un enum se declara con una palabra especial.",
+            "explanation": "Los casos se declaran con case, dentro de llaves. Sin case no compila, no se asigna con = ni con corchetes, y var sirve para propiedades, no para casos."
+          },
+          {
+            "id": "enums-e1-v3",
+            "question": "¿Cuál de estas declaraciones compila?",
+            "codeSnippet": null,
+            "correctAnswer": "enum Moneda { case peso; case dolar }",
+            "wrongAnswers": [
+              "enum Moneda { case \"peso\", \"dolar\" }",
+              "enum Moneda: case peso, dolar",
+              "enum Moneda() { case peso, dolar }"
+            ],
+            "hint": "Los casos son nombres, no textos entre comillas.",
+            "explanation": "Se puede escribir un case por caso, separados por ; o en líneas distintas. Los casos no van entre comillas, necesitan llaves y el enum no lleva paréntesis."
           }
         ]
       },
@@ -1570,7 +2700,7 @@
         "id": "enums-e2",
         "title": "usar .caso con inferencia de tipo",
         "displayTitle": "Escribir .caso sin el nombre del enum",
-        "docChunk": null,
+        "docChunk": "enums-02",
         "variants": [
           {
             "id": "enums-e2-v1",
@@ -1584,13 +2714,39 @@
             ],
             "hint": "Cuando Swift conoce el tipo de la variable, puedes omitir el nombre del enum.",
             "explanation": "rumbo se declaró como Direccion, así que Swift infiere el tipo y basta con escribir .sur."
+          },
+          {
+            "id": "enums-e2-v2",
+            "question": "¿Por qué la última línea puede escribir solo .lluvioso?",
+            "codeSnippet": "enum Clima {\n    case soleado, nublado, lluvioso\n}\nvar hoy = Clima.soleado\nhoy = .lluvioso",
+            "correctAnswer": "Porque hoy ya es de tipo Clima desde la línea anterior",
+            "wrongAnswers": [
+              "Porque .lluvioso es un String",
+              "Porque el punto crea un caso nuevo",
+              "Solo funciona con el último caso del enum"
+            ],
+            "hint": "¿Qué tipo infiere Swift para hoy en la línea 4?",
+            "explanation": "En la línea 4 Swift infiere que hoy es de tipo Clima. Por eso, al asignarle algo, sabe que .lluvioso es Clima.lluvioso. El punto no crea casos nuevos y funciona con cualquier caso."
+          },
+          {
+            "id": "enums-e2-v3",
+            "question": "¿Cuál de estas líneas no compila?",
+            "codeSnippet": "enum Color {\n    case rojo, verde, azul\n}",
+            "correctAnswer": "let c = .rojo",
+            "wrongAnswers": [
+              "let c: Color = .rojo",
+              "let c = Color.rojo",
+              "var c = Color.verde; c = .azul"
+            ],
+            "hint": "Para escribir solo .caso, Swift necesita saber de antemano de qué tipo es.",
+            "explanation": "En let c = .rojo nada dice que c sea Color, así que Swift no sabe de qué enum es .rojo. En las otras el tipo está escrito (c: Color o Color.rojo) o ya se conoce."
           }
         ]
       },
       {
         "id": "enums-e3",
         "title": "switch sobre un enum",
-        "docChunk": null,
+        "docChunk": "enums-03",
         "variants": [
           {
             "id": "enums-e3-v1",
@@ -1604,6 +2760,32 @@
             ],
             "hint": "switch ejecuta el case que coincide con el valor del enum.",
             "explanation": "luz vale .amarillo, así que se ejecuta ese case. No hace falta default porque se cubren los 3 casos."
+          },
+          {
+            "id": "enums-e3-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "enum Moneda {\n    case aguila, sol\n}\nlet lanzamiento = Moneda.sol\nswitch lanzamiento {\ncase .aguila:\n    print(\"Ganas\")\ncase .sol:\n    print(\"Pierdes\")\n}",
+            "correctAnswer": "Pierdes",
+            "wrongAnswers": [
+              "Ganas",
+              "Ganas / Pierdes",
+              "Nada"
+            ],
+            "hint": "Solo se ejecuta el case que coincide con el valor.",
+            "explanation": "lanzamiento vale .sol, así que solo se ejecuta ese case e imprime «Pierdes». El switch no sigue con los demás casos."
+          },
+          {
+            "id": "enums-e3-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "enum Dia {\n    case lunes, martes, sabado, domingo\n}\nlet hoy = Dia.sabado\nswitch hoy {\ncase .sabado, .domingo:\n    print(\"Descanso\")\ndefault:\n    print(\"Escuela\")\n}",
+            "correctAnswer": "Descanso",
+            "wrongAnswers": [
+              "Escuela",
+              "Descanso / Escuela",
+              "No compila: falta el caso .domingo"
+            ],
+            "hint": "Un case puede agrupar varios casos separados por comas.",
+            "explanation": ".sabado está en el primer case, así que imprime «Descanso». El default cubre lunes y martes, por eso el switch sí está completo y compila."
           }
         ]
       }
@@ -1626,6 +2808,32 @@
             ],
             "hint": "En Swift, un switch tiene que ser exhaustivo.",
             "explanation": "El switch debe cubrir todos los valores posibles. Falta case .dificil (o un default). En Swift no se necesita break."
+          },
+          {
+            "id": "enums-m1-v2",
+            "question": "Este código no compila. ¿Por qué?",
+            "codeSnippet": "enum Estado {\n    case pendiente, enviado, entregado\n}\nlet e = Estado.enviado\nswitch e {\ncase .pendiente:\n    print(\"En espera\")\ncase .entregado:\n    print(\"Recibido\")\n}",
+            "correctAnswer": "El switch no cubre el caso .enviado",
+            "wrongAnswers": [
+              "Falta break al final de cada case",
+              "e debería declararse con var",
+              "No se puede hacer switch sobre un enum"
+            ],
+            "hint": "Un switch tiene que contemplar todos los casos posibles.",
+            "explanation": "El enum tiene tres casos y el switch solo cubre dos. Sin case .enviado ni default, Swift no lo compila. En Swift no se usa break en cada case, y let está bien porque e no cambia."
+          },
+          {
+            "id": "enums-m1-v3",
+            "question": "Este código no compila. ¿Qué cambio lo arregla?",
+            "codeSnippet": "enum Semaforo {\n    case rojo, amarillo, verde\n}\nlet luz = Semaforo.verde\nswitch luz {\ncase .rojo:\n    print(\"Alto\")\ncase .verde:\n    print(\"Sigue\")\n}",
+            "correctAnswer": "Agregar case .amarillo o un default al switch",
+            "wrongAnswers": [
+              "Agregar break después de cada print",
+              "Cambiar let luz por var luz",
+              "Quitar el case .rojo"
+            ],
+            "hint": "Falta cubrir un caso del enum.",
+            "explanation": "El switch no contempla .amarillo. Se arregla agregando ese case o un default que cubra lo que falta. break y var no cambian nada, y quitar .rojo dejaría aún más casos sin cubrir."
           }
         ]
       },
@@ -1645,6 +2853,32 @@
             ],
             "hint": "Si el primer caso vale 1, los siguientes suben de uno en uno.",
             "explanation": "mercurio vale 1, así que venus es 2, tierra 3 y marte 4."
+          },
+          {
+            "id": "enums-m2-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "enum Nivel: Int {\n    case bajo = 10, medio = 20, alto = 30\n}\nprint(Nivel.medio.rawValue + Nivel.alto.rawValue)",
+            "correctAnswer": "50",
+            "wrongAnswers": [
+              "5",
+              "medioalto",
+              "30"
+            ],
+            "hint": "rawValue es el número que se le asignó a cada caso.",
+            "explanation": "medio vale 20 y alto vale 30, así que la suma da 50. 5 sería usar las posiciones 2 + 3, pero aquí cada caso tiene su número escrito."
+          },
+          {
+            "id": "enums-m2-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "enum Talla: String {\n    case chica = \"S\", mediana = \"M\", grande\n}\nprint(Talla.chica.rawValue, Talla.grande.rawValue)",
+            "correctAnswer": "S grande",
+            "wrongAnswers": [
+              "chica grande",
+              "S L",
+              "S nil"
+            ],
+            "hint": "Con String, un caso sin valor usa su propio nombre.",
+            "explanation": "chica tiene el valor \"S\" escrito. grande no tiene valor, y en un enum de String el rawValue por defecto es el nombre del caso: \"grande\". Swift no inventa \"L\" ni lo deja en nil."
           }
         ]
       }
@@ -1666,6 +2900,32 @@
             ],
             "hint": "case .efectivo(let monto) saca el valor guardado dentro del caso.",
             "explanation": "Hay dos pagos en efectivo: 200 + 50 = 250. La tarjeta tiene 3 cuotas, que se suman a cuotasTotales. El _ ignora el número de la tarjeta."
+          },
+          {
+            "id": "enums-h1-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "enum Movimiento {\n    case avanzar(Int)\n    case girar(grados: Int)\n}\nlet ruta: [Movimiento] = [.avanzar(5), .girar(grados: 90), .avanzar(3), .girar(grados: 90)]\nvar distancia = 0\nvar giros = 0\nfor m in ruta {\n    switch m {\n    case .avanzar(let pasos):\n        distancia += pasos\n    case .girar(let grados):\n        giros += grados\n    }\n}\nprint(distancia, giros)",
+            "correctAnswer": "8 180",
+            "wrongAnswers": [
+              "5 90",
+              "8 2",
+              "188 0"
+            ],
+            "hint": "Cada case saca el valor asociado de ese movimiento.",
+            "explanation": "Los dos .avanzar suman 5 + 3 = 8 en distancia y los dos .girar suman 90 + 90 = 180 en giros. 8 2 sería contar los giros en lugar de sumar sus grados."
+          },
+          {
+            "id": "enums-h1-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "enum Resultado {\n    case exito(puntos: Int)\n    case error(String)\n}\nlet partidas: [Resultado] = [.exito(puntos: 10), .error(\"sin red\"), .exito(puntos: 25)]\nvar total = 0\nvar errores = 0\nfor p in partidas {\n    switch p {\n    case .exito(let puntos):\n        total += puntos\n    case .error:\n        errores += 1\n    }\n}\nprint(total, errores)",
+            "correctAnswer": "35 1",
+            "wrongAnswers": [
+              "10 1",
+              "35 0",
+              "25 1"
+            ],
+            "hint": "case .error sin let también coincide, aunque no lea el texto.",
+            "explanation": "Los dos .exito suman 10 + 25 = 35. El .error coincide con case .error aunque no se lea su texto, así que errores vale 1."
           }
         ]
       },
@@ -1685,6 +2945,32 @@
             ],
             "hint": "Cada vez que pides t.precio, el switch revisa qué caso es self.",
             "explanation": "grande vale 90, chica 50 y grande otra vez 90: 90 + 50 + 90 = 230."
+          },
+          {
+            "id": "enums-h2-v2",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "enum Transporte {\n    case bici, camion, auto\n    var velocidad: Int {\n        switch self {\n        case .bici: return 15\n        case .camion: return 40\n        case .auto: return 60\n        }\n    }\n}\nlet viajes: [Transporte] = [.bici, .auto, .bici]\nvar suma = 0\nfor v in viajes {\n    suma += v.velocidad\n}\nprint(suma)",
+            "correctAnswer": "90",
+            "wrongAnswers": [
+              "115",
+              "75",
+              "30"
+            ],
+            "hint": "La bici aparece dos veces en viajes.",
+            "explanation": "velocidad devuelve un número según el caso: 15 + 60 + 15 = 90. 115 sería sumar un viaje de cada transporte y 75 contar la bici una sola vez."
+          },
+          {
+            "id": "enums-h2-v3",
+            "question": "¿Qué imprime este código?",
+            "codeSnippet": "enum Figura {\n    case cuadrado(lado: Int)\n    case rectangulo(base: Int, altura: Int)\n    var area: Int {\n        switch self {\n        case .cuadrado(let lado): return lado * lado\n        case .rectangulo(let b, let h): return b * h\n        }\n    }\n}\nlet figuras: [Figura] = [.cuadrado(lado: 3), .rectangulo(base: 2, altura: 5)]\nprint(figuras[0].area + figuras[1].area)",
+            "correctAnswer": "19",
+            "wrongAnswers": [
+              "10",
+              "13",
+              "16"
+            ],
+            "hint": "El área de un cuadrado es lado × lado.",
+            "explanation": "El cuadrado de lado 3 tiene área 9 y el rectángulo 2 × 5 tiene área 10: 9 + 10 = 19. 13 sería usar el lado sin multiplicarlo, y 16 sería calcular 3 × 2 en lugar de 3 × 3."
           }
         ]
       }

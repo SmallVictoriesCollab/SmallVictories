@@ -115,8 +115,133 @@
     "text": "switch acepta rangos en los case. Ejemplo: let temperatura = 28; switch temperatura { case ..<0: print(\"Congelando\") case 0...15: print(\"Frío\") case 16...25: print(\"Templado\") default: print(\"Calor\") } imprime \"Calor\". 0...15 incluye el 15 y ..<0 representa todos los valores menores que 0."
   },
   {
+    "id": "colecciones-01",
+    "topicId": "colecciones",
+    "text": "Un Array guarda varios valores del mismo tipo, en orden. Se escribe entre corchetes y separados por comas: let frutas = [\"manzana\", \"pera\", \"uva\"]. Cada elemento tiene una posición llamada índice, y el primero es el 0, no el 1: frutas[0] es \"manzana\" y frutas[2] es \"uva\". Un array de textos es de tipo [String] y uno de números enteros es [Int]."
+  },
+  {
+    "id": "colecciones-02",
+    "topicId": "colecciones",
+    "text": "Para modificar un array tiene que estar declarado con var. append agrega un elemento al final: tareas.append(\"leer\"). count dice cuántos elementos tiene e isEmpty dice si está vacío. remove(at: 0) quita el elemento del índice 0 y los que siguen se recorren un lugar. Ejemplo: con var lista = [\"a\", \"b\"], después de lista.append(\"c\") lista.count vale 3."
+  },
+  {
+    "id": "colecciones-03",
+    "topicId": "colecciones",
+    "text": "Con for-in recorres un array elemento por elemento: for precio in precios { total += precio } suma todos los precios. Los índices válidos van de 0 a count - 1. Pedir un índice fuera de ese rango, como lista[lista.count], sí compila, pero al ejecutarse el programa se detiene con el error Index out of range. Ojo: después de append o remove, los índices cambian."
+  },
+  {
+    "id": "colecciones-04",
+    "topicId": "colecciones",
+    "text": "Un Dictionary guarda pares clave: valor, sin orden: let precios = [\"café\": 30, \"té\": 25]. Se lee con la clave: precios[\"café\"] devuelve un opcional (Int?), porque la clave podría no existir; precios[\"jugo\"] es nil. Asignar con una clave nueva agrega el par, y con una que ya existe reemplaza el valor: precios[\"té\"] = 28. Con precios[\"jugo\", default: 0] obtienes 0 en lugar de nil, útil para contar: conteo[voto, default: 0] += 1."
+  },
+  {
+    "id": "colecciones-05",
+    "topicId": "colecciones",
+    "text": "Un Set guarda valores sin orden y sin repetidos. Se declara indicando el tipo: var colores: Set = [\"rojo\", \"azul\"]. insert agrega un valor; si ya estaba, el Set no cambia. contains dice si un valor está: colores.contains(\"rojo\") es true. Como no tiene orden, no se lee por índice. Sirve para quitar repetidos: Set([1, 2, 2, 3]).count es 3."
+  },
+  {
     "id": "opcionales-01",
     "topicId": "opcionales",
-    "text": "El ciclo while repite un bloque de código mientras una condición sea verdadera. La condición se evalúa ANTES de cada vuelta, así que si es falsa desde el inicio el bloque no se ejecuta ni una vez. Sintaxis: while condicion { instrucciones }. Ejemplo: var i = 1; while i <= 3 { print(i); i += 1 } imprime 1, 2 y 3."
+    "text": "Un opcional es un valor que puede existir o no. Se marca con ? después del tipo: var edad: Int? puede guardar un número o nil, que significa «no hay valor». Un Int normal nunca puede ser nil: var x: Int = nil no compila. Ejemplo: var apodo: String? = nil y después apodo = \"Pepe\". Para saber si hay valor puedes comparar: apodo == nil es true cuando no hay valor."
+  },
+  {
+    "id": "opcionales-02",
+    "topicId": "opcionales",
+    "text": "El operador ?? da un valor por defecto cuando el opcional es nil: let nombre = apodo ?? \"Invitado\". Si apodo tiene valor se usa ese; si es nil se usa \"Invitado\". El resultado ya no es opcional, es un String normal. Si imprimes un opcional sin desenvolverlo aparece como Optional(\"Pepe\"), por eso conviene usar ?? o if let antes de mostrarlo."
+  },
+  {
+    "id": "opcionales-03",
+    "topicId": "opcionales",
+    "text": "if let desenvuelve un opcional: if let nombre = mascota { print(nombre) } else { print(\"No hay mascota\") }. Si mascota tiene valor, nombre lo recibe ya sin el ? y se ejecuta el primer bloque; si es nil, se ejecuta el else. También existe la forma corta if let mascota { ... }, que usa el mismo nombre dentro del bloque."
+  },
+  {
+    "id": "opcionales-04",
+    "topicId": "opcionales",
+    "text": "guard let comprueba al inicio y sale si no hay valor: guard let nombre = entrada else { continue }. El else está obligado a salir con return, continue o break. Después del guard, nombre se usa sin ? en el resto del código. Dentro de un for, continue pasa a la siguiente vuelta y break termina el ciclo. Sirve para salir temprano en lugar de anidar muchos if."
+  },
+  {
+    "id": "opcionales-05",
+    "topicId": "opcionales",
+    "text": "Algunas operaciones devuelven opcionales porque pueden fallar: Int(\"15\") devuelve 15, pero Int(\"abc\") e Int(\"7.5\") devuelven nil. Leer un diccionario también: precios[\"jugo\"] puede ser nil. El signo ! saca el valor a la fuerza: Int(\"15\")! es 15, pero si el valor es nil, ! detiene el programa al ejecutarse. Usa ! solo si estás seguro de que hay valor; si no, usa if let, guard let o ??."
+  },
+  {
+    "id": "funciones-01",
+    "topicId": "funciones",
+    "text": "Una función agrupa código para reutilizarlo. Se declara con func, un nombre y sus parámetros entre paréntesis: func saludar(nombre: String) { print(\"Hola, \\(nombre)\") }. Declararla no la ejecuta: el código corre cada vez que la llamas, por ejemplo saludar(nombre: \"Ana\"). Al llamarla escribes la etiqueta del parámetro, dos puntos y el valor."
+  },
+  {
+    "id": "funciones-02",
+    "topicId": "funciones",
+    "text": "Una función puede devolver un valor. El tipo se indica con -> después de los parámetros y el valor con return: func doble(numero: Int) -> Int { return numero * 2 }. El resultado se puede guardar o usar en una operación: con let x = doble(numero: 4) + 1, x vale 9. En cuanto se ejecuta return, la función termina."
+  },
+  {
+    "id": "funciones-03",
+    "topicId": "funciones",
+    "text": "Cada parámetro puede tener una etiqueta externa, que se usa al llamar, y un nombre interno, que se usa dentro de la función: func mover(_ pasos: Int, hacia direccion: String). El guion bajo _ quita la etiqueta, así que se llama mover(3, hacia: \"norte\"). Dentro de la función se usan pasos y direccion. Si escribes un solo nombre, como en func saludar(nombre: String), sirve para las dos cosas."
+  },
+  {
+    "id": "funciones-04",
+    "topicId": "funciones",
+    "text": "Un parámetro puede tener un valor por defecto, escrito con = en la declaración: func pedir(_ bebida: String, tamaño: String = \"mediano\"). Al llamarla puedes omitir ese argumento y se usa el valor por defecto: pedir(\"Café\") usa \"mediano\", y pedir(\"Té\", tamaño: \"grande\") lo reemplaza. Los parámetros sin valor por defecto siempre se tienen que pasar."
+  },
+  {
+    "id": "funciones-05",
+    "topicId": "funciones",
+    "text": "Un closure es una función sin nombre que se escribe entre llaves y se pasa como argumento. map aplica el closure a cada elemento y devuelve un array nuevo del mismo tamaño: [1, 2, 3].map { $0 * 10 } da [10, 20, 30]. filter se queda solo con los elementos para los que el closure da true: [5, 12, 8].filter { $0 > 6 } da [12, 8]. $0 es el elemento actual, y el array original no cambia."
+  },
+  {
+    "id": "funciones-06",
+    "topicId": "funciones",
+    "text": "reduce combina todos los elementos en un solo valor. Recibe un valor inicial y un closure con dos datos: lo acumulado ($0) y el elemento actual ($1). [4, 7, 2].reduce(0) { $0 + $1 } da 13; con valor inicial 10 daría 23. reduce(0, +) es la forma corta de sumar. Se pueden encadenar: numeros.filter { $0 % 2 == 0 }.map { $0 * 3 }.reduce(0, +) primero filtra, luego transforma y al final suma."
+  },
+  {
+    "id": "structs-clases-01",
+    "topicId": "structs-clases",
+    "text": "Un struct crea un tipo propio que agrupa datos relacionados en propiedades: struct Libro { var titulo: String; var paginas: Int }. Cada propiedad lleva var o let, un nombre y un tipo, igual que una variable. Por convención, el nombre del tipo empieza con mayúscula (Libro) y el de las propiedades con minúscula (titulo)."
+  },
+  {
+    "id": "structs-clases-02",
+    "topicId": "structs-clases",
+    "text": "Para crear una instancia de un struct usas el inicializador que Swift genera solo, con una etiqueta por propiedad: var libro = Libro(titulo: \"Dune\", paginas: 600). Las propiedades se leen con punto: libro.titulo es \"Dune\". Si la instancia es var puedes cambiarlas: libro.paginas = 650. Si la declaras con let, ninguna de sus propiedades se puede cambiar."
+  },
+  {
+    "id": "structs-clases-03",
+    "topicId": "structs-clases",
+    "text": "Un método es una función dentro de un tipo. En un struct, el método que cambia sus propias propiedades se marca con mutating: mutating func incrementar() { valor += 1 }. Sin mutating no compila, porque los métodos de un struct no pueden modificarlo por defecto. Un método mutating solo se puede llamar sobre una instancia declarada con var."
+  },
+  {
+    "id": "structs-clases-04",
+    "topicId": "structs-clases",
+    "text": "Una class también agrupa propiedades y métodos, pero Swift no le genera un init con sus propiedades. Si alguna propiedad no tiene valor inicial, tienes que escribir un init que les dé valor a todas: class Jugador { var nombre: String; init(nombre: String) { self.nombre = nombre } }. self.nombre es la propiedad y nombre es el parámetro. Los métodos de una class no usan mutating."
+  },
+  {
+    "id": "structs-clases-05",
+    "topicId": "structs-clases",
+    "text": "Los structs son tipos por valor y las clases son tipos por referencia. Al copiar un struct (var b = a) obtienes una copia independiente: cambiar b no cambia a. Al copiar una clase (let c2 = c1) las dos apuntan al mismo objeto: cambiar c2.saldo también cambia c1.saldo. Por eso, con let no puedes cambiar las propiedades de un struct, pero sí las propiedades var de una clase."
+  },
+  {
+    "id": "enums-01",
+    "topicId": "enums",
+    "text": "Un enum define un tipo con un conjunto cerrado de casos: enum Estacion { case primavera, verano, otoño, invierno }. Los casos se escriben con case, en una línea separados por comas o uno por línea. Una variable de ese tipo solo puede valer uno de esos casos: var hoy = Estacion.verano. Así Swift evita valores inválidos, como un texto mal escrito."
+  },
+  {
+    "id": "enums-02",
+    "topicId": "enums",
+    "text": "Cuando Swift ya sabe el tipo, puedes escribir solo .caso sin el nombre del enum: var rumbo: Direccion = .norte y después rumbo = .sur. Funciona porque rumbo ya es de tipo Direccion. Lo mismo pasa al comparar (if rumbo == .sur) y en los case de un switch. En cambio, let r = .sur no compila: Swift no sabe de qué enum es."
+  },
+  {
+    "id": "enums-03",
+    "topicId": "enums",
+    "text": "switch es la forma natural de decidir según un enum: switch luz { case .rojo: print(\"Alto\") case .amarillo: print(\"Precaución\") case .verde: print(\"Avanza\") }. El switch debe cubrir todos los casos; si falta uno y no hay default, no compila. Un case puede agrupar varios: case .sabado, .domingo. En Swift no se escribe break: al terminar un case, termina el switch."
+  },
+  {
+    "id": "enums-04",
+    "topicId": "enums",
+    "text": "Un enum puede tener un valor bruto (rawValue) de tipo Int o String, que se indica después del nombre: enum Planeta: Int { case mercurio = 1, venus, tierra }. Con Int, los casos sin valor toman el siguiente número: venus es 2 y tierra es 3. Con String, si no escribes valor, el rawValue es el nombre del caso. Se lee con .rawValue: Planeta.tierra.rawValue es 3."
+  },
+  {
+    "id": "enums-05",
+    "topicId": "enums",
+    "text": "Un caso puede llevar valores asociados, que cambian en cada instancia: enum Pago { case efectivo(Int); case tarjeta(cuotas: Int) }. Se crea con let p = Pago.efectivo(200). Para leer el valor se usa switch con let: case .efectivo(let monto): print(monto). Un enum también puede tener propiedades calculadas que usan switch self para devolver un valor distinto en cada caso, por ejemplo el precio de cada talla."
   }
 ]

@@ -95,8 +95,18 @@ enum AttemptSync {
     /// Código de Postgres para "ya existe una fila con ese id".
     static let duplicateKey = "23505"
 
-    /// Sube los intentos pendientes uno por uno, en orden. Si uno falla (p. ej. sin red), ese y los
-    /// siguientes se quedan pendientes para la próxima vez.
+    /// true si el error es de conexión (sin red o servidor caído): los siguientes también fallarían,
+    /// así que se corta y se reintenta la próxima vez.
+    /// false si Supabase rechazó este intento: se deja pendiente y se sigue con los demás,
+    /// para que un intento con problema no detenga la cola.
+    static func isConnectionError(_ error: Error) -> Bool {
+        if error is URLError { return true }
+        if let error = error as? HTTPError { return error.response.statusCode >= 500 }
+        return false
+    }
+
+    /// Sube los intentos pendientes uno por uno, en orden. Sin conexión se detiene y el resto se queda
+    /// pendiente para la próxima vez; si Supabase rechaza uno, ese se queda pendiente y se sigue con los demás.
     /// Se usa insert y no upsert: upsert necesita leer la tabla y la app solo tiene permiso de insertar.
     static func upload(in context: ModelContext) async {
         // Los tests de UI no suben nada para no ensuciar la base de datos.
@@ -116,6 +126,7 @@ enum AttemptSync {
         guard await UserSync.register() else { return }
 
         var uploaded = 0
+        var rejected = 0
         for attempt in pending {
             // Primero el intento y luego su detalle (attempt_details.attempt_id apunta a attempts).
             // Solo se marca como subido cuando entraron los dos; si se corta la red en medio,
@@ -126,14 +137,17 @@ enum AttemptSync {
                     try await insert(detail, into: "attempt_details")
                 }
             } catch {
-                print("Supabase: no se pudieron subir los intentos:", error)
-                break
+                print("Supabase: no se pudo subir el intento \(attempt.id):", error)
+                if isConnectionError(error) { break }
+                // Sin marcarlo como subido: se reintenta la próxima vez.
+                rejected += 1
+                continue
             }
             attempt.uploadedAt = .now
             try? context.save()
             uploaded += 1
         }
-        print("Supabase: \(uploaded) de \(pending.count) intento(s) subido(s)")
+        print("Supabase: \(uploaded) de \(pending.count) intento(s) subido(s), \(rejected) rechazado(s)")
     }
 
     /// Inserta una fila; si ya estaba (un envío anterior llegó pero no se alcanzó a marcar), no es error.

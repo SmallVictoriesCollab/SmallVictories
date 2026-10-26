@@ -49,7 +49,14 @@ struct ResearcherView: View {
                 } header: {
                     Text("Modo del estudio")
                 } footer: {
-                    Text("A: los ejercicios se desbloquean uno por uno y los temas al vencer al jefe anterior. B: todo está abierto. Al cambiar de modo, el tutorial se vuelve a mostrar para explicar las reglas nuevas.")
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("A: los ejercicios se desbloquean uno por uno y los temas al vencer al jefe anterior. B: todo está abierto. Al cambiar de modo, el tutorial se vuelve a mostrar para explicar las reglas nuevas.")
+                        if let start = StudyConfig.phaseBStartDate {
+                            Text("Esta build pasa sola a B el \(start.formatted(date: .long, time: .omitted)), una sola vez; después lo puedes cambiar aquí.")
+                        } else {
+                            Text("Esta build no tiene fecha para la fase B: el modo solo cambia desde aquí.")
+                        }
+                    }
                 }
 
                 Section {

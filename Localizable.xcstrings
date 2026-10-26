@@ -43,6 +43,12 @@
     },
     "%@ · %@ · %@" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@ · %2$@ · %3$@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -223,10 +229,24 @@
       }
     },
     "Acepto participar" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I agree to participate"
+          }
+        }
+      }
     },
     "Antes de empezar" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Before you begin"
+          }
+        }
+      }
     },
     "Aplica lo aprendido en casos pequeños, también sin reloj y con pista. La primera vez que aciertas cada uno ganas un power-up para ese tema: una vida, +30 s o un prompt de IA." : {
       "localizations" : {
@@ -309,7 +329,14 @@
       }
     },
     "Borra el progreso de todos los temas y todas las bonificaciones de este teléfono, en los dos modos. Lo que ya se subió a Supabase no se borra." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Clears progress for all topics and all bonuses on this phone, in both modes. Anything already uploaded to Supabase is not deleted."
+          }
+        }
+      }
     },
     "Borra el progreso de todos los temas y todas las bonificaciones." : {
       "extractionState" : "stale",
@@ -323,7 +350,14 @@
       }
     },
     "Build" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Build"
+          }
+        }
+      }
     },
     "Cada difícil que superes por primera vez te da una recompensa permanente para todos los temas: más vidas, más tiempo o más prompts. Supéralos todos para vencer al jefe del tema." : {
       "localizations" : {
@@ -398,16 +432,44 @@
       }
     },
     "Configuración" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Settings"
+          }
+        }
+      }
     },
     "Contacto" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Contact"
+          }
+        }
+      }
     },
     "Copiar identificador" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Copy ID"
+          }
+        }
+      }
     },
     "Dejar de participar" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stop participating"
+          }
+        }
+      }
     },
     "Derrota 💀 Practica los fáciles para conseguir más ayudas." : {
       "extractionState" : "stale",
@@ -525,7 +587,14 @@
       }
     },
     "El ID es el de su cuenta en Supabase (User). Si alguien pide retirarse, búscalo aquí y borra sus filas. Antes de cerrar una fase, revisa que no queden intentos sin subir." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The ID is the one for their account in Supabase (User). If someone asks to withdraw, look it up here and delete their rows. Before closing a phase, check that no attempts are left unuploaded."
+          }
+        }
+      }
     },
     "El modelo de Apple Intelligence todavía se está descargando. Espera unos minutos y reintenta." : {
       "localizations" : {
@@ -579,15 +648,49 @@
       }
     },
     "Es anónimo: no está unido a tu nombre. Con él se encuentran tus datos si pides que se borren." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "It's anonymous: it isn't linked to your name. It's how your data can be found if you ask for it to be deleted."
+          }
+        }
+      }
     },
     "Es voluntario" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "It's voluntary"
+          }
+        }
+      }
     },
     "Escríbele al investigador (%@) con tu identificador y él borrará tu cuenta y todos tus datos." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Write to the researcher (%@) with your ID and they will delete your account and all your data."
+          }
+        }
+      }
     },
     "Escribir al investigador" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Email the researcher"
+          }
+        }
+      }
+    },
+    "Esta build no tiene fecha para la fase B: el modo solo cambia desde aquí." : {
+
+    },
+    "Esta build pasa sola a B el %@, una sola vez; después lo puedes cambiar aquí." : {
 
     },
     "Este dispositivo no es compatible con Apple Intelligence." : {
@@ -643,7 +746,14 @@
       }
     },
     "ID" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ID"
+          }
+        }
+      }
     },
     "Incorrecto" : {
       "localizations" : {
@@ -666,7 +776,14 @@
       }
     },
     "Intentos sin subir" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Attempts not uploaded"
+          }
+        }
+      }
     },
     "Intermedio" : {
       "localizations" : {
@@ -785,7 +902,14 @@
       }
     },
     "Leí y entendí la información" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I have read and understood the information"
+          }
+        }
+      }
     },
     "Listo" : {
       "localizations" : {
@@ -838,13 +962,34 @@
       }
     },
     "No acepto" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I don't agree"
+          }
+        }
+      }
     },
     "No hay problema" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No problem"
+          }
+        }
+      }
     },
     "No participantes" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Non-participants"
+          }
+        }
+      }
     },
     "No se encontró el tema %@" : {
       "localizations" : {
@@ -877,16 +1022,44 @@
       }
     },
     "Para qué se usan" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "What it's used for"
+          }
+        }
+      }
     },
     "Participante" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Participant"
+          }
+        }
+      }
     },
     "Participantes" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Participants"
+          }
+        }
+      }
     },
     "Participar no afecta tus calificaciones. Puedes dejar de participar cuando quieras: escríbele al investigador (%@) con tu identificador, que ves en Configuración, y él borrará todos tus datos." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Participating doesn't affect your grades. You can stop participating whenever you want: email the researcher (%@) with your identifier, which you can find in Settings, and they will delete all your data."
+          }
+        }
+      }
     },
     "Permanentes" : {
       "localizations" : {
@@ -960,16 +1133,44 @@
       }
     },
     "Qué datos se guardan" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "What data is saved"
+          }
+        }
+      }
     },
     "Qué harás" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "What you'll do"
+          }
+        }
+      }
     },
     "Qué no se guarda" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "What isn't saved"
+          }
+        }
+      }
     },
     "Quiero dejar de participar en el estudio. Mi identificador es: %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I want to stop participating in the study. My identifier is: %@"
+          }
+        }
+      }
     },
     "Reintentar" : {
       "localizations" : {
@@ -1039,7 +1240,14 @@
       }
     },
     "Salir" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Exit"
+          }
+        }
+      }
     },
     "Se acabó el tiempo: pierdes una vida y el reloj vuelve a empezar." : {
       "localizations" : {
@@ -1115,7 +1323,14 @@
       }
     },
     "Si tienes dificultad, puedes practicar en los ejercicios sencillos para entender y desbloquear ayudas que te pueden faltar." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "If you're struggling, you can practice with the easy exercises to understand the material and unlock any help you may be missing."
+          }
+        }
+      }
     },
     "Sigue el camino" : {
       "localizations" : {
@@ -1190,7 +1405,14 @@
       }
     },
     "Sin tu consentimiento no puedes usar la app del estudio y no se registra ningún dato tuyo. Si cambias de opinión, vuelve a leer la información." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Without your consent you can't use the study app, and none of your data is recorded. If you change your mind, read the information again."
+          }
+        }
+      }
     },
     "SmallVictories" : {
       "localizations" : {
@@ -1203,13 +1425,34 @@
       }
     },
     "SmallVictories es parte de una investigación. Lee cómo funciona y decide si quieres participar." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "SmallVictories is part of a research study. Read how it works and decide whether you want to take part."
+          }
+        }
+      }
     },
     "SmallVictories: dejar de participar" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "SmallVictories: withdraw from the study"
+          }
+        }
+      }
     },
     "Solo para esta investigación. Se guardan en un servidor protegido al que solo accede el investigador, y los resultados se publican en conjunto, nunca de forma individual." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Only for this research. They're stored on a protected server that only the researcher can access, and results are published in aggregate, never individually."
+          }
+        }
+      }
     },
     "Son la introducción: lees un fragmento de la documentación y respondes un ejercicio sencillo, sin reloj ni vidas. Al completarlos todos desbloqueas la documentación del tema, que puedes abrir desde cualquier ejercicio." : {
       "localizations" : {
@@ -1368,10 +1611,24 @@
       }
     },
     "Tu identificador" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your identifier"
+          }
+        }
+      }
     },
     "Tu nombre, tu correo, tu ubicación ni tus contactos. Tampoco el texto de lo que le preguntas a la IA: eso se procesa solo en tu teléfono." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your name, email, location, or contacts. Nor the text of what you ask the AI: that's processed only on your phone."
+          }
+        }
+      }
     },
     "Tu progreso" : {
       "localizations" : {
@@ -1384,10 +1641,24 @@
       }
     },
     "Un identificador anónimo que crea la app y cada intento: qué ejercicio hiciste, si acertaste, cuánto tardaste y si usaste pistas, documentación o preguntas a la IA." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "An anonymous identifier created by the app, and each attempt: which exercise you did, whether you got it right, how long it took, and whether you used hints, documentation, or questions to the AI."
+          }
+        }
+      }
     },
     "Usarás la app durante unas tres semanas para resolver ejercicios de Swift y contestarás algunos cuestionarios breves y anónimos. No se evalúa a ti: se estudia la app." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You'll use the app for about three weeks to solve Swift exercises, and you'll answer a few short, anonymous questionnaires. You aren't being evaluated: the app is what's being studied."
+          }
+        }
+      }
     },
     "Vence al jefe" : {
       "localizations" : {
@@ -1420,7 +1691,14 @@
       }
     },
     "Versión %lld" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Version %lld"
+          }
+        }
+      }
     },
     "Vidas extra" : {
       "localizations" : {
@@ -1433,7 +1711,14 @@
       }
     },
     "Volver a leer" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Read again"
+          }
+        }
+      }
     },
     "Volver al tema" : {
       "localizations" : {

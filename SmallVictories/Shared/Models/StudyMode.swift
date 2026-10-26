@@ -16,8 +16,24 @@ enum StudyMode: String, CaseIterable, Identifiable {
     case autonomy
 
     static let storageKey = "studyMode"
-    /// El estudio empieza con la fase A; el investigador cambia a B desde el panel oculto.
+    /// El estudio empieza con la fase A; pasa a B en `StudyConfig.phaseBStart` o desde el panel oculto.
     static let initial = StudyMode.linear
+
+    /// Ya se pasó a la fase B por fecha. Se hace una sola vez, para que después el panel pueda corregirlo.
+    static let phaseBAppliedKey = "phaseBApplied"
+
+    /// Pasa a la fase B si ya llegó `start`, una sola vez. true si cambió el modo (hay que volver a
+    /// mostrar el tutorial); false si no ha llegado la fecha, ya se aplicó o ya estaba en B.
+    static func applyPhaseBStart(_ start: Date? = StudyConfig.phaseBStartDate, now: Date = .now,
+                                 defaults: UserDefaults = .standard) -> Bool {
+        // Los tests de UI eligen el modo con `-studyMode`.
+        guard !ProcessInfo.processInfo.arguments.contains("-uiTesting"),
+              let start, now >= start, !defaults.bool(forKey: phaseBAppliedKey) else { return false }
+        defaults.set(true, forKey: phaseBAppliedKey)
+        guard defaults.string(forKey: storageKey) != StudyMode.autonomy.rawValue else { return false }
+        defaults.set(StudyMode.autonomy.rawValue, forKey: storageKey)
+        return true
+    }
 
     var id: Self { self }
 
