@@ -23,7 +23,7 @@ final class VectorIndex {
         let vector: [Double]
     }
 
-    private let embedding = NLEmbedding.sentenceEmbedding(for: .spanish)
+    private let embedding = NLEmbedding.sentenceEmbedding(for: AppLanguage.current.naturalLanguage)
     private lazy var items: [Item] = buildItems()
 
     func search(_ query: String, topicId: String? = nil, topK: Int = 3) -> [DocChunk] {

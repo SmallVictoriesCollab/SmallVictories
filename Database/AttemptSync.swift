@@ -109,8 +109,9 @@ enum AttemptSync {
     /// pendiente para la próxima vez; si Supabase rechaza uno, ese se queda pendiente y se sigue con los demás.
     /// Se usa insert y no upsert: upsert necesita leer la tabla y la app solo tiene permiso de insertar.
     static func upload(in context: ModelContext) async {
-        // Los tests de UI no suben nada para no ensuciar la base de datos.
-        guard !ProcessInfo.processInfo.arguments.contains("-uiTesting"), !isUploading else { return }
+        // La build pública y los tests de UI no suben nada.
+        guard StudyConfig.usesDatabase, !ProcessInfo.processInfo.arguments.contains("-uiTesting"),
+              !isUploading else { return }
         // Sin consentimiento no se sube ni se registra nada.
         guard ConsentContent.isAccepted else { return }
         isUploading = true

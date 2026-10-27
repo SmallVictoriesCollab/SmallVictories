@@ -6,10 +6,13 @@
 import SwiftUI
 import UIKit
 
-/// Configuración del alumno: su identificador anónimo y un correo al investigador para dejar de participar.
-/// Los datos los borra el investigador en Supabase con ese identificador; la app no puede borrar.
+/// Configuración del alumno: el idioma y su identificador anónimo. En la build del estudio también un correo al
+/// investigador para dejar de participar: los datos los borra él en Supabase con ese identificador.
+/// En la build pública no se sube nada, así que no hay nada que borrar.
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
+    /// nil = el idioma del teléfono.
+    @State private var language = AppLanguage.choice()
 
     private let participantID = ParticipantID.current.uuidString
 
@@ -29,6 +32,18 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
+                    Picker("Idioma", selection: $language) {
+                        Text("Idioma del teléfono").tag(AppLanguage?.none)
+                        ForEach(AppLanguage.allCases) { language in
+                            Text(verbatim: language.name).tag(Optional(language))
+                        }
+                    }
+                    .accessibilityIdentifier("settings.language")
+                } footer: {
+                    Text("Cambia la interfaz y los ejercicios. Se aplica la próxima vez que abras la app.")
+                }
+
+                Section {
                     Text(participantID)
                         .font(.callout.monospaced())
                         .textSelection(.enabled)
@@ -39,21 +54,28 @@ struct SettingsView: View {
                 } header: {
                     Text("Tu identificador")
                 } footer: {
-                    Text("Es anónimo: no está unido a tu nombre. Con él se encuentran tus datos si pides que se borren.")
+                    if StudyConfig.usesDatabase {
+                        Text("Es anónimo: no está unido a tu nombre. Con él se encuentran tus datos si pides que se borren.")
+                    }
                 }
 
-                Section {
-                    if let mailLink {
-                        Link(destination: mailLink) {
-                            Label("Escribir al investigador", systemImage: "envelope")
+                if StudyConfig.usesDatabase {
+                    Section {
+                        if let mailLink {
+                            Link(destination: mailLink) {
+                                Label("Escribir al investigador", systemImage: "envelope")
+                            }
+                            .accessibilityIdentifier("settings.mail")
                         }
-                        .accessibilityIdentifier("settings.mail")
+                    } header: {
+                        Text("Dejar de participar")
+                    } footer: {
+                        Text("Escríbele al investigador (\(ConsentContent.contact)) con tu identificador y él borrará tu cuenta y todos tus datos.")
                     }
-                } header: {
-                    Text("Dejar de participar")
-                } footer: {
-                    Text("Escríbele al investigador (\(ConsentContent.contact)) con tu identificador y él borrará tu cuenta y todos tus datos.")
                 }
+            }
+            .onChange(of: language) {
+                AppLanguage.choose(language)
             }
             .navigationTitle("Configuración")
             .navigationBarTitleDisplayMode(.inline)

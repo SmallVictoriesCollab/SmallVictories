@@ -10,8 +10,9 @@ struct RootView: View {
     @AppStorage(ConsentContent.versionKey) private var consentVersion = 0
 
     var body: some View {
-        // Sin consentimiento (o si cambió su versión) no se entra a la app.
-        if consentVersion >= ConsentContent.version {
+        // En la build del estudio no se entra sin consentimiento (o si cambió su versión).
+        // La build pública no lo pide: nada sale del teléfono.
+        if !StudyConfig.usesDatabase || consentVersion >= ConsentContent.version {
             studyApp
         } else {
             ConsentView()

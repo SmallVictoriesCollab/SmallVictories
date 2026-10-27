@@ -5,7 +5,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Correct! 🎉"
           }
         }
@@ -15,7 +15,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Boss defeated! 🏆 %@"
           }
         }
@@ -25,7 +25,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Time's up! ⏱"
           }
         }
@@ -35,7 +35,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Reset All Statistics?"
           }
         }
@@ -45,7 +45,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "%1$@ · %2$@ · %3$@"
           }
         },
@@ -61,7 +61,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "%lld"
           }
         }
@@ -112,7 +112,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "+%lld"
           }
         }
@@ -122,7 +122,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "+%lld%% permanent time"
           }
         }
@@ -132,7 +132,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "+%lld s"
           }
         }
@@ -142,7 +142,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "+1 AI prompt in this topic"
           }
         }
@@ -152,7 +152,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "+1 permanent AI prompt"
           }
         }
@@ -162,7 +162,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "+1 life in this topic"
           }
         }
@@ -172,7 +172,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "+1 permanent life"
           }
         }
@@ -182,7 +182,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "+30 s in this topic"
           }
         }
@@ -192,7 +192,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "🏆"
           }
         }
@@ -232,8 +232,18 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "I agree to participate"
+          }
+        }
+      }
+    },
+    "Activada" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enabled"
           }
         }
       }
@@ -242,7 +252,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Before you begin"
           }
         }
@@ -262,7 +272,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Apple Intelligence is turned off. Turn it on in Settings > Apple Intelligence & Siri (on the simulator: in your Mac's Settings)."
           }
         }
@@ -272,7 +282,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Apple Intelligence isn't available: %@"
           }
         }
@@ -308,11 +318,21 @@
         }
       }
     },
-    "Bienvenido a SmallVictories" : {
+    "Base de datos" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
+            "value" : "Database"
+          }
+        }
+      }
+    },
+    "Bienvenido a SmallVictories" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "Welcome to SmallVictories"
           }
         }
@@ -332,7 +352,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Clears progress for all topics and all bonuses on this phone, in both modes. Anything already uploaded to Supabase is not deleted."
           }
         }
@@ -350,10 +370,11 @@
       }
     },
     "Build" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Build"
           }
         }
@@ -435,7 +456,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Settings"
           }
         }
@@ -445,7 +466,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Contact"
           }
         }
@@ -455,7 +476,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Copy ID"
           }
         }
@@ -465,7 +486,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Stop participating"
           }
         }
@@ -489,6 +510,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Defeat 💀 Practice the medium exercises to earn more help."
+          }
+        }
+      }
+    },
+    "Desactivada (build pública)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Disabled (public build)"
           }
         }
       }
@@ -539,7 +570,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Docs"
           }
         }
@@ -580,7 +611,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Exercise"
           }
         }
@@ -590,8 +621,8 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "The ID is the one for their account in Supabase (User). If someone asks to withdraw, look it up here and delete their rows. Before closing a phase, check that no attempts are left unuploaded."
+            "state" : "translated",
+            "value" : "The ID is the one for their account in Supabase (User). If someone asks to withdraw, look it up here and delete their rows. Before closing a phase, check that there are no attempts left to upload."
           }
         }
       }
@@ -600,7 +631,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "The Apple Intelligence model is still downloading. Wait a few minutes and try again."
           }
         }
@@ -621,7 +652,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Start"
           }
         }
@@ -641,7 +672,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Take on the hard ones"
           }
         }
@@ -651,7 +682,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "It's anonymous: it isn't linked to your name. It's how your data can be found if you ask for it to be deleted."
           }
         }
@@ -661,7 +692,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "It's voluntary"
           }
         }
@@ -671,8 +702,8 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Write to the researcher (%@) with your ID and they will delete your account and all your data."
+            "state" : "translated",
+            "value" : "Email the researcher (%@) with your ID and they'll delete your account and all your data."
           }
         }
       }
@@ -681,23 +712,37 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Email the researcher"
           }
         }
       }
     },
     "Esta build no tiene fecha para la fase B: el modo solo cambia desde aquí." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This build has no date set for phase B: the mode can only be changed from here."
+          }
+        }
+      }
     },
     "Esta build pasa sola a B el %@, una sola vez; después lo puedes cambiar aquí." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This build switches to B on its own on %@, one time only; after that you can change it here."
+          }
+        }
+      }
     },
     "Este dispositivo no es compatible con Apple Intelligence." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "This device isn't compatible with Apple Intelligence."
           }
         }
@@ -728,7 +773,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Easy"
           }
         }
@@ -749,7 +794,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "ID"
           }
         }
@@ -759,7 +804,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Incorrect"
           }
         }
@@ -779,7 +824,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Attempts not uploaded"
           }
         }
@@ -839,7 +884,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Go to topics"
           }
         }
@@ -849,7 +894,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Boss %1$lld/%2$lld"
           }
         },
@@ -875,7 +920,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "The AI is thinking… (time frozen ⏸)"
           }
         }
@@ -885,7 +930,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "The AI couldn't create a valid exercise."
           }
         }
@@ -895,7 +940,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "The AI took too long to create the exercise."
           }
         }
@@ -905,7 +950,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "I have read and understood the information"
           }
         }
@@ -935,7 +980,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "My Bonuses"
           }
         }
@@ -955,7 +1000,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Time multiplier"
           }
         }
@@ -965,7 +1010,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "I don't agree"
           }
         }
@@ -975,17 +1020,18 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "No problem"
           }
         }
       }
     },
     "No participantes" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Non-participants"
           }
         }
@@ -995,7 +1041,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Topic %@ not found"
           }
         }
@@ -1005,7 +1051,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Skip"
           }
         }
@@ -1015,7 +1061,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Another exercise"
           }
         }
@@ -1025,7 +1071,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "What it's used for"
           }
         }
@@ -1035,17 +1081,18 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Participant"
           }
         }
       }
     },
     "Participantes" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Participants"
           }
         }
@@ -1055,8 +1102,8 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Participating doesn't affect your grades. You can stop participating whenever you want: email the researcher (%@) with your identifier, which you can find in Settings, and they will delete all your data."
+            "state" : "translated",
+            "value" : "Participating doesn't affect your grades. You can stop participating whenever you want: email the researcher (%@) with your ID, which you can find in Settings, and they'll delete all your data."
           }
         }
       }
@@ -1065,7 +1112,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Permanent"
           }
         }
@@ -1075,7 +1122,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Power-up: %@"
           }
         }
@@ -1106,7 +1153,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Ask the AI…"
           }
         }
@@ -1116,7 +1163,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Ask (%lld)"
           }
         }
@@ -1126,7 +1173,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "AI prompts"
           }
         }
@@ -1136,7 +1183,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "What data is saved"
           }
         }
@@ -1146,7 +1193,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "What you'll do"
           }
         }
@@ -1156,7 +1203,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "What isn't saved"
           }
         }
@@ -1166,8 +1213,8 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "I want to stop participating in the study. My identifier is: %@"
+            "state" : "translated",
+            "value" : "I want to stop participating in the study. My ID is: %@"
           }
         }
       }
@@ -1176,7 +1223,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Retry"
           }
         }
@@ -1186,7 +1233,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Reset"
           }
         }
@@ -1196,7 +1243,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Reset Statistics"
           }
         }
@@ -1233,7 +1280,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Check out what you've earned in “My Bonuses”. It's not about going fast, but about understanding each step."
           }
         }
@@ -1243,7 +1290,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Exit"
           }
         }
@@ -1316,7 +1363,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Completed challenges, defeated bosses, and all bonuses will be lost. This can’t be undone."
           }
         }
@@ -1326,7 +1373,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "If you're struggling, you can practice with the easy exercises to understand the material and unlock any help you may be missing."
           }
         }
@@ -1346,7 +1393,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Next"
           }
         }
@@ -1387,7 +1434,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "No bonuses"
           }
         }
@@ -1408,7 +1455,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Without your consent you can't use the study app, and none of your data is recorded. If you change your mind, read the information again."
           }
         }
@@ -1418,7 +1465,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "SmallVictories"
           }
         }
@@ -1428,7 +1475,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "SmallVictories is part of a research study. Read how it works and decide whether you want to take part."
           }
         }
@@ -1438,7 +1485,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "SmallVictories: withdraw from the study"
           }
         }
@@ -1448,7 +1495,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Only for this research. They're stored on a protected server that only the researcher can access, and results are published in aggregate, never individually."
           }
         }
@@ -1468,7 +1515,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Rack up small victories"
           }
         }
@@ -1564,7 +1611,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Topics"
           }
         }
@@ -1584,8 +1631,8 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Temporary by topic"
+            "state" : "translated",
+            "value" : "Per topic (temporary)"
           }
         }
       }
@@ -1614,8 +1661,8 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Your identifier"
+            "state" : "translated",
+            "value" : "Your ID"
           }
         }
       }
@@ -1624,7 +1671,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Your name, email, location, or contacts. Nor the text of what you ask the AI: that's processed only on your phone."
           }
         }
@@ -1644,8 +1691,8 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "An anonymous identifier created by the app, and each attempt: which exercise you did, whether you got it right, how long it took, and whether you used hints, documentation, or questions to the AI."
+            "state" : "translated",
+            "value" : "An anonymous ID created by the app, and each attempt: which exercise you did, whether you got it right, how long it took, and whether you used hints, documentation, or questions to the AI."
           }
         }
       }
@@ -1654,7 +1701,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "You'll use the app for about three weeks to solve Swift exercises, and you'll answer a few short, anonymous questionnaires. You aren't being evaluated: the app is what's being studied."
           }
         }
@@ -1664,7 +1711,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Beat the boss"
           }
         }
@@ -1674,7 +1721,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Show hint"
           }
         }
@@ -1684,7 +1731,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "View tutorial"
           }
         }
@@ -1694,7 +1741,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Version %lld"
           }
         }
@@ -1704,7 +1751,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Extra lives"
           }
         }
@@ -1714,7 +1761,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Read again"
           }
         }
@@ -1724,8 +1771,38 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Back to topic"
+          }
+        }
+      }
+    },
+    "Cambia la interfaz y los ejercicios. Se aplica la próxima vez que abras la app." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes the interface and the exercises. It takes effect the next time you open the app."
+          }
+        }
+      }
+    },
+    "Idioma" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language"
+          }
+        }
+      }
+    },
+    "Idioma del teléfono" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phone language"
           }
         }
       }

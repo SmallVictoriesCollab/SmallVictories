@@ -53,7 +53,7 @@ struct ExcerciseView:View {
     @State private var promptsUsed = 0
 
     private static let baseLives = 1
-    private static let baseSeconds = 45
+    private static let baseSeconds = 90
     private static let basePrompts = 1
     /// Preguntas que hay que acertar en una misma ronda para superar un difícil.
     private static let bossQuestions = 3
@@ -650,6 +650,8 @@ struct ExcerciseView:View {
     private func record(_ result: AttemptResult) {
         guard let startedAt else { return }
         self.startedAt = nil
+        // En la build pública no se guarda: nunca se subiría.
+        guard StudyConfig.usesDatabase else { return }
         context.insert(PendingAttempt(
             mode: mode, topicId: topicId, prompt: prompt, difficulty: difficulty, result: result,
             livesLeft: isHard ? livesLeft : nil, hintUsed: showHint, docsOpened: docsOpened,

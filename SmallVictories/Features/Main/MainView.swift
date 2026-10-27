@@ -42,6 +42,7 @@ struct MainView: View {
         }
         .background(Color(.systemGroupedBackground))
         .toolbar {
+            // Configuración está en las dos builds: el idioma y el ID valen siempre.
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Configuración", systemImage: "gearshape") { showSettings = true }
                     .accessibilityIdentifier("home.settings")

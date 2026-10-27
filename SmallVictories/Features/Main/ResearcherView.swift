@@ -23,8 +23,8 @@ struct ResearcherView: View {
         NavigationStack {
             Form {
                 Section {
-                    LabeledContent("Build") {
-                        Text(StudyConfig.isParticipantBuild ? "Participantes" : "No participantes")
+                    LabeledContent("Base de datos") {
+                        Text(StudyConfig.usesDatabase ? "Activada" : "Desactivada (build pública)")
                     }
                     LabeledContent("ID") {
                         Text(ParticipantID.current.uuidString)

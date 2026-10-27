@@ -29,6 +29,28 @@ struct GeneratedExercise {
     var explanation: String
 }
 
+/// GeneratedExercise con las guías en inglés: si la guía pidiera «en español», la IA respondería en español.
+@Generable
+struct GeneratedExerciseEnglish {
+    @Guide(description: "Only the question statement in English, clear and short. Do NOT include the options or letters like A) or B), and don't write code here")
+    var question: String
+
+    @Guide(description: "Swift code snippet related to the question. Empty string if it isn't needed")
+    var codeSnippet: String
+
+    @Guide(description: "The full text of the only correct answer, with no letter or number in front. Never write just a letter like 'C'")
+    var correctAnswer: String
+
+    @Guide(description: "Full texts of clearly wrong but believable answers, with no letter or number in front, different from each other and from the correct one", .count(3))
+    var wrongAnswers: [String]
+
+    @Guide(description: "Short hint that helps without revealing the answer")
+    var hint: String
+
+    @Guide(description: "Explanation of why the correct answer is correct")
+    var explanation: String
+}
+
 /// Ejercicio listo para mostrar: la IA no decide la posición de la correcta,
 /// las opciones se mezclan aquí una sola vez para evitar el sesgo de posición.
 struct Exercise {
@@ -76,6 +98,12 @@ struct Exercise {
     var wrongAnswers: [String] { options.indices.filter { $0 != correctOptionIndex }.map { options[$0] } }
 
     init(_ generated: GeneratedExercise) {
+        self.init(question: generated.question, codeSnippet: generated.codeSnippet,
+                  correctAnswer: generated.correctAnswer, wrongAnswers: generated.wrongAnswers,
+                  hint: generated.hint, explanation: generated.explanation)
+    }
+
+    init(_ generated: GeneratedExerciseEnglish) {
         self.init(question: generated.question, codeSnippet: generated.codeSnippet,
                   correctAnswer: generated.correctAnswer, wrongAnswers: generated.wrongAnswers,
                   hint: generated.hint, explanation: generated.explanation)
@@ -143,6 +171,8 @@ enum ExerciseGeneratorError: LocalizedError {
 /// Genera los ejercicios y responde las dudas del alumno en los jefes.
 struct ExerciseGenerator {
     var index: VectorIndex = .shared
+    /// Idioma de las instrucciones y de lo que responde la IA: el mismo de los JSON cargados.
+    var language: AppLanguage = .current
 
     func generate(topic: TopicModels, prompt: String) async throws -> Exercise {
         #if DEBUG
@@ -160,7 +190,7 @@ struct ExerciseGenerator {
 
         // 1. Retrieval: el fragmento de introducción del ejercicio (docChunk) va primero,
         // así la pregunta trata de lo mismo que la tarjeta "Introducción" de los fáciles.
-        var sources = index.search(prompt, topicId: topic.id, topK: 3)
+        var sources = index.search(subject(of: prompt, in: topic), topicId: topic.id, topK: 3)
         if let intro = bankExercise?.docChunk.flatMap(index.chunk(id:)) {
             sources = Array(([intro] + sources.filter { $0.id != intro.id }).prefix(3))
         }
@@ -174,21 +204,39 @@ struct ExerciseGenerator {
         let instructions = PromtSystemQuestion.instructions(for: bankExercise,
                                                             difficulty: topic.difficulty(of: prompt))
 
-        let request = """
+        let request = switch language {
+        case .spanish:
+            """
             CONTEXTO:
             \(context)
 
             TEMA: \(topic.title) — \(topic.descriptionTopic)
             Crea una variante NUEVA de: \(prompt)
             """
+        case .english:
+            """
+            CONTEXT:
+            \(context)
+
+            TOPIC: \(topic.title) — \(topic.descriptionTopic)
+            Create a NEW variant of: \(subject(of: prompt, in: topic))
+            """
+        }
 
         // 3. Generation: si el modelo devuelve un ejercicio mal formado o falla (p. ej. se cicló
         // y llegó al tope de tokens), se reintenta con una sesión nueva.
         func attempt() async throws -> Exercise {
             let session = LanguageModelSession(instructions: instructions)
-            let response = try await session.respond(to: request, generating: GeneratedExercise.self,
-                                                     options: Self.options)
-            return Exercise(response.content)
+            switch language {
+            case .spanish:
+                let response = try await session.respond(to: request, generating: GeneratedExercise.self,
+                                                         options: Self.options)
+                return Exercise(response.content)
+            case .english:
+                let response = try await session.respond(to: request, generating: GeneratedExerciseEnglish.self,
+                                                         options: Self.options)
+                return Exercise(response.content)
+            }
         }
 
         var lastError: (any Error)?
@@ -206,6 +254,16 @@ struct ExerciseGenerator {
             }
         }
         throw lastError ?? ExerciseGeneratorError.invalidExercise
+    }
+
+    /// El ejercicio, como se le nombra a la IA y al buscador. En español es el prompt (el `title`, aunque revele
+    /// la respuesta: a la IA le sirve). En inglés `title` sigue en español porque es la clave del progreso,
+    /// así que se usa el `displayTitle` en inglés.
+    private func subject(of prompt: String, in topic: TopicModels) -> String {
+        switch language {
+        case .spanish: prompt
+        case .english: TopicStore.displayTitle(topicId: topic.id, prompt: prompt)
+        }
     }
 
     private static let maxAttempts = 3
@@ -246,14 +304,27 @@ struct ExerciseGenerator {
             .map(\.text)
             .joined(separator: "\n---\n")
 
-        let session = LanguageModelSession(instructions: """
+        let instructions = switch language {
+        case .spanish:
+            """
             Eres un tutor de Swift para principiantes que habla español.
             El alumno está resolviendo un ejercicio y te hace una pregunta.
             Responde en 2 o 3 frases usando el CONTEXTO para que razone por sí mismo.
             NUNCA digas cuál opción es la correcta ni cuál es incorrecta.
-            """)
+            """
+        case .english:
+            """
+            You are a Swift tutor for beginners who speaks English.
+            The student is solving an exercise and asks you a question.
+            Answer in 2 or 3 sentences using the CONTEXT so they can reason it out on their own.
+            NEVER say which option is correct or which one is wrong.
+            """
+        }
+        let session = LanguageModelSession(instructions: instructions)
 
-        let request = """
+        let request = switch language {
+        case .spanish:
+            """
             CONTEXTO:
             \(context)
 
@@ -263,6 +334,18 @@ struct ExerciseGenerator {
 
             PREGUNTA DEL ALUMNO: \(doubt)
             """
+        case .english:
+            """
+            CONTEXT:
+            \(context)
+
+            EXERCISE: \(exercise.question)
+            \(exercise.codeSnippet)
+            OPTIONS: \(exercise.options.joined(separator: " | "))
+
+            STUDENT'S QUESTION: \(doubt)
+            """
+        }
 
         return try await session.respond(to: request).content
     }

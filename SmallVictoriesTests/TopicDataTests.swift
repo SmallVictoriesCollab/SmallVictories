@@ -138,13 +138,15 @@ struct TopicDataTests {
     }
 
     /// El alumno ve `displayTitle` cuando existe; si no, el título del ejercicio con mayúscula inicial.
-    @Test func displayTitleReplacesTheTitleOnlyWhenItExists() throws {
-        let withDisplay = try #require(TopicStore.bank.flatMap(\.exercises).first { $0.displayTitle != nil })
-        let topicId = try #require(TopicStore.bank.first { $0.exercises.contains { $0.id == withDisplay.id } }?.id)
-        #expect(TopicStore.displayTitle(topicId: topicId, prompt: withDisplay.title) == withDisplay.displayTitle)
-
-        #expect(TopicStore.displayTitle(topicId: "constantes", prompt: "let vs var: cuál se puede cambiar")
-                == "Let vs var: cuál se puede cambiar")
+    /// Vale para los dos idiomas: en inglés todos los ejercicios tienen displayTitle.
+    @Test func displayTitleReplacesTheTitleOnlyWhenItExists() {
+        for topic in TopicStore.bank {
+            for exercise in topic.exercises {
+                #expect(TopicStore.displayTitle(topicId: topic.id, prompt: exercise.title)
+                        == exercise.displayTitle ?? exercise.title.sentenceCased, "\(exercise.id)")
+            }
+        }
+        #expect("let vs var: cuál se puede cambiar".sentenceCased == "Let vs var: cuál se puede cambiar")
     }
 
     @Test func displayTitlesAreNotEmptyAndDifferFromTheTitle() {

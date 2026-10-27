@@ -2,8 +2,8 @@
 //  SettingsUITests.swift
 //  SmallVictoriesUITests
 //
-//  Configuración del alumno: ve su identificador y puede escribir al investigador.
-//  No hay botón para borrar: los datos los borra el investigador.
+//  Configuración del alumno: elige el idioma y ve su identificador. En la build del estudio
+//  (StudyConfig.usesDatabase) también puede escribir al investigador; no hay botón para borrar.
 //
 
 import XCTest
@@ -28,8 +28,8 @@ final class SettingsUITests: XCTestCase {
         let id = app.staticTexts["settings.id"]
         XCTAssertTrue(id.waitForExistence(timeout: 5))
         XCTAssertNotNil(UUID(uuidString: id.label), "Debe mostrar el UUID del teléfono")
-        XCTAssertTrue(app.buttons["settings.mail"].exists || app.links["settings.mail"].exists)
         XCTAssertFalse(app.buttons["settings.delete"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["settings.language"].exists, "Debe poder elegir el idioma")
 
         app.buttons["Listo"].tap()
         XCTAssertTrue(app.buttons["Ir a los temas"].waitForExistence(timeout: 5))

@@ -23,26 +23,24 @@ enum ParticipantID {
 }
 
 /// Fila de la tabla `User`. `created_at` lo pone Supabase (sirve como fecha del consentimiento).
+/// Solo las builds del estudio llegan aquí (StudyConfig.usesDatabase), así que todo usuario es participante.
 private struct RemoteUser: Encodable {
     let id: UUID
-    let isParticipant: Bool
 
     enum CodingKeys: String, CodingKey {
         case id = "Id_user_from_ios"
-        case isParticipant = "is_participant"
     }
 }
 
 enum UserSync {
-    /// Crea la cuenta en Supabase, marcada como participante o no según la build (StudyConfig).
-    /// Si ya existía, Supabase responde "duplicado" y se da por bueno.
+    /// Crea la cuenta en Supabase. Si ya existía, Supabase responde "duplicado" y se da por bueno.
     /// insert con `returning: .minimal` solo necesita permiso de insertar (upsert necesitaría leer la tabla).
-    /// Devuelve false si no se pudo (p. ej. sin red).
+    /// Devuelve false si no se pudo (p. ej. sin red) o si la build no usa la base de datos.
     @discardableResult
     static func register() async -> Bool {
-        // Los tests de UI no suben nada para no ensuciar la base de datos.
-        guard !ProcessInfo.processInfo.arguments.contains("-uiTesting") else { return false }
-        let user = RemoteUser(id: ParticipantID.current, isParticipant: StudyConfig.isParticipantBuild)
+        // La build pública y los tests de UI no suben nada.
+        guard StudyConfig.usesDatabase, !ProcessInfo.processInfo.arguments.contains("-uiTesting") else { return false }
+        let user = RemoteUser(id: ParticipantID.current)
         do {
             try await client.from("User")
                 .insert(user, returning: .minimal)

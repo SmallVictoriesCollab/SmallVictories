@@ -1,0 +1,247 @@
+[
+  {
+    "id": "constantes-01",
+    "topicId": "constantes",
+    "text": "In Swift you store data with let or var. let declares a constant: once it has a value, it can't be changed. var declares a variable, which can be changed. Example: let name = \"Ana\" can't be reassigned, but with var lives = 3 you can later write lives = 2. If you try to change a constant, the code doesn't compile. Using let by default is recommended, and var only when the value is going to change."
+  },
+  {
+    "id": "constantes-02",
+    "topicId": "constantes",
+    "text": "Every value in Swift has a type. The most common ones are Int (whole numbers, like 3), Double (numbers with decimals, like 3.5), String (text in double quotes, like \"Hello\"), and Bool (true or false). Swift infers the type from the value: let age = 19 is Int, let price = 3.5 is Double, and let greeting = \"Hello\" is String. You can also write the type: let height: Double = 1.75. A variable can't later hold a value of another type."
+  },
+  {
+    "id": "constantes-03",
+    "topicId": "constantes",
+    "text": "To put the value of a constant or variable inside some text you use interpolation: \\(name) inside the quotes. Example: let name = \"Luis\"; let age = 19; print(\"Hi, \\(name). You are \\(age) years old.\") prints Hi, Luis. You are 19 years old. Inside \\( ) you can also write operations, like \\(age + 1)."
+  },
+  {
+    "id": "constantes-04",
+    "topicId": "constantes",
+    "text": "The arithmetic operators are +, -, *, /, and %. With Int, division with / drops the decimals: 14 / 4 is 3. The % operator gives the remainder of the division: 14 % 4 is 2. Compound operators change a variable using its own value: x += 3 is the same as x = x + 3, and there are also -=, *=, and /=. They only work with var, because they change the value."
+  },
+  {
+    "id": "constantes-05",
+    "topicId": "constantes",
+    "text": "Swift doesn't mix Int and Double automatically: if apples is Int and price is Double, apples * price doesn't compile. You have to convert one of them, for example Double(apples) * price. When you convert a Double to Int with Int(3.9), the decimals are dropped and you get 3."
+  },
+  {
+    "id": "while-01",
+    "topicId": "ciclos",
+    "text": "The while loop repeats a block of code as long as a condition is true. The condition is evaluated BEFORE each pass, so if it's false from the start, the block doesn't run even once. Syntax: while condition { statements }. Example: var i = 1; while i <= 3 { print(i); i += 1 } prints 1, 2, and 3."
+  },
+  {
+    "id": "while-02",
+    "topicId": "ciclos",
+    "text": "To count with while you need three things: a starting variable (var counter = 1), a condition (counter <= 10), and an update inside the loop (counter += 1). If you forget the update, the condition never changes and you get an infinite loop."
+  },
+  {
+    "id": "while-03",
+    "topicId": "ciclos",
+    "text": "repeat-while is the version of while that evaluates the condition AFTER running the block, so it always runs at least once. Syntax: repeat { statements } while condition. Example: var n = 10; repeat { print(n) } while n < 5 prints 10 once even though the condition is false."
+  },
+  {
+    "id": "while-04",
+    "topicId": "ciclos",
+    "text": "break ends the loop immediately and continues with the code after the loop. continue skips the rest of the current pass and goes back to evaluating the condition. When you use continue in a while loop, make sure to update the variable before the continue so you don't create an infinite loop."
+  },
+  {
+    "id": "while-05",
+    "topicId": "ciclos",
+    "text": "Searching for a value with while: var index = 0; var found = false; while index < numbers.count { if numbers[index] == target { found = true; break }; index += 1 }. Conditions can be nested with an if inside the while and combined with && and ||."
+  },
+  {
+    "id": "for-in-01",
+    "topicId": "ciclos",
+    "text": "The for-in loop goes through each element of a sequence: ranges, arrays, dictionaries, or strings. Syntax: for element in sequence { statements }. You don't need to create or update a counter by hand."
+  },
+  {
+    "id": "for-in-02",
+    "topicId": "ciclos",
+    "text": "Ranges in Swift: 1...5 is a closed range that includes 5 (1, 2, 3, 4, 5). 1..<5 is a half-open range that does NOT include 5 (1, 2, 3, 4). Example: for number in 1...5 { print(number) }. If you don't need the value, use an underscore: for _ in 1...3 { print(\"Hello\") }."
+  },
+  {
+    "id": "for-in-03",
+    "topicId": "ciclos",
+    "text": "Looping over an array: let names = [\"Ana\", \"Luis\", \"Sofia\"]; for name in names { print(\"Hi, \\(name)\") }. If you also need the position, use enumerated(): for (index, name) in names.enumerated() { print(index, name) }."
+  },
+  {
+    "id": "for-in-04",
+    "topicId": "ciclos",
+    "text": "To filter inside a for-in loop, use if or the where clause. Adding up only the even numbers: var sum = 0; for n in numbers where n % 2 == 0 { sum += n }. The % operator returns the remainder of a division; a number is even if n % 2 == 0."
+  },
+  {
+    "id": "if-else-01",
+    "topicId": "condicionales",
+    "text": "The if statement runs a block only if its condition is true. The condition must be of type Bool; it doesn't need parentheses, but the braces are required. Syntax: if condition { statements }. Example: let age = 20; if age >= 18 { print(\"Adult\") } prints \"Adult\"."
+  },
+  {
+    "id": "if-else-02",
+    "topicId": "condicionales",
+    "text": "else runs a block when the if condition is false, so exactly one of the two blocks always runs. Example: let temperature = 15; if temperature > 25 { print(\"It's hot\") } else { print(\"It's not hot\") } prints \"It's not hot\"."
+  },
+  {
+    "id": "if-else-03",
+    "topicId": "condicionales",
+    "text": "Comparison operators in Swift: == (equal), != (not equal), > (greater than), < (less than), >= (greater than or equal), and <= (less than or equal). They all return a Bool. Careful: = assigns a value and == compares; writing if x = 5 is a compile error in Swift."
+  },
+  {
+    "id": "if-else-04",
+    "topicId": "condicionales",
+    "text": "else if checks several conditions in order. Swift evaluates them from top to bottom and runs only the first block whose condition is true; the rest are ignored. Example: if grade >= 90 { print(\"A\") } else if grade >= 80 { print(\"B\") } else { print(\"C\") }. That's why order matters: if the condition grade >= 80 came first, a grade of 95 would print \"B\"."
+  },
+  {
+    "id": "if-else-05",
+    "topicId": "condicionales",
+    "text": "Logical operators: && (and) is true only if both conditions are; || (or) is true if at least one is; ! (not) flips a Bool. Example: if age >= 18 && hasPermission { print(\"Can enter\") }. You can also put an if inside another one (a nested if), although with && it's usually easier to read."
+  },
+  {
+    "id": "switch-01",
+    "topicId": "condicionales",
+    "text": "switch compares a value against several cases and runs the first one that matches. Syntax: switch value { case option1: statements case option2: statements default: statements }. Example: let day = 2; switch day { case 1: print(\"Monday\") case 2: print(\"Tuesday\") default: print(\"Another day\") } prints \"Tuesday\"."
+  },
+  {
+    "id": "switch-02",
+    "topicId": "condicionales",
+    "text": "In Swift, switch must be exhaustive: it has to cover every possible value. With Int or String it's impossible to list them all, so you add default at the end; if it's missing, the code doesn't compile. Unlike other languages, Swift doesn't need break: when a case finishes, the switch ends by itself and doesn't fall through to the next case."
+  },
+  {
+    "id": "switch-03",
+    "topicId": "condicionales",
+    "text": "A case can group several values separated by commas. Example: switch letter { case \"a\", \"e\", \"i\", \"o\", \"u\": print(\"Vowel\") default: print(\"Consonant\") }. Every case must have at least one statement; an empty case is a compile error."
+  },
+  {
+    "id": "switch-04",
+    "topicId": "condicionales",
+    "text": "switch accepts ranges in its cases. Example: let temperature = 28; switch temperature { case ..<0: print(\"Freezing\") case 0...15: print(\"Cold\") case 16...25: print(\"Mild\") default: print(\"Hot\") } prints \"Hot\". 0...15 includes 15, and ..<0 stands for all values less than 0."
+  },
+  {
+    "id": "colecciones-01",
+    "topicId": "colecciones",
+    "text": "An Array stores several values of the same type, in order. It's written in square brackets, separated by commas: let fruits = [\"apple\", \"pear\", \"grape\"]. Each element has a position called an index, and the first one is 0, not 1: fruits[0] is \"apple\" and fruits[2] is \"grape\". An array of text is of type [String], and one of whole numbers is [Int]."
+  },
+  {
+    "id": "colecciones-02",
+    "topicId": "colecciones",
+    "text": "To change an array, it has to be declared with var. append adds an element to the end: tasks.append(\"read\"). count tells you how many elements it has, and isEmpty tells you whether it's empty. remove(at: 0) removes the element at index 0, and the ones after it move up one place. Example: with var list = [\"a\", \"b\"], after list.append(\"c\") list.count is 3."
+  },
+  {
+    "id": "colecciones-03",
+    "topicId": "colecciones",
+    "text": "With for-in you go through an array element by element: for price in prices { total += price } adds up all the prices. Valid indices go from 0 to count - 1. Asking for an index outside that range, like list[list.count], does compile, but when it runs the program stops with the error Index out of range. Watch out: after append or remove, the indices change."
+  },
+  {
+    "id": "colecciones-04",
+    "topicId": "colecciones",
+    "text": "A Dictionary stores key: value pairs, in no particular order: let prices = [\"coffee\": 30, \"tea\": 25]. You read it with the key: prices[\"coffee\"] returns an optional (Int?), because the key might not exist; prices[\"juice\"] is nil. Assigning with a new key adds the pair, and with one that already exists it replaces the value: prices[\"tea\"] = 28. With prices[\"juice\", default: 0] you get 0 instead of nil, which is useful for counting: tally[vote, default: 0] += 1."
+  },
+  {
+    "id": "colecciones-05",
+    "topicId": "colecciones",
+    "text": "A Set stores values with no order and no repeats. You declare it by giving the type: var colors: Set = [\"red\", \"blue\"]. insert adds a value; if it was already there, the Set doesn't change. contains tells you whether a value is in it: colors.contains(\"red\") is true. Since it has no order, you can't read it by index. It's useful for removing repeats: Set([1, 2, 2, 3]).count is 3."
+  },
+  {
+    "id": "opcionales-01",
+    "topicId": "opcionales",
+    "text": "An optional is a value that may or may not exist. It's marked with ? after the type: var age: Int? can hold a number or nil, which means “there's no value”. A regular Int can never be nil: var x: Int = nil doesn't compile. Example: var nickname: String? = nil and later nickname = \"Joe\". To find out whether there's a value you can compare: nickname == nil is true when there's no value."
+  },
+  {
+    "id": "opcionales-02",
+    "topicId": "opcionales",
+    "text": "The ?? operator gives a default value when the optional is nil: let name = nickname ?? \"Guest\". If nickname has a value, that one is used; if it's nil, \"Guest\" is used. The result is no longer optional; it's a regular String. If you print an optional without unwrapping it, it shows up as Optional(\"Joe\"), so it's a good idea to use ?? or if let before showing it."
+  },
+  {
+    "id": "opcionales-03",
+    "topicId": "opcionales",
+    "text": "if let unwraps an optional: if let name = pet { print(name) } else { print(\"No pet\") }. If pet has a value, name receives it without the ? and the first block runs; if it's nil, the else runs. There's also the short form if let pet { ... }, which uses the same name inside the block."
+  },
+  {
+    "id": "opcionales-04",
+    "topicId": "opcionales",
+    "text": "guard let checks at the start and leaves if there's no value: guard let name = entry else { continue }. The else is required to leave with return, continue, or break. After the guard, name is used without ? in the rest of the code. Inside a for loop, continue moves on to the next pass and break ends the loop. It's useful for leaving early instead of nesting many ifs."
+  },
+  {
+    "id": "opcionales-05",
+    "topicId": "opcionales",
+    "text": "Some operations return optionals because they can fail: Int(\"15\") returns 15, but Int(\"abc\") and Int(\"7.5\") return nil. Reading a dictionary does too: prices[\"juice\"] can be nil. The ! sign forces the value out: Int(\"15\")! is 15, but if the value is nil, ! stops the program when it runs. Only use ! if you're sure there's a value; otherwise, use if let, guard let, or ??."
+  },
+  {
+    "id": "funciones-01",
+    "topicId": "funciones",
+    "text": "A function groups code so you can reuse it. It's declared with func, a name, and its parameters in parentheses: func greet(name: String) { print(\"Hello, \\(name)\") }. Declaring it doesn't run it: the code runs every time you call it, for example greet(name: \"Ana\"). When you call it, you write the parameter's label, a colon, and the value."
+  },
+  {
+    "id": "funciones-02",
+    "topicId": "funciones",
+    "text": "A function can return a value. The type is given with -> after the parameters, and the value with return: func double(number: Int) -> Int { return number * 2 }. The result can be stored or used in an operation: with let x = double(number: 4) + 1, x is 9. As soon as return runs, the function ends."
+  },
+  {
+    "id": "funciones-03",
+    "topicId": "funciones",
+    "text": "Each parameter can have an external label, used when calling, and an internal name, used inside the function: func move(_ steps: Int, toward direction: String). The underscore _ removes the label, so you call it as move(3, toward: \"north\"). Inside the function you use steps and direction. If you write just one name, like in func greet(name: String), it works for both."
+  },
+  {
+    "id": "funciones-04",
+    "topicId": "funciones",
+    "text": "A parameter can have a default value, written with = in the declaration: func order(_ drink: String, size: String = \"medium\"). When you call it you can leave out that argument and the default value is used: order(\"Coffee\") uses \"medium\", and order(\"Tea\", size: \"large\") replaces it. Parameters without a default value always have to be passed."
+  },
+  {
+    "id": "funciones-05",
+    "topicId": "funciones",
+    "text": "A closure is a function without a name that's written in braces and passed as an argument. map applies the closure to each element and returns a new array of the same size: [1, 2, 3].map { $0 * 10 } gives [10, 20, 30]. filter keeps only the elements for which the closure returns true: [5, 12, 8].filter { $0 > 6 } gives [12, 8]. $0 is the current element, and the original array doesn't change."
+  },
+  {
+    "id": "funciones-06",
+    "topicId": "funciones",
+    "text": "reduce combines all the elements into a single value. It takes an initial value and a closure with two pieces of data: the accumulated value ($0) and the current element ($1). [4, 7, 2].reduce(0) { $0 + $1 } gives 13; with an initial value of 10 it would give 23. reduce(0, +) is the short way to add. They can be chained: numbers.filter { $0 % 2 == 0 }.map { $0 * 3 }.reduce(0, +) first filters, then transforms, and finally adds."
+  },
+  {
+    "id": "structs-clases-01",
+    "topicId": "structs-clases",
+    "text": "A struct creates your own type that groups related data into properties: struct Book { var title: String; var pages: Int }. Each property has var or let, a name, and a type, just like a variable. By convention, the type's name starts with a capital letter (Book) and the properties' names with a lowercase letter (title)."
+  },
+  {
+    "id": "structs-clases-02",
+    "topicId": "structs-clases",
+    "text": "To create an instance of a struct you use the initializer that Swift generates by itself, with one label per property: var book = Book(title: \"Dune\", pages: 600). Properties are read with a dot: book.title is \"Dune\". If the instance is var you can change them: book.pages = 650. If you declare it with let, none of its properties can be changed."
+  },
+  {
+    "id": "structs-clases-03",
+    "topicId": "structs-clases",
+    "text": "A method is a function inside a type. In a struct, a method that changes the struct's own properties is marked with mutating: mutating func increment() { value += 1 }. Without mutating it doesn't compile, because a struct's methods can't modify it by default. A mutating method can only be called on an instance declared with var."
+  },
+  {
+    "id": "structs-clases-04",
+    "topicId": "structs-clases",
+    "text": "A class also groups properties and methods, but Swift doesn't generate an init with its properties for it. If any property has no initial value, you have to write an init that gives all of them a value: class Player { var name: String; init(name: String) { self.name = name } }. self.name is the property and name is the parameter. A class's methods don't use mutating."
+  },
+  {
+    "id": "structs-clases-05",
+    "topicId": "structs-clases",
+    "text": "Structs are value types and classes are reference types. When you copy a struct (var b = a) you get an independent copy: changing b doesn't change a. When you copy a class (let a2 = a1) both point to the same object: changing a2.balance also changes a1.balance. That's why, with let, you can't change the properties of a struct, but you can change the var properties of a class."
+  },
+  {
+    "id": "enums-01",
+    "topicId": "enums",
+    "text": "An enum defines a type with a closed set of cases: enum Season { case spring, summer, fall, winter }. Cases are written with case, on one line separated by commas or one per line. A variable of that type can only be one of those cases: var today = Season.summer. That way Swift prevents invalid values, like misspelled text."
+  },
+  {
+    "id": "enums-02",
+    "topicId": "enums",
+    "text": "When Swift already knows the type, you can write just .case without the enum's name: var heading: Direction = .north and later heading = .south. It works because heading is already of type Direction. The same happens when comparing (if heading == .south) and in the cases of a switch. On the other hand, let h = .south doesn't compile: Swift doesn't know which enum it belongs to."
+  },
+  {
+    "id": "enums-03",
+    "topicId": "enums",
+    "text": "switch is the natural way to decide based on an enum: switch light { case .red: print(\"Stop\") case .yellow: print(\"Caution\") case .green: print(\"Go\") }. The switch must cover every case; if one is missing and there's no default, it doesn't compile. A case can group several: case .saturday, .sunday. In Swift you don't write break: when a case finishes, the switch ends."
+  },
+  {
+    "id": "enums-04",
+    "topicId": "enums",
+    "text": "An enum can have a raw value (rawValue) of type Int or String, given after the name: enum Planet: Int { case mercury = 1, venus, earth }. With Int, cases without a value take the next number: venus is 2 and earth is 3. With String, if you don't write a value, the rawValue is the case's name. You read it with .rawValue: Planet.earth.rawValue is 3."
+  },
+  {
+    "id": "enums-05",
+    "topicId": "enums",
+    "text": "A case can carry associated values, which change with each instance: enum Payment { case cash(Int); case card(installments: Int) }. You create one with let p = Payment.cash(200). To read the value you use a switch with let: case .cash(let amount): print(amount). An enum can also have computed properties that use switch self to return a different value for each case, for example the price of each size."
+  }
+]
