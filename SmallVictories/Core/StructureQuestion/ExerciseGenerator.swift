@@ -8,13 +8,15 @@
 import Foundation
 import FoundationModels
 
+/// El modelo escribe los campos en el orden en que están declarados: primero el código, luego la explicación
+/// paso a paso y hasta después la respuesta, así la correcta sale de lo que el código hace de verdad.
 @Generable
 struct GeneratedExercise {
-    @Guide(description: "Solo el enunciado de la pregunta en español, claro y corto. NO incluyas las opciones ni letras como A) o B), y no escribas código aquí")
-    var question: String
-
-    @Guide(description: "Fragmento de código Swift relacionado con la pregunta. Cadena vacía si no hace falta")
+    @Guide(description: "Fragmento de código Swift relacionado con la pregunta, en varias líneas. Cadena vacía si no hace falta")
     var codeSnippet: String
+
+    @Guide(description: "Explicación paso a paso de qué hace el código y qué resultado da; de aquí sale la respuesta correcta")
+    var explanation: String
 
     @Guide(description: "El texto completo de la única respuesta correcta, sin letra ni número delante. Nunca escribas solo una letra como 'C'")
     var correctAnswer: String
@@ -22,21 +24,21 @@ struct GeneratedExercise {
     @Guide(description: "Textos completos de respuestas claramente incorrectas pero creíbles, sin letra ni número delante, distintas entre sí y de la correcta", .count(3))
     var wrongAnswers: [String]
 
+    @Guide(description: "Solo el enunciado de la pregunta en español, claro y corto. NO incluyas las opciones ni letras como A) o B), y no escribas código aquí")
+    var question: String
+
     @Guide(description: "Pista breve que ayude sin revelar la respuesta")
     var hint: String
-
-    @Guide(description: "Explicación de por qué la respuesta correcta es correcta")
-    var explanation: String
 }
 
 /// GeneratedExercise con las guías en inglés: si la guía pidiera «en español», la IA respondería en español.
 @Generable
 struct GeneratedExerciseEnglish {
-    @Guide(description: "Only the question statement in English, clear and short. Do NOT include the options or letters like A) or B), and don't write code here")
-    var question: String
-
-    @Guide(description: "Swift code snippet related to the question. Empty string if it isn't needed")
+    @Guide(description: "Swift code snippet related to the question, on several lines. Empty string if it isn't needed")
     var codeSnippet: String
+
+    @Guide(description: "Step-by-step explanation of what the code does and what result it gives; the correct answer comes from here")
+    var explanation: String
 
     @Guide(description: "The full text of the only correct answer, with no letter or number in front. Never write just a letter like 'C'")
     var correctAnswer: String
@@ -44,11 +46,11 @@ struct GeneratedExerciseEnglish {
     @Guide(description: "Full texts of clearly wrong but believable answers, with no letter or number in front, different from each other and from the correct one", .count(3))
     var wrongAnswers: [String]
 
+    @Guide(description: "Only the question statement in English, clear and short. Do NOT include the options or letters like A) or B), and don't write code here")
+    var question: String
+
     @Guide(description: "Short hint that helps without revealing the answer")
     var hint: String
-
-    @Guide(description: "Explanation of why the correct answer is correct")
-    var explanation: String
 }
 
 /// Ejercicio listo para mostrar: la IA no decide la posición de la correcta,
@@ -89,6 +91,8 @@ struct Exercise {
             && !Self.listsOptions(question)
             && !question.contains("```")
             && question.count <= Self.maxQuestionLength
+            && !Self.hasUnclosedDelimiters(codeSnippet)
+            && !Self.asksOutputWithoutPrint(question, codeSnippet: codeSnippet)
     }
 
     private static let maxQuestionLength = 300
@@ -123,6 +127,22 @@ struct Exercise {
     /// Detecta enunciados que listan las opciones, como "… A) while … B) repeat …".
     private static func listsOptions(_ question: String) -> Bool {
         question.matches(of: /\b[A-D]\)/).count >= 2
+    }
+
+    /// Código cortado, como "let precios = [": falta cerrar algún paréntesis, corchete, llave o comilla.
+    private static func hasUnclosedDelimiters(_ code: String) -> Bool {
+        let pairs: [(Character, Character)] = [("(", ")"), ("[", "]"), ("{", "}")]
+        let unbalanced = pairs.contains { open, close in
+            code.filter { $0 == open }.count != code.filter { $0 == close }.count
+        }
+        return unbalanced || code.filter { $0 == "\"" }.count % 2 != 0
+    }
+
+    /// "¿Qué imprime este código?" sobre un código sin print: ninguna opción puede ser la salida real.
+    private static func asksOutputWithoutPrint(_ question: String, codeSnippet: String) -> Bool {
+        question.contains(/(?i)imprim|print/)
+            && !codeSnippet.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && !codeSnippet.contains("print")
     }
 }
 
