@@ -21,6 +21,76 @@
         }
       }
     },
+    "La IA está revisando la pregunta…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The AI is reviewing the question…"
+          }
+        }
+      }
+    },
+    "La IA revisó la pregunta y llegó a la misma respuesta marcada como correcta." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The AI reviewed the question and reached the same answer marked as correct."
+          }
+        }
+      }
+    },
+    "¿La pregunta está mal? Pide a la IA que la revise" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is the question wrong? Ask the AI to review it"
+          }
+        }
+      }
+    },
+    "No se pudo revisar la pregunta. Inténtalo más tarde." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The question couldn't be reviewed. Try again later."
+          }
+        }
+      }
+    },
+    "Otra pregunta" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Another question"
+          }
+        }
+      }
+    },
+    "Parece que esta pregunta tenía un error: no cuenta en tu progreso." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This question seems to have had an error: it doesn't count toward your progress."
+          }
+        }
+      }
+    },
+    "Parece que esta pregunta tenía un error: no cuenta y recuperas tus vidas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This question seems to have had an error: it doesn't count and you get your lives back."
+          }
+        }
+      }
+    },
     "¡Se acabó el tiempo! ⏱" : {
       "localizations" : {
         "en" : {

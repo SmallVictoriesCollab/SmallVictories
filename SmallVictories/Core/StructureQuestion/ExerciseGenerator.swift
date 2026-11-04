@@ -280,7 +280,6 @@ struct ExerciseGenerator {
             do {
                 var exercise = try await attempt()
                 guard exercise.isValid else { continue }
-                guard try await modelAgrees(with: exercise, usesQwen: usesQwen) else { continue }
                 exercise.sources = sources
                 return exercise
             } catch is CancellationError {
@@ -318,10 +317,12 @@ struct ExerciseGenerator {
                  : LanguageModelSession(instructions: instructions)
     }
 
-    /// La IA suele calcular mal la clave («5 + 7 + 8» → 30): otra sesión resuelve el ejercicio sin ver
-    /// la clave, siguiendo el código paso a paso, y solo pasa si llega a la misma opción.
-    /// En las pruebas descartó 2 de cada 3 claves mal calculadas y bajó los graves de 27% a 13%.
-    private func modelAgrees(with exercise: Exercise, usesQwen: Bool) async throws -> Bool {
+    /// La IA a veces calcula mal la clave («5 + 7 + 8» → 30): otra sesión resuelve el ejercicio sin ver
+    /// la clave, siguiendo el código paso a paso, y dice si llega a la misma opción.
+    /// No se usa al generar (duplicaba el tiempo): la pide el alumno con «¿La pregunta está mal?».
+    /// En las pruebas atrapó 2 de cada 3 claves mal calculadas, pero también rechaza ~15% de las buenas.
+    func modelAgrees(with exercise: Exercise) async throws -> Bool {
+        let usesQwen = await QuestionModel.isReady
         let options = exercise.options.enumerated()
             .map { "\($0.offset + 1). \($0.element)" }
             .joined(separator: "\n")

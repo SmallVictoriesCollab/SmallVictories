@@ -38,6 +38,13 @@ struct ExcerciseView:View {
     /// Última vida perdida sin cerrar la pregunta (.wrong o .timeout), para avisar al alumno.
     @State private var lifeLost: AttemptResult?
 
+    // «¿La pregunta está mal?»: el alumno pide que la IA revise la pregunta que falló.
+    @State private var review: Review = .notAsked
+    /// Vidas al cargar la pregunta, para devolverlas si la IA dice que la pregunta estaba mal.
+    @State private var livesAtStart = 0
+    /// Copia guardada como respaldo (SavedExercise) de esta pregunta, para borrarla si estaba mal.
+    @State private var savedCopy: SavedExercise?
+
     // Prompts de IA
     @State private var doubt = ""
     @State private var aiAnswer: String?
@@ -61,6 +68,16 @@ struct ExcerciseView:View {
     private static let generationLimit: Duration = .seconds(20)
     /// Qwen3.5 con la comprobación tarda unos 25 s en una Mac M4; en el iPhone, más.
     private static let qwenGenerationLimit: Duration = .seconds(60)
+
+    private enum Review {
+        case notAsked
+        case checking
+        /// La IA llegó a la misma respuesta que la clave.
+        case keyConfirmed
+        /// La IA llegó a otra respuesta: la pregunta no cuenta.
+        case questionWrong
+        case failed
+    }
 
     /// De dónde salió el ejercicio: solo los de la IA se guardan como nuevos.
     private enum Origin {
@@ -246,7 +263,15 @@ struct ExcerciseView:View {
         if isAnswered {
             VStack(alignment: .leading, spacing: 20) {
                 resultCard(exercise)
-                actionButtons(correct: selectedIndex == exercise.correctOptionIndex)
+                if canReview(exercise) {
+                    reviewSection(exercise)
+                }
+                if review == .questionWrong {
+                    // No cuenta: otra pregunta del mismo ejercicio, en la misma ronda.
+                    primaryButton("Otra pregunta", systemImage: "arrow.clockwise") { Task { await loadExercise() } }
+                } else {
+                    actionButtons(correct: selectedIndex == exercise.correctOptionIndex)
+                }
             }
             .id(Self.resultID)
         } else if isHard {
@@ -363,6 +388,74 @@ struct ExcerciseView:View {
             }
         }
         .card(tint: color)
+    }
+
+    /// Solo tras fallar eligiendo una opción (no por tiempo) y en preguntas de la IA: las del banco están verificadas.
+    private func canReview(_ exercise: Exercise) -> Bool {
+        guard selectedIndex != exercise.correctOptionIndex, !timedOut else { return false }
+        if case .bank = origin { return false }
+        return true
+    }
+
+    @ViewBuilder
+    private func reviewSection(_ exercise: Exercise) -> some View {
+        switch review {
+        case .notAsked:
+            Button { Task { await reviewQuestion(exercise) } } label: {
+                Label("¿La pregunta está mal? Pide a la IA que la revise", systemImage: "exclamationmark.bubble")
+            }
+            .buttonStyle(.bordered)
+            .tint(.purple)
+        case .checking:
+            HStack(spacing: 10) {
+                ProgressView()
+                Text("La IA está revisando la pregunta…")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            .card(tint: .purple)
+        case .keyConfirmed:
+            Label("La IA revisó la pregunta y llegó a la misma respuesta marcada como correcta.",
+                  systemImage: "checkmark.circle")
+                .font(.subheadline)
+                .card(tint: .purple)
+        case .questionWrong:
+            Label(isHard ? "Parece que esta pregunta tenía un error: no cuenta y recuperas tus vidas."
+                         : "Parece que esta pregunta tenía un error: no cuenta en tu progreso.",
+                  systemImage: "hand.thumbsup.fill")
+                .font(.subheadline.bold())
+                .card(tint: .green)
+        case .failed:
+            Label("No se pudo revisar la pregunta. Inténtalo más tarde.", systemImage: "exclamationmark.triangle")
+                .font(.subheadline)
+                .card(tint: .orange)
+        }
+    }
+
+    /// La IA resuelve la pregunta sin ver la clave. La revisión también se equivoca a veces,
+    /// así que no se le dice al alumno cuál era la correcta: solo se le quita el castigo.
+    private func reviewQuestion(_ exercise: Exercise) async {
+        review = .checking
+        do {
+            if try await ExerciseGenerator().modelAgrees(with: exercise) {
+                review = .keyConfirmed
+            } else {
+                review = .questionWrong
+                discardQuestion()
+            }
+        } catch {
+            review = .failed
+        }
+    }
+
+    /// La pregunta no cuenta: se devuelven las vidas que costó y se borra su copia de respaldo
+    /// para que no vuelva a salir. El intento ya registrado para el estudio se queda como está.
+    private func discardQuestion() {
+        if isHard { livesLeft = livesAtStart }
+        if let savedCopy {
+            context.delete(savedCopy)
+            self.savedCopy = nil
+        }
     }
 
     /// Aviso de vida perdida mientras la pregunta sigue abierta.
@@ -525,6 +618,9 @@ struct ExcerciseView:View {
         selectedIndex = nil
         struckOptions = []
         lifeLost = nil
+        review = .notAsked
+        livesAtStart = livesLeft
+        savedCopy = nil
         showHint = false
         timedOut = false
         reward = nil
@@ -607,9 +703,12 @@ struct ExcerciseView:View {
         guard let exercise else { return }
         switch origin {
         case .ai:
-            context.insert(SavedExercise(exercise, topicId: topicId, prompt: prompt, answeredCorrectly: correct))
+            let saved = SavedExercise(exercise, topicId: topicId, prompt: prompt, answeredCorrectly: correct)
+            context.insert(saved)
+            savedCopy = saved
         case .saved(let saved):
             saved.answeredCorrectly = correct
+            savedCopy = saved
         case .bank:
             break
         }
