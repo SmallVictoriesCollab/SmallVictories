@@ -56,7 +56,7 @@ struct GeneratedExerciseEnglish {
 /// Lo que responde la sesión que comprueba la clave: primero la traza, así calcula antes de elegir.
 @Generable
 struct AnswerCheck {
-    @Guide(description: "Follow the code line by line: the value of each variable and what it prints")
+    @Guide(description: "Brief trace: only the values that change and what it prints, without repeating")
     var trace: String
 
     @Guide(description: "Number of the correct option")
@@ -350,10 +350,11 @@ struct ExerciseGenerator {
             """)
         }
         let session = Self.session(usesQwen: usesQwen, instructions: instructions)
-        // Sin azar: aquí se busca la respuesta más probable, no variedad.
+        // Traza breve y temperatura baja con top-k: en greedy el revisor a veces se ciclaba («100}100}…»)
+        // hasta el tope de tokens. En las pruebas escribió 3 veces menos y falló 3 veces en lugar de 15.
         let check = try await session.respond(
             to: request, generating: AnswerCheck.self,
-            options: GenerationOptions(samplingMode: .greedy, maximumResponseTokens: 600),
+            options: GenerationOptions(samplingMode: .random(top: 20), temperature: 0.3, maximumResponseTokens: 600),
             contextOptions: usesQwen ? Self.qwenContextOptions : ContextOptions(includeSchemaInPrompt: true)
         ).content
         return check.option - 1 == exercise.correctOptionIndex
