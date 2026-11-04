@@ -46,10 +46,40 @@ enum QuestionModel {
         #endif
     }()
 
-    /// Descarga el modelo si falta y lo deja cargado en memoria. Se llama al abrir la app.
+    /// En qué va el modelo; QuestionModelBanner lo muestra.
+    enum Phase: Equatable {
+        /// Todavía no se llama a prepare().
+        case waiting
+        /// El teléfono no lo soporta: los ejercicios siempre usan el modelo de Apple.
+        case unsupported
+        /// Descargando (la primera vez) o cargando en memoria.
+        case preparing
+        case ready
+        case failed
+    }
+
+    @Observable
+    final class Status {
+        var phase: Phase = .waiting
+    }
+
+    static let status = Status()
+
+    /// Descarga el modelo si falta y lo deja cargado en memoria. Se llama al abrir la app
+    /// y otra vez si el alumno toca «Reintentar» tras un fallo.
     static func prepare() async {
-        guard isDeviceSupported else { return }
-        try? await model.preload()
+        guard isDeviceSupported else {
+            status.phase = .unsupported
+            return
+        }
+        guard status.phase != .preparing else { return }
+        status.phase = .preparing
+        do {
+            try await model.preload()
+            status.phase = .ready
+        } catch {
+            status.phase = .failed
+        }
     }
 
     /// true si el modelo ya está en el teléfono: entonces los ejercicios los genera Qwen.

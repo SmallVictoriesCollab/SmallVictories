@@ -41,6 +41,8 @@ struct RootView: View {
                 }
         }
         .environment(router)
+        // Progreso de la descarga de Qwen3.5 (ejercicios con IA), en cualquier pantalla.
+        .safeAreaInset(edge: .bottom) { QuestionModelBanner() }
         .fullScreenCover(isPresented: .constant(!hasSeenTutorial)) {
             TutorialView { hasSeenTutorial = true }
         }
