@@ -37,7 +37,14 @@ enum QuestionModel {
         })
 
     /// Con menos de 8 GB de RAM (anteriores al iPhone 15 Pro) el modelo no cabe: ni se descarga.
-    static let isDeviceSupported = ProcessInfo.processInfo.physicalMemory >= 7_500_000_000
+    /// En el simulador MLX no tiene GPU, así que ahí se queda el modelo de Apple.
+    static let isDeviceSupported: Bool = {
+        #if targetEnvironment(simulator)
+        false
+        #else
+        ProcessInfo.processInfo.physicalMemory >= 7_500_000_000
+        #endif
+    }()
 
     /// Descarga el modelo si falta y lo deja cargado en memoria. Se llama al abrir la app.
     static func prepare() async {
