@@ -15,6 +15,11 @@
 		EAE07A6D3087EBFF00C547E1 /* Realtime in Frameworks */ = {isa = PBXBuildFile; productRef = EAE07A6C3087EBFF00C547E1 /* Realtime */; };
 		EAE07A6F3087EBFF00C547E1 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = EAE07A6E3087EBFF00C547E1 /* Storage */; };
 		EAE07A713087EBFF00C547E1 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = EAE07A703087EBFF00C547E1 /* Supabase */; };
+		D6B238469EB6B8D444F36B95 /* MLXLLM in Frameworks */ = {isa = PBXBuildFile; productRef = F029526ED8508AD7F5F71670 /* MLXLLM */; };
+		5682ED1805BF251B4C722D83 /* MLXLMCommon in Frameworks */ = {isa = PBXBuildFile; productRef = BF44030280A0044FA0B3F43E /* MLXLMCommon */; };
+		5E839CE0CBD6CFEE54EA3F4C /* MLXFoundationModels in Frameworks */ = {isa = PBXBuildFile; productRef = 7F531AE62B43156211631343 /* MLXFoundationModels */; };
+		B71BC38B859AE6BA9D5967A2 /* Tokenizers in Frameworks */ = {isa = PBXBuildFile; productRef = 7375C121E1F80CD2D4577770 /* Tokenizers */; };
+		9E7EE9CB83660AA62EA6B990 /* HuggingFace in Frameworks */ = {isa = PBXBuildFile; productRef = 7B4DE28502FC0AAC113B76EE /* HuggingFace */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -89,6 +94,11 @@
 				EAE07A673087EBFF00C547E1 /* Auth in Frameworks */,
 				EAE07A6F3087EBFF00C547E1 /* Storage in Frameworks */,
 				EAE07A6D3087EBFF00C547E1 /* Realtime in Frameworks */,
+				D6B238469EB6B8D444F36B95 /* MLXLLM in Frameworks */,
+				5682ED1805BF251B4C722D83 /* MLXLMCommon in Frameworks */,
+				5E839CE0CBD6CFEE54EA3F4C /* MLXFoundationModels in Frameworks */,
+				B71BC38B859AE6BA9D5967A2 /* Tokenizers in Frameworks */,
+				9E7EE9CB83660AA62EA6B990 /* HuggingFace in Frameworks */,
 			);
 		};
 		EA1080283048C7B0001D28F4 /* Frameworks */ = {
@@ -153,6 +163,11 @@
 				EAE07A6C3087EBFF00C547E1 /* Realtime */,
 				EAE07A6E3087EBFF00C547E1 /* Storage */,
 				EAE07A703087EBFF00C547E1 /* Supabase */,
+				F029526ED8508AD7F5F71670 /* MLXLLM */,
+				BF44030280A0044FA0B3F43E /* MLXLMCommon */,
+				7F531AE62B43156211631343 /* MLXFoundationModels */,
+				7375C121E1F80CD2D4577770 /* Tokenizers */,
+				7B4DE28502FC0AAC113B76EE /* HuggingFace */,
 			);
 			productName = SmallVictories;
 			productReference = EA10801E3048C7AE001D28F4 /* SmallVictories.app */;
@@ -235,6 +250,9 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				EAE07A653087EBFF00C547E1 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+				14B84EB734E7F6E9444335DC /* XCRemoteSwiftPackageReference "mlx-swift-lm" */,
+				758AB3D5E8FC650D4B005F29 /* XCRemoteSwiftPackageReference "swift-transformers" */,
+				A5962184C74309A74ABB3F7D /* XCRemoteSwiftPackageReference "swift-huggingface" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = EA10801F3048C7AE001D28F4 /* Products */;
@@ -430,6 +448,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SmallVictories/SmallVictories.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = F7M44D73KV;
@@ -464,6 +483,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SmallVictories/SmallVictories.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = F7M44D73KV;
@@ -625,6 +645,30 @@
 			traits = (
 			);
 		};
+		14B84EB734E7F6E9444335DC /* XCRemoteSwiftPackageReference "mlx-swift-lm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ml-explore/mlx-swift-lm";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 3.32.3;
+			};
+		};
+		758AB3D5E8FC650D4B005F29 /* XCRemoteSwiftPackageReference "swift-transformers" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/huggingface/swift-transformers";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.3.0;
+			};
+		};
+		A5962184C74309A74ABB3F7D /* XCRemoteSwiftPackageReference "swift-huggingface" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/huggingface/swift-huggingface";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.9.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -657,6 +701,31 @@
 			isa = XCSwiftPackageProductDependency;
 			package = EAE07A653087EBFF00C547E1 /* XCRemoteSwiftPackageReference "supabase-swift" */;
 			productName = Supabase;
+		};
+		F029526ED8508AD7F5F71670 /* MLXLLM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 14B84EB734E7F6E9444335DC /* XCRemoteSwiftPackageReference "mlx-swift-lm" */;
+			productName = MLXLLM;
+		};
+		BF44030280A0044FA0B3F43E /* MLXLMCommon */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 14B84EB734E7F6E9444335DC /* XCRemoteSwiftPackageReference "mlx-swift-lm" */;
+			productName = MLXLMCommon;
+		};
+		7F531AE62B43156211631343 /* MLXFoundationModels */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 14B84EB734E7F6E9444335DC /* XCRemoteSwiftPackageReference "mlx-swift-lm" */;
+			productName = MLXFoundationModels;
+		};
+		7375C121E1F80CD2D4577770 /* Tokenizers */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 758AB3D5E8FC650D4B005F29 /* XCRemoteSwiftPackageReference "swift-transformers" */;
+			productName = Tokenizers;
+		};
+		7B4DE28502FC0AAC113B76EE /* HuggingFace */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A5962184C74309A74ABB3F7D /* XCRemoteSwiftPackageReference "swift-huggingface" */;
+			productName = HuggingFace;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

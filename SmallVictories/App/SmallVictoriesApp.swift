@@ -21,6 +21,8 @@ struct SmallVictoriesApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                // Qwen3.5 (ejercicios): se descarga la primera vez y se carga ya, no al pedir el primer ejercicio.
+                .task { if !isUITesting { await QuestionModel.prepare() } }
         }
         .modelContainer(for: [PlayerState.self, TopicBoost.self, SavedExercise.self, PendingAttempt.self], inMemory: isUITesting)
     }

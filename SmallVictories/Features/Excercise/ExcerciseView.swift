@@ -59,6 +59,8 @@ struct ExcerciseView:View {
     private static let bossQuestions = 3
     /// Si la IA no termina en este tiempo, se usa un ejercicio de respaldo.
     private static let generationLimit: Duration = .seconds(20)
+    /// Qwen3.5 con la comprobación tarda unos 25 s en una Mac M4; en el iPhone, más.
+    private static let qwenGenerationLimit: Duration = .seconds(60)
 
     /// De dónde salió el ejercicio: solo los de la IA se guardan como nuevos.
     private enum Origin {
@@ -535,8 +537,8 @@ struct ExcerciseView:View {
         // La IA genera un ejercicio nuevo cada vez (RAG sobre knowledge.json).
         // Si tarda demasiado o falla, se usa uno de respaldo del mismo ejercicio.
         do {
-            exercise = try await ExerciseGenerator().generate(topic: topic, prompt: prompt,
-                                                              within: Self.generationLimit)
+            let limit = await QuestionModel.isReady ? Self.qwenGenerationLimit : Self.generationLimit
+            exercise = try await ExerciseGenerator().generate(topic: topic, prompt: prompt, within: limit)
             origin = .ai
         } catch {
             // Si el alumno ya salió de la pantalla no hace falta respaldo.

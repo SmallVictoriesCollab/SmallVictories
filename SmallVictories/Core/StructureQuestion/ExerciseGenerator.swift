@@ -53,6 +53,16 @@ struct GeneratedExerciseEnglish {
     var hint: String
 }
 
+/// Lo que responde la sesión que comprueba la clave: primero la traza, así calcula antes de elegir.
+@Generable
+struct AnswerCheck {
+    @Guide(description: "Follow the code line by line: the value of each variable and what it prints")
+    var trace: String
+
+    @Guide(description: "Number of the correct option")
+    var option: Int
+}
+
 /// Ejercicio listo para mostrar: la IA no decide la posición de la correcta,
 /// las opciones se mezclan aquí una sola vez para evitar el sesgo de posición.
 struct Exercise {
@@ -93,6 +103,7 @@ struct Exercise {
             && question.count <= Self.maxQuestionLength
             && !Self.hasUnclosedDelimiters(codeSnippet)
             && !Self.asksOutputWithoutPrint(question, codeSnippet: codeSnippet)
+            && !codeSnippet.contains(/\$[A-Za-z_]/)  // "$nombre" en lugar de "\(nombre)"
     }
 
     private static let maxQuestionLength = 300
@@ -201,7 +212,9 @@ struct ExerciseGenerator {
         }
         #endif
 
-        if case .unavailable(let reason) = SystemLanguageModel.default.availability {
+        // Qwen3.5 si ya está en el teléfono; si no, el modelo de Apple.
+        let usesQwen = await QuestionModel.isReady
+        if !usesQwen, case .unavailable(let reason) = SystemLanguageModel.default.availability {
             throw ExerciseGeneratorError.modelUnavailable(reason)
         }
         
@@ -246,15 +259,17 @@ struct ExerciseGenerator {
         // 3. Generation: si el modelo devuelve un ejercicio mal formado o falla (p. ej. se cicló
         // y llegó al tope de tokens), se reintenta con una sesión nueva.
         func attempt() async throws -> Exercise {
-            let session = LanguageModelSession(instructions: instructions)
+            let session = Self.session(usesQwen: usesQwen, instructions: instructions)
+            let options = usesQwen ? Self.qwenOptions : Self.options
+            let contextOptions = usesQwen ? Self.qwenContextOptions : ContextOptions(includeSchemaInPrompt: true)
             switch language {
             case .spanish:
                 let response = try await session.respond(to: request, generating: GeneratedExercise.self,
-                                                         options: Self.options)
+                                                         options: options, contextOptions: contextOptions)
                 return Exercise(response.content)
             case .english:
                 let response = try await session.respond(to: request, generating: GeneratedExerciseEnglish.self,
-                                                         options: Self.options)
+                                                         options: options, contextOptions: contextOptions)
                 return Exercise(response.content)
             }
         }
@@ -265,6 +280,7 @@ struct ExerciseGenerator {
             do {
                 var exercise = try await attempt()
                 guard exercise.isValid else { continue }
+                guard try await modelAgrees(with: exercise, usesQwen: usesQwen) else { continue }
                 exercise.sources = sources
                 return exercise
             } catch is CancellationError {
@@ -290,6 +306,58 @@ struct ExerciseGenerator {
     /// Un ejercicio normal cabe de sobra. Si el modelo se cicla (p. ej. escribe espacios sin parar),
     /// corta en segundos en vez de seguir hasta llenar el contexto.
     private static let options = GenerationOptions(maximumResponseTokens: 800)
+    /// Muestreo que recomienda Qwen sin razonamiento (temperatura 0.7, top-k 20).
+    private static let qwenOptions = GenerationOptions(samplingMode: .random(top: 20), temperature: 0.7,
+                                                       maximumResponseTokens: 800)
+    /// Con MLX el razonamiento solo se apaga con "no_think" ("none" lo deja encendido).
+    private static let qwenContextOptions = ContextOptions(includeSchemaInPrompt: true,
+                                                           reasoningLevel: .custom("no_think"))
+
+    private static func session(usesQwen: Bool, instructions: String) -> LanguageModelSession {
+        usesQwen ? LanguageModelSession(model: QuestionModel.model, instructions: instructions)
+                 : LanguageModelSession(instructions: instructions)
+    }
+
+    /// La IA suele calcular mal la clave («5 + 7 + 8» → 30): otra sesión resuelve el ejercicio sin ver
+    /// la clave, siguiendo el código paso a paso, y solo pasa si llega a la misma opción.
+    /// En las pruebas descartó 2 de cada 3 claves mal calculadas y bajó los graves de 27% a 13%.
+    private func modelAgrees(with exercise: Exercise, usesQwen: Bool) async throws -> Bool {
+        let options = exercise.options.enumerated()
+            .map { "\($0.offset + 1). \($0.element)" }
+            .joined(separator: "\n")
+        let (instructions, request) = switch language {
+        case .spanish:
+            ("""
+            Eres un revisor de ejercicios de Swift. Resuelve el ejercicio tú mismo: sigue el código \
+            línea por línea, anota el valor de cada variable y lo que imprime, y después elige la opción correcta.
+            """, """
+            PREGUNTA: \(exercise.question)
+            CÓDIGO:
+            \(exercise.codeSnippet)
+            OPCIONES:
+            \(options)
+            """)
+        case .english:
+            ("""
+            You review Swift exercises. Solve the exercise yourself: follow the code \
+            line by line, write down the value of each variable and what it prints, then choose the correct option.
+            """, """
+            QUESTION: \(exercise.question)
+            CODE:
+            \(exercise.codeSnippet)
+            OPTIONS:
+            \(options)
+            """)
+        }
+        let session = Self.session(usesQwen: usesQwen, instructions: instructions)
+        // Sin azar: aquí se busca la respuesta más probable, no variedad.
+        let check = try await session.respond(
+            to: request, generating: AnswerCheck.self,
+            options: GenerationOptions(samplingMode: .greedy, maximumResponseTokens: 600),
+            contextOptions: usesQwen ? Self.qwenContextOptions : ContextOptions(includeSchemaInPrompt: true)
+        ).content
+        return check.option - 1 == exercise.correctOptionIndex
+    }
 
     /// Igual que `generate`, pero si no termina en `limit` la cancela y lanza `.timedOut`
     /// sin esperar al modelo: si se cicló, podría tardar mucho en soltar.
