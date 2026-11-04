@@ -538,7 +538,12 @@ struct ExcerciseView:View {
         // Si tarda demasiado o falla, se usa uno de respaldo del mismo ejercicio.
         do {
             let limit = await QuestionModel.isReady ? Self.qwenGenerationLimit : Self.generationLimit
-            exercise = try await ExerciseGenerator().generate(topic: topic, prompt: prompt, within: limit)
+            // Si ya se preparó mientras el alumno resolvía el anterior, se usa ese (listo o a medio camino).
+            if let prepared = ExercisePrefetcher.shared.take(topicId: topic.id, prompt: prompt) {
+                exercise = try await ExerciseGenerator.result(of: prepared, within: limit)
+            } else {
+                exercise = try await ExerciseGenerator().generate(topic: topic, prompt: prompt, within: limit)
+            }
             origin = .ai
         } catch {
             // Si el alumno ya salió de la pantalla no hace falta respaldo.
@@ -550,6 +555,27 @@ struct ExcerciseView:View {
         }
         startedAt = .now
         round += 1
+        prefetchNext()
+    }
+
+    /// Prepara el ejercicio que probablemente sigue mientras el alumno resuelve este.
+    /// Antes de responder se supone que acertará; al responder (`correct`) se corrige con lo que de verdad sigue.
+    private func prefetchNext(answeredCorrectly correct: Bool? = nil) {
+        guard let topic else { return }
+        let next: String?
+        if isHard && !(correct == true && isLastStep) {
+            // Siguiente pregunta del jefe, o la ronda otra vez tras perder: el mismo ejercicio.
+            next = prompt
+        } else if mode == .linear && correct != false {
+            // Lo que abre "Siguiente ejercicio": el primero sin completar, sin contar este si va a acertarlo.
+            next = correct == nil
+                ? topic.linearOrder.first { $0 != prompt && boost?.isCompleted($0) != true }
+                : topic.nextPrompt(after: boost)
+        } else {
+            // "Otro ejercicio": el mismo.
+            next = prompt
+        }
+        if let next { ExercisePrefetcher.shared.prefetch(topic: topic, prompt: next) }
     }
 
     /// Respaldo del mismo ejercicio, en este orden:
@@ -635,6 +661,8 @@ struct ExcerciseView:View {
     private func finish(correct: Bool) {
         // Al final, para que lives_left ya tenga la vida que se pierde aquí.
         defer { record(correct ? .correct : (timedOut ? .timeout : .wrong)) }
+        // Al final, con el progreso ya actualizado, para saber qué abre el botón de seguir.
+        defer { prefetchNext(answeredCorrectly: correct) }
         // Si perdió alguna vida en esta pregunta cuenta como fallada, para que el respaldo la repita.
         remember(correct: correct && lifeLost == nil)
         guard let boost, let topic else { return }

@@ -362,8 +362,13 @@ struct ExerciseGenerator {
     /// Igual que `generate`, pero si no termina en `limit` la cancela y lanza `.timedOut`
     /// sin esperar al modelo: si se cicló, podría tardar mucho en soltar.
     func generate(topic: TopicModels, prompt: String, within limit: Duration) async throws -> Exercise {
-        let generation = Task { try await generate(topic: topic, prompt: prompt) }
-        return try await withTaskCancellationHandler {
+        try await Self.result(of: Task { try await generate(topic: topic, prompt: prompt) }, within: limit)
+    }
+
+    /// Espera una generación ya lanzada (p. ej. la que preparó ExercisePrefetcher) como mucho `limit`;
+    /// si no termina, la cancela y lanza `.timedOut`.
+    static func result(of generation: Task<Exercise, any Error>, within limit: Duration) async throws -> Exercise {
+        try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
                 let first = FirstResult(continuation)
                 let timer = Task {
