@@ -57,6 +57,22 @@
         }
       }
     },
+    "%@ de %@. Mantén la app abierta; mientras tanto, los ejercicios usan Apple Intelligence." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ of %2$@. Keep the app open; meanwhile, exercises use Apple Intelligence."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ de %2$@. Mantén la app abierta; mientras tanto, los ejercicios usan Apple Intelligence."
+          }
+        }
+      }
+    },
     "%lld" : {
       "localizations" : {
         "en" : {
@@ -432,6 +448,16 @@
         }
       }
     },
+    "Cambia la interfaz y los ejercicios. Se aplica la próxima vez que abras la app." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes the interface and the exercises. It takes effect the next time you open the app."
+          }
+        }
+      }
+    },
     "Cargando ejercicio…" : {
       "localizations" : {
         "en" : {
@@ -520,6 +546,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Disabled (public build)"
+          }
+        }
+      }
+    },
+    "Descargando el modelo de IA: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading the AI model: %@"
           }
         }
       }
@@ -800,6 +836,26 @@
         }
       }
     },
+    "Idioma" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language"
+          }
+        }
+      }
+    },
+    "Idioma del teléfono" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phone language"
+          }
+        }
+      }
+    },
     "Incorrecto" : {
       "localizations" : {
         "en" : {
@@ -986,6 +1042,16 @@
         }
       }
     },
+    "Modelo de IA listo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI model ready"
+          }
+        }
+      }
+    },
     "Modo del estudio" : {
       "localizations" : {
         "en" : {
@@ -1043,6 +1109,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Topic %@ not found"
+          }
+        }
+      }
+    },
+    "No se pudo descargar el modelo de IA. Los ejercicios usan Apple Intelligence." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The AI model couldn't be downloaded. Exercises use Apple Intelligence."
           }
         }
       }
@@ -1165,6 +1241,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ask (%lld)"
+          }
+        }
+      }
+    },
+    "Preparando el modelo de IA…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparing the AI model…"
           }
         }
       }
@@ -1773,36 +1859,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Back to topic"
-          }
-        }
-      }
-    },
-    "Cambia la interfaz y los ejercicios. Se aplica la próxima vez que abras la app." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Changes the interface and the exercises. It takes effect the next time you open the app."
-          }
-        }
-      }
-    },
-    "Idioma" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Language"
-          }
-        }
-      }
-    },
-    "Idioma del teléfono" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Phone language"
           }
         }
       }
